@@ -1,9 +1,89 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>路桥果市 · 平台工作台</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgaWQ9ImxvZ28iIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzA4N0M1MCI+PHBhdGggZD0iTTQgMTEuOGMxLjctMy41IDYtNC4zIDguMS0zLjJDMTYuNiA2LjggMjIgOSAyMiAxNC43YzAgNC42LTMuNyA4LjItOS43IDguMkM2IDIyLjkgMi4xIDE5LjIgMi4xIDE1YzAtMS4zLjUtMi43IDEuOS0zLjIiLz48cGF0aCBkPSJNMTEuOCA3LjJjLTQuMS4yLTYtMS45LTYuNC01LjEgNC4yIDAgNi4yIDIuMiA2LjQgNS4xTTEzLjIgNy4yYy42LTQuNiA0LjItNi41IDguNC02LjItMS4yIDQuNS00IDYuMS04LjQgNi4yIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNi40IDE3YTYuMzUgNi4zNSAwIDAgMSAxMS4yIDAiLz48L2c+PC9zdmc+"><title>路桥果市 · 平台工作台</title>
 <style>
 :root{--ink:#172520;--green:#087c50;--orange:#e44722;--muted:#73817b;--line:#e7ede9;--wash:#f3f6f4}*{box-sizing:border-box}body{margin:0;background:#edf1ee;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid #087c50;outline-offset:2px}.app{position:relative;margin:auto;max-width:480px;min-height:100vh;background:#fff;padding-bottom:88px}.head{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800}.mark{width:26px;height:26px;color:var(--green)}.head small{font-size:12px;color:var(--muted)}main{padding:20px 18px 30px}.eyebrow{font-size:12px;color:var(--green);font-weight:700;letter-spacing:.05em}.title-row{display:flex;align-items:end;justify-content:space-between;gap:12px}h1{font-size:24px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.03em}h2{font-size:17px;margin:0}h3{font-size:15px;margin:0}.sub{color:var(--muted);font-size:12px;line-height:1.6}.notice{background:#f0f6f2;color:#52685b;font-size:12px;line-height:1.6;padding:11px 12px;border-radius:7px;margin:16px 0 20px}.notice b{color:#205d41}.block{margin-top:24px}.blockhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.link{background:none;border:0;color:var(--green);font-size:12px;padding:5px 0}.hero{background:#0b6545;color:white;border-radius:10px;padding:18px;margin-top:18px}.hero-top{display:flex;justify-content:space-between;align-items:center;color:#d6eae0;font-size:12px}.hero-amount{font-size:32px;font-weight:750;letter-spacing:-.04em;margin:8px 0 5px;font-variant-numeric:tabular-nums}.hero p{color:#d4e9df;font-size:12px;margin:0;line-height:1.5}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:9px;margin-top:12px}.metric{padding:14px 10px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.metric.warn b{color:var(--orange)}.card{border:1px solid var(--line);border-radius:9px;overflow:hidden}.stall{width:100%;text-align:left;background:white;border:0;border-bottom:1px solid var(--line);padding:14px 13px;display:flex;gap:10px;align-items:center;color:inherit}.stall:last-child{border-bottom:0}.stall-icon{width:36px;height:36px;border-radius:7px;background:#eaf4ee;display:grid;place-items:center;color:var(--green);font-weight:800;flex:none}.stall-info{flex:1;min-width:0}.stall-info b{display:block;font-size:14px}.stall-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}.stall-value{text-align:right;font-variant-numeric:tabular-nums}.stall-value b{font-size:15px;white-space:nowrap}.stall-value small{display:block;margin-top:5px;font-size:11px;color:var(--muted)}.chev{font-size:18px;color:#a7b4ad}.summary-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;color:#61726a;font-size:13px}.summary-line strong{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}.section-divider{height:7px;background:var(--wash);margin:24px -18px}.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chip{border:1px solid var(--line);border-radius:20px;color:#607068;background:white;padding:8px 12px;white-space:nowrap;font-size:12px}.chip.active{background:#e9f4ee;border-color:#b9dbc9;color:var(--green);font-weight:700}.order{padding:14px 0;border-bottom:1px solid var(--line)}.order-top,.order-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.order-top b{font-size:14px}.status{font-size:12px;color:var(--green)}.status.issue{color:var(--orange)}.order p{color:var(--muted);font-size:12px;line-height:1.55;margin:8px 0}.order-bottom b{font-variant-numeric:tabular-nums}.order-button{background:none;border:0;color:var(--green);padding:7px 0;font-size:12px}.empty{text-align:center;padding:34px 8px;color:var(--muted);font-size:13px;line-height:1.7}.back{border:0;background:none;padding:0;color:var(--green);font-size:13px;margin-bottom:17px}.detail-card{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}.issue-tag{display:inline-block;background:#fff0ea;color:#c24725;font-size:11px;border-radius:4px;padding:3px 6px;margin-left:5px}.calc-row{display:grid;grid-template-columns:1fr 120px;align-items:center;gap:12px;margin:14px 0}.calc-row label b{font-size:13px}.calc-row label small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.5}.input-wrap{display:flex;border:1px solid #d9e3dd;border-radius:6px;align-items:center;overflow:hidden}.input-wrap:focus-within{border-color:var(--green)}.input-wrap input{width:100%;min-width:0;border:0;padding:10px 8px;text-align:right;outline:0;font-variant-numeric:tabular-nums}.input-wrap span{padding-right:10px;color:#8b9990;font-size:12px}.save{background:var(--green);color:white;border:0;width:100%;border-radius:7px;padding:12px;font-weight:700;margin-top:6px}.result{background:#f1f7f3;border-radius:8px;padding:14px;margin-top:18px}.result .summary-line{padding:7px 0}.result .total{border-top:1px solid #d4e5db;margin-top:6px;padding-top:13px;color:var(--ink);font-weight:700}.result .total strong{font-size:20px;color:var(--green)}.error{color:#bc3d20;font-size:12px;min-height:18px;margin-top:8px;line-height:1.5}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);background:#fff;border-top:1px solid var(--line);display:flex;padding:7px 0 max(7px,env(safe-area-inset-bottom));z-index:10}.nav button{flex:1;background:none;border:0;color:#839189;font-size:11px;padding:4px 0}.nav button.active{color:var(--green);font-weight:700}.nav svg{display:block;margin:0 auto 4px;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mono{font-variant-numeric:tabular-nums}.tip{font-size:11px;color:#86948c;line-height:1.6}.detail-title{line-height:1.5}.footnote{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:#97a39c;font-size:11px;line-height:1.7}@media(max-width:340px){main{padding-left:14px;padding-right:14px}.head{padding-left:14px;padding-right:14px}.section-divider{margin-left:-14px;margin-right:-14px}.calc-row{grid-template-columns:1fr 105px}.hero-amount{font-size:28px}}
 </style></head><body><div class="app"><header class="head"><div class="brand"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M15 10c-2.4-5.8-6.4-5.4-9-5.4.9 4.8 4 6.6 9 6.5 1.3-5 4.7-7 9-7-.5 4.2-3.4 7-8.4 7.5l-.5 2c7.9 0 12.5 4.7 12.5 9.1 0 4.3-4 6.3-12.5 6.3S2.5 27 2.5 22.7c0-4.5 4.7-9.1 12.1-9.1z"/><path fill="white" d="M7.1 23.6c1.8-3.4 4.6-5 8-5s6.2 1.6 8 5h-2.8c-1.4-1.7-3-2.5-5.2-2.5s-3.8.8-5.2 2.5z"/></svg><span>路桥果市</span></div><small>平台工作台</small></header><main id="main"></main><nav class="nav" aria-label="平台导航" id="nav"></nav></div>
-<div id="networkfail" hidden style="position:fixed;inset:0;z-index:9999;background:white;color:#182820;text-align:center;padding:30vh 18px 0"><b>路桥果市</b><p>页面加载失败，请检查网络后重试。</p><button style="display:inline-block;margin:14px auto;padding:12px 22px;background:#087c50;color:white;border-radius:22px" onclick="location.reload()">重新加载</button></div><script src="../market-v11.js" onerror="document.getElementById('networkfail').hidden=false"></script><script>
+<script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
+(function(){
+'use strict'
+const KEY='luqiao-sample-v11-1'
+function initial(){
+const settings={
+ s1:{name:'阿明果行',area:'路桥街道、路北街道、路南街道',fee:6,hours:'08:00–18:00',notice:'按下单顺序拣货，出发前联系收货人'},
+ s2:{name:'海岛鲜果',area:'路桥街道、路北街道、桐屿街道',fee:8,hours:'08:00–18:00',notice:'整箱送货，请注明门店名称'},
+ s3:{name:'四季果坊',area:'路桥街道、路南街道、螺洋街道',fee:10,hours:'08:00–18:00',notice:'鲜切水果请收到后尽快食用'}
+};
+const orders=[
+ {id:'DEMO-A001',merchantId:'s1',items:[{name:'临海涌泉蜜橘',unit:'2斤 / 袋',qty:2,price:'13.80'}],goodsTotal:'27.60',deliveryFee:'6.00',total:'33.60',status:'new',recipient:'林女士',street:'路北街道',address:'路北街道 · 小区东门',note:'给孩子吃，挑皮薄一点的',createdAt:'09:18',issue:false},
+ {id:'DEMO-B001',merchantId:'s2',bulk:true,items:[{name:'玉环文旦',unit:'约10斤 / 箱',qty:3,price:'56.00'}],goodsTotal:'168.00',deliveryFee:'8.00',total:'176.00',status:'picking',recipient:'陈店长',street:'桐屿街道',address:'桐屿街道 · 生鲜店',note:'到店前来电，方便卸货',createdAt:'09:36',issue:false},
+ {id:'DEMO-A002',merchantId:'s1',bulk:true,items:[{name:'临海涌泉蜜橘',unit:'10斤 / 箱',qty:4,price:'58.00'}],goodsTotal:'232.00',deliveryFee:'6.00',total:'238.00',status:'picking',recipient:'王店长',street:'路桥街道',address:'路桥街道 · 十里长街附近',note:'别压果，整箱送到店门口',createdAt:'09:06',issue:false},
+ {id:'DEMO-B002',merchantId:'s2',items:[{name:'玉环文旦',unit:'约2斤 / 个',qty:2,price:'12.80'}],goodsTotal:'25.60',deliveryFee:'8.00',total:'33.60',status:'new',recipient:'李先生',street:'路北街道',address:'路北街道 · 小区南门',note:'尽量挑大小差不多的',createdAt:'09:45',issue:false},
+ {id:'DEMO-C001',merchantId:'s3',items:[{name:'鲜切菠萝',unit:'1盒 / 份',qty:1,price:'15.80'}],goodsTotal:'15.80',deliveryFee:'10.00',total:'25.80',status:'new',recipient:'张女士',street:'螺洋街道',address:'螺洋街道 · 办公楼前台',note:'请切小块',createdAt:'09:50',issue:false},
+ {id:'DEMO-C002',merchantId:'s3',bulk:true,items:[{name:'新鲜蓝莓',unit:'6盒 / 箱',qty:2,price:'98.00'}],goodsTotal:'196.00',deliveryFee:'10.00',total:'206.00',status:'accepted',recipient:'周店长',street:'路南街道',address:'路南街道 · 烘焙店',note:'一箱缺货，先联系我',createdAt:'09:03',issue:true}
+];
+const products=[
+ ['p1','s1','奶油草莓','约500g / 份',29.9,'约2kg / 箱',108],
+ ['p2','s1','红富士苹果','4个 / 份',19.9,'约4kg / 箱',49.9],
+ ['p3','s2','阳光鲜橙','约1kg / 份',16.8,'约5kg / 箱',69],
+ ['p4','s2','精选牛油果','2个 / 份',22.8,'8个 / 箱',79],
+ ['p5','s3','新鲜蓝莓','125g / 盒',18.8,'6盒 / 箱',98],
+ ['p6','s3','鲜切菠萝','1盒 / 份',15.8,'4盒 / 组',58],
+ ['p7','s1','临海涌泉蜜橘','2斤 / 袋',13.8,'10斤 / 箱',58],
+ ['p8','s2','玉环文旦','约2斤 / 个',12.8,'约10斤 / 箱',56]
+].flatMap(([id,merchantId,name,unit,price,bulkUnit,bulkPrice])=>[
+ {id,merchantId,name,unit,price,on:true,stock:25},
+ {id:id+'-bulk',merchantId,name,unit:bulkUnit,price:bulkPrice,on:true,bulk:true,stock:9}
+]);
+
+for (const [i,s] of Object.values(settings).entries())Object.assign(s,{min:0,heavy:[12,15,18][i],cutoff:['16:00','16:30','15:00'][i],open:true})
+for (const p of products){
+ p.tiers=p.id==='p7-bulk'?[{min:5,price:56},{min:10,price:55}]:[]
+ if(p.bulk)p.stock=p.id==='p7-bulk'?35:20
+}
+for (let i=0;i<3;i++){
+ const base=orders[[0,3,4][i]]
+ orders.push({...base,id:'DEMO-'+'ABC'[i]+'003',issue:false,status:'completed',createdAt:'08:1'+i})
+}
+return {settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0}
+}
+let fallback=JSON.stringify(initial())
+let durable=false
+try{localStorage.getItem(KEY);durable=true}catch{}
+function read(){
+ try{
+ const d=JSON.parse(durable?localStorage.getItem(KEY)||fallback:fallback)
+ if(d&&d.settings&&d.products&&d.orders&&d.rates)return d
+ }catch{}
+ return JSON.parse(fallback)
+}
+function update(change){
+ const d=read()
+ if(change(d)===false)return false
+ d.rev=(d.rev||0)+1
+ try{
+  const raw=JSON.stringify(d)
+  if(durable)localStorage.setItem(KEY,raw)
+  fallback=raw
+  return true
+ }catch{return false}
+}
+function reset(){
+ try{if(durable)localStorage.removeItem(KEY);fallback=JSON.stringify(initial());return true}catch{return false}
+}
+function on(fn){
+ const cb=e=>{if(e.key===KEY||e.key===null){if(!e.newValue)fallback=JSON.stringify(initial());fn()}}
+ window.addEventListener('storage',cb)
+ return ()=>window.removeEventListener('storage',cb)
+}
+function unitPrice(p,qty){
+ let price=Number(p.price),min=0
+ for(const t of p.tiers||[])if(t.min<=qty&&t.min>min){price=Number(t.price);min=t.min}
+ return price
+}
+function freight(s,weight){return Number(weight>=50?s.heavy??s.fee:s.fee)}
+window.LQ={read,on,update,unitPrice,freight,reset,durable}
+})()
+</script><script>
 (()=>{'use strict';
 const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),$=id=>document.getElementById(id),money=n=>'¥'+(Number.isFinite(Number(n))?Number(n):0).toFixed(2),num=n=>Number.isFinite(Number(n))?Number(n):0;
 const labels={new:'待接单',accepted:'已接单',picking:'拣货中',delivering:'配送中',completed:'已完成',cancelled:'已取消'};
