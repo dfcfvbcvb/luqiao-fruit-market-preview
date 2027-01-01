@@ -221,6 +221,22 @@ details{margin:0}
 .claim-link span{font-size:13px}
 .order-time{overflow-wrap:anywhere}
 
+.freight-review{font-size:13px;color:var(--ink);background:#f3f6f4;border-radius:10px;padding:10px 12px;margin:4px 0 12px;line-height:1.55}
+.freight-review .action{display:block;width:100%;min-height:44px;margin-top:8px;white-space:normal}
+.detail-page>.freight-review{margin-inline:16px}
+.order .amount{flex-wrap:wrap;gap:6px}
+.section-card .exclusion{color:#84431a;margin-top:8px}
+
+.dashboard .metrics{background:#183f35;color:#fff9ed;padding:12px 4px 10px;border:0}
+.dashboard .metrics button{color:#e7f0e9}
+.dashboard .metrics b{color:#fffdf4;font-weight:600}
+.dashboard .metrics .populated.new b,.dashboard .metrics .populated.issue b{color:#ffcf87}
+.dashboard .metrics button+button:before{background:#ffffff30}
+.dashboard .route{background:#e8f0e9;color:#213f34}
+.order .order-time{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px}
+.order .order-time span:first-child{font-variant-numeric:tabular-nums}
+.dashboard .queue-heading{padding-block:6px}
+.order .order-line{border-top:1px solid #e8ede8}
 </style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
@@ -344,20 +360,34 @@ function openOrder(id){
 }
 function backOrder(){setPage(origin);$('screen').scrollTop=lastScroll}
 function orderNumber(o){return o.id.replace('DEMO-','#')}
+function mustQuote(o){return o.estimate===true&&['picking','delivering'].includes(o.status)}
+function freightNotice(o){
+ if(o.estimate!==true||o.status==='cancelled')return '';
+ if(o.status==='completed')return '<div class="freight-review">历史订单运费尚未确认，经营统计只计商品金额。</div>';
+ if(!mustQuote(o))return '<div class="freight-review">部分商品未标重量，拣货后须按原估价确认运费。</div>';
+ if(o.issue)return '';
+ return `<div class="freight-review">请核对重量。只能按订单预估运费确认，不可加收。<button class="action freight-accept" aria-label="确认运费 ¥${esc(o.deliveryFee)} 订单 ${esc(o.id)}" onclick="actOrder('${o.id}','freight')">确认运费 ¥${esc(o.deliveryFee)}</button></div>`
+}
 function actOrder(id,kind){
  const old=orders.find(o=>o.id===id&&o.merchantId===merchant);
  if(!old)return;
  const step=states[old.status];
  if(!step?.[2])return;
- if(kind==='advance'&&old.issue){feedback='请先处理缺货，再推进订单。';render();return}
- if(kind!=='advance'&&!['new','accepted','picking'].includes(old.status))return;
+ if(!['advance','freight','flag','clear'].includes(kind))return;
+ if(['advance','freight'].includes(kind)&&old.issue){feedback='请先处理缺货，再推进订单。';render();return}
+ if(kind==='advance'&&mustQuote(old)){feedback='请先确认订单的预估运费。';render();return}
+ if(kind==='freight'&&!mustQuote(old))return;
+ if(['flag','clear'].includes(kind)&&!['new','accepted','picking'].includes(old.status))return;
  if(!write(db=>{
   const live=db.orders.find(o=>o.id===id&&o.merchantId===merchant);
-  if(!live||live.status!==old.status||!!live.issue!==!!old.issue)return false;
-  if(kind==='advance')live.status=step[2];
+  if(!live||live.status!==old.status||!!live.issue!==!!old.issue||live.estimate!==old.estimate||live.deliveryFee!==old.deliveryFee||live.total!==old.total)return false;
+  if(kind==='freight'){
+   if(live.issue||!mustQuote(live)||!cleanCost(String(live.deliveryFee))||cents(live.goodsTotal)+cents(live.deliveryFee)!==cents(live.total))return false;
+   live.estimate=false;live.freightConfirmed=true;
+  }else if(kind==='advance')live.status=step[2];
   else live.issue=kind==='flag';
  }))return;
- feedback=orderNumber(old)+' '+(kind==='advance'?states[step[2]][0]:kind==='flag'?'已标记缺货，处理后再继续':'已清除缺货标记');
+ feedback=orderNumber(old)+' '+(kind==='freight'?'已确认运费 ¥'+old.deliveryFee:kind==='advance'?states[step[2]][0]:kind==='flag'?'已标记缺货，处理后再继续':'已清除缺货标记');
  render()
 }
 function advance(id){actOrder(id,'advance')}
@@ -528,8 +558,10 @@ function chargeFor(p,q){
 }
 function salesFor(own){
  const done=own.filter(o=>o.status==='completed');
- const sum=key=>done.reduce((n,o)=>n+cents(o[key]),0);
- return {fees:done.reduce((n,o)=>n+commission(cents(o.goodsTotal)),0),count:done.length,pending:own.filter(o=>!['completed','cancelled'].includes(o.status)).length,goods:sum('goodsTotal'),delivery:sum('deliveryFee'),total:sum('total')}
+ const goods=done.reduce((n,o)=>n+cents(o.goodsTotal),0);
+ const pendingFees=done.filter(o=>o.estimate===true);
+ const delivery=done.reduce((n,o)=>n+(o.estimate===true?0:cents(o.deliveryFee)),0);
+ return {fees:done.reduce((n,o)=>n+commission(cents(o.goodsTotal)),0),count:done.length,pending:own.filter(o=>!['completed','cancelled'].includes(o.status)).length,goods,delivery,total:goods+delivery,unconfirmed:pendingFees.length,excluded:pendingFees.reduce((n,o)=>n+cents(o.deliveryFee),0)}
 }
 function draft(){
  const id=merchant+'-'+calcMode;
@@ -548,7 +580,7 @@ function calculation(){
  const unit=batch?0:unitRate(p,q),goods=batch?stats.goods:unit*q,fee=batch?stats.delivery:chargeFor(p,q),service=batch?stats.fees:commission(goods);
  const row=(label,value)=>`<div class="detail-pair"><span>${label}</span><b>¥${yuan(value)}</b></div>`;
  const warn=batch?'':!p.on?'已下架，此处只作估算。':q>p.stock?'数量超出当前库存，此处只作估算。':goods<cents(settings[merchant].min||0)?'未达本档口起送金额，此处只作估算。':'';
- let html=`<div class="calc-box">${row(batch?'已完成货款':'¥'+yuan(unit)+' × '+q,goods)}${row('向顾客收取的运费',fee)}${row('平台费（货款 '+esc(rates.fee)+'%）',service)}`;
+ let html=`<div class="calc-box">${row(batch?'已完成货款':'¥'+yuan(unit)+' × '+q,goods)}${row(batch?'已确定配送费':'预估向顾客收取的运费',fee)}${row('平台费（货款 '+esc(rates.fee)+'%）',service)}`;
  if([d.cost,d.driver,d.other].some(v=>!cleanCost(v))){
   html+='<p class="hint" style="padding-bottom:12px">请补齐各项成本，金额填 0 至 9999999 元，最多两位小数。没有的项目填 0。</p>';
  }else{
@@ -566,8 +598,9 @@ function accounting(own){
  return `<main class="main"><button class="back-btn" onclick="setPage('home')">‹ 回工作台</button>
  <section class="section-card"><div class="section-heading"><h2>经营统计</h2><button class="link-btn" onclick="setFilter('completed')">已完成订单　›</button></div>
  <p>本档口累计 · 另有 ${stats.pending} 笔待处理</p>
- <div class="sales-grid"><div><small>已完成</small><b>${stats.count} 单</b></div><div><small>商品金额</small><b>¥${yuan(stats.goods)}</b></div><div><small>配送费</small><b>¥${yuan(stats.delivery)}</b></div></div>
- <div class="sales-total"><span>已完成订单总额</span><strong>¥${yuan(stats.total)}</strong></div>
+ <div class="sales-grid"><div><small>已完成</small><b>${stats.count} 单</b></div><div><small>商品金额</small><b>¥${yuan(stats.goods)}</b></div><div><small>已确定配送费</small><b>¥${yuan(stats.delivery)}</b></div></div>
+ <div class="sales-total"><span>${stats.unconfirmed?'货款与已确定配送费':'已完成订单总额'}</span><strong>¥${yuan(stats.total)}</strong></div>
+ ${stats.unconfirmed?`<p class="exclusion">${stats.unconfirmed} 笔历史订单的运费未确认，预估 ¥${yuan(stats.excluded)} 未计入总额及结余试算。</p>`:''}
  <p class="note">仅统计样例订单，未扣成本及退赔，未实际收款。</p></section>
  <section class="section-card"><h2>成本试算</h2><div class="segment">${[['single','按单笔'],['completed','按已完成订单']].map(([id,label])=>`<button aria-pressed="${id===calcMode}" class="${id===calcMode?'selected':''}" onclick="calcMode='${id}';render()">${label}</button>`).join('')}</div>
  ${batch&&!stats.count?'':`<div class="calc-grid">${batch?'':`<label class="wide">商品规格<select id="calc-sku" onchange="Object.assign(draft(),{sku:this.value,cost:'',qty:'1'});render()">${eligibleProducts().map(p=>`<option value="${p.id}" ${p.id===d.sku?'selected':''}>${esc(p.name)} · ${esc(p.unit)}</option>`).join('')}</select></label>${cashField('qty','数量（'+esc(unit)+'）',true)}`}
@@ -579,7 +612,7 @@ function accounting(own){
  </main>`
 }
 
-function detailOrder(o){o={...o,issue:o.issue&&['new','accepted','picking'].includes(o.status)};const steps=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['completed','已完成']],current=steps.findIndex(x=>x[0]===o.status);return `<div class="detail-page"><button class="back-btn" onclick="backOrder()">‹ 返回${origin==='home'?'工作台':'订单'}</button><section class="status-panel"><span class="status-label">当前状态</span><h2>${states[o.status][0]}</h2><p>${o.bulk?'整箱采购':'家庭零售'} · ${orderNumber(o)} · ${esc(o.street)}</p><div class="step-list">${o.status==='cancelled'?'顾客已取消':steps.map((x,i)=>`<span class="step ${i<=current?'on':''}">${x[1]}</span>`).join('')}</div></section>${claimInfo(o)}<section class="section-card"><h2>配送信息</h2><div class="detail-pair"><span>收货人</span><b>${esc(o.recipient)}</b></div><div class="detail-pair"><span>配送地址</span><b>${esc(o.address)}</b></div><div class="detail-pair"><span>顾客备注</span><b>${esc(o.note||'无')}</b></div><div class="detail-pair"><span>配送方式</span><b>档口自行配送</b></div></section><section class="section-card"><h2>商品明细</h2>${o.items.map(x=>`<div class="detail-pair"><span>${esc(x.name)} · ${esc(x.unit)}<br>单价 ¥${Number(x.price).toFixed(2)} × ${esc(x.qty)}</span><b>小计 ¥${(Math.round(Number(x.price)*100)*x.qty/100).toFixed(2)}</b></div>`).join('')}<div class="detail-pair"><span>${o.estimate?'预估运费 · 待确认':'配送费'}</span><b>¥${esc(o.deliveryFee)}</b></div><div class="detail-pair strong"><span>${o.estimate?'预估合计':'订单合计'}</span><b>¥${esc(o.total)}</b></div></section><section class="section-card"><h2>订单信息</h2><div class="detail-pair"><span>订单编号</span><b>${orderNumber(o)}</b></div><div class="detail-pair"><span>下单时间</span><b>${esc(o.createdAt)}</b></div><div class="detail-pair"><span>支付状态</span><b>未接入</b></div></section>${o.issue?'<p class="alert">缺货待处理，请先清除标记后再推进。</p>':''}<div class="detail-actions">${o.issue?`<button class="secondary" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}${states[o.status][1]?`<button class="action" ${o.issue?'disabled':''} onclick="advance('${o.id}')">${states[o.status][1]}</button>`:''}</div><p class="hint">联系顾客、退款与真实配送尚未接入。</p></div>`}
+function detailOrder(o){o={...o,issue:o.issue&&['new','accepted','picking'].includes(o.status)};const steps=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['completed','已完成']],current=steps.findIndex(x=>x[0]===o.status);return `<div class="detail-page"><button class="back-btn" onclick="backOrder()">‹ 返回${origin==='home'?'工作台':'订单'}</button><section class="status-panel"><span class="status-label">当前状态</span><h2>${states[o.status][0]}</h2><p>${o.bulk?'整箱采购':'家庭零售'} · ${orderNumber(o)} · ${esc(o.street)}</p><div class="step-list">${o.status==='cancelled'?'顾客已取消':steps.map((x,i)=>`<span class="step ${i<=current?'on':''}">${x[1]}</span>`).join('')}</div></section>${claimInfo(o)}<section class="section-card"><h2>配送信息</h2><div class="detail-pair"><span>收货人</span><b>${esc(o.recipient)}</b></div><div class="detail-pair"><span>配送地址</span><b>${esc(o.address)}</b></div><div class="detail-pair"><span>顾客备注</span><b>${esc(o.note||'无')}</b></div><div class="detail-pair"><span>配送方式</span><b>档口自行配送</b></div></section><section class="section-card"><h2>商品明细</h2>${o.items.map(x=>`<div class="detail-pair"><span>${esc(x.name)} · ${esc(x.unit)}<br>单价 ¥${Number(x.price).toFixed(2)} × ${esc(x.qty)}</span><b>小计 ¥${(Math.round(Number(x.price)*100)*x.qty/100).toFixed(2)}</b></div>`).join('')}<div class="detail-pair"><span>${o.estimate?'预估运费 · 待确认':o.freightConfirmed?'已确认配送费':'配送费'}</span><b>¥${esc(o.deliveryFee)}</b></div><div class="detail-pair strong"><span>${o.estimate?'预估合计':'订单合计'}</span><b>¥${esc(o.total)}</b></div></section><section class="section-card"><h2>订单信息</h2><div class="detail-pair"><span>订单编号</span><b>${orderNumber(o)}</b></div><div class="detail-pair"><span>下单时间</span><b>${esc(o.createdAt)}</b></div><div class="detail-pair"><span>支付状态</span><b>未接入</b></div></section>${o.issue?'<p class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</p>':''}${freightNotice(o)}<div class="detail-actions">${o.issue?`<button class="secondary" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}${states[o.status][1]&&!mustQuote(o)?`<button class="action" ${o.issue?'disabled':''} onclick="advance('${o.id}')">${states[o.status][1]}</button>`:''}</div><p class="hint">联系顾客、退款与真实配送尚未接入。</p></div>`}
 function orderCard(o){
  const pendingIssue=o.issue&&['new','accepted','picking'].includes(o.status),action=states[o.status][1];
  return `<article class="order${pendingIssue?' blocked':''}">
@@ -587,18 +620,19 @@ function orderCard(o){
   <div class="order-line"><span class="order-type${o.bulk?' bulk':''}">${o.bulk?'整箱':'家庭'}</span><b>${esc(o.street)}</b></div>
   <span class="status ${pendingIssue?'issue':o.status}">${pendingIssue?'缺货待处理':states[o.status][0]}</span>
  </div>
- <div class="order-time">${orderNumber(o)}　${esc(o.createdAt)} 下单</div>
+ <div class="order-time"><span>${orderNumber(o)}</span><span>${esc(o.createdAt)} 下单</span></div>
  ${o.items.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><span class="spec">${esc(p.unit)}</span></div><span class="qty">× ${esc(p.qty)}</span></div>`).join('')}
  <div class="address">
  <div><span>送至</span>${esc((o.address||'').replace(o.street+' · ','')||'本机样例')}　${esc(o.recipient)}</div>
  ${o.note?`<div><span>备注</span>${esc(o.note)}</div>`:''}
  </div>
- ${pendingIssue?'<div class="alert">缺货处理完成后，请清除标记再继续。</div>':''}
- <div class="amount"><span>商品 ¥${esc(o.goodsTotal)}　${o.estimate?'运费待确认 · 暂计':'配送'} ¥${esc(o.deliveryFee)}</span><b>${o.estimate?'预估合计':'合计'} <strong>¥${esc(o.total)}</strong></b></div>
+ ${pendingIssue?'<div class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</div>':''}
+ <div class="amount"><span>商品 ¥${esc(o.goodsTotal)}　${o.estimate?'运费待确认 · 暂计':o.freightConfirmed?'运费已确认':'配送'} ¥${esc(o.deliveryFee)}</span><b>${o.estimate?'预估合计':'合计'} <strong>¥${esc(o.total)}</strong></b></div>
  ${claimInfo(o)}
+ ${freightNotice(o)}
  <div class="alerts"><button class="secondary" aria-label="查看订单 ${esc(o.id)} 详情" onclick="openOrder('${o.id}')">订单详情</button>
  ${pendingIssue?`<button class="action" aria-label="清除订单 ${esc(o.id)} 缺货标记" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" aria-label="标记订单 ${esc(o.id)} 缺货" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}
- ${action&&!pendingIssue?`<button class="action" aria-label="${action}订单 ${esc(o.id)}" onclick="advance('${o.id}')">${action}</button>`:''}
+ ${action&&!pendingIssue&&!mustQuote(o)?`<button class="action" aria-label="${action}订单 ${esc(o.id)}" onclick="advance('${o.id}')">${action}</button>`:''}
  </div></article>`
 }
 const navIcons={chart:'<path d="M4 20h16M6 16v-5m6 5V5m6 11V8"/>',home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',orders:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>',products:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',shop:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"/>'};
