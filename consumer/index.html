@@ -4,10 +4,10 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgaWQ9ImxvZ28iIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzA4N0M1MCI+PHBhdGggZD0iTTQgMTEuOGMxLjctMy41IDYtNC4zIDguMS0zLjJDMTYuNiA2LjggMjIgOSAyMiAxNC43YzAgNC42LTMuNyA4LjItOS43IDguMkM2IDIyLjkgMi4xIDE5LjIgMi4xIDE1YzAtMS4zLjUtMi43IDEuOS0zLjIiLz48cGF0aCBkPSJNMTEuOCA3LjJjLTQuMS4yLTYtMS45LTYuNC01LjEgNC4yIDAgNi4yIDIuMiA2LjQgNS4xTTEzLjIgNy4yYy42LTQuNiA0LjItNi41IDguNC02LjItMS4yIDQuNS00IDYuMS04LjQgNi4yIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNi40IDE3YTYuMzUgNi4zNSAwIDAgMSAxMS4yIDAiLz48L2c+PC9zdmc+"><title>路桥果市 · 台州路桥水果批发市场</title>
-<link rel="preload" as="image" fetchpriority="high" href="art/market-citrus-v11.webp">
-<link rel="preload" as="image" href="art/berries-v11.webp">
+<link rel="preload" as="image" fetchpriority="high" href="art/river12.webp">
+<link rel="preload" as="image" href="art/fruit12.webp">
 
-<link rel="preload" as="image" href="art/wendan-376fbb5.webp">
+
 <style>
 :root{--river:url("art/nanguan-119d53f.webp");--ink:#192D27;--green:#104c3b;--leaf:#1d7050;--peel:#f55b22;--price:#df4216;--muted:#5b7067;--wash:#f6f6f1;--line:#e8eae3;--paper:#faf8f2;--mint:#e9f3ec;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -398,8 +398,323 @@ h1{font-size:21px;letter-spacing:-.5px}
 
 .otherphoto,.miniGood>button:first-child>div,.picture{background-color:#f1f5ef}
 .orchard{background-color:#336448}
+
+:root{--ink:#172d24;--green:#007649;--leaf:#11633f;--wash:#f5f6f3;--muted:#56695f;--price:#c6360d;--mint:#e8f6e9;--line:#e6ebe5;--pad12:clamp(12px,4.1vw,20px)}
+::selection{background:#fbe1a5;color:#193b27}
+button:focus-visible{outline:3px solid #408668;outline-offset:-3px}
+input,textarea{caret-color:var(--green)}
+.newhome .apptop,.shopmode,.vendor12,.comptop12,.comptop12 button,.unit12,.morehead12,.morehead12 button,.ship12,.orchard12 .cost12,.cartSwitcher{display:flex;align-items:center}
+.newhome .apptop{padding:2px var(--pad12) 0;gap:10px;height:59px}
+.newhome .brand{gap:5px;color:#00573a}
+.newhome .brand h1{font:900 23px/1.22 "MarketSerif",serif;letter-spacing:.01em}
+.newhome .mark{width:30px;height:30px}
+.place12{font:700 10px/1.06 "MarketSerif",serif;text-align:center;border-radius:4px;padding:2px;color:white;background:#c4491a}
+.newhome .locate{font-size:14px;font-weight:600;gap:2px}
+.mag{width:auto;gap:4px;font-size:13px;color:var(--ink);font-weight:530;padding-left:10px}
+.shopmode{min-height:46px;padding:0 var(--pad12)}
+.shopmode .modes button{color:#546259}
+.shopmode .modes [aria-pressed=true]{color:var(--ink)}
+.shopmode .modes [aria-pressed=true]:after{height:5px;bottom:0;left:24%;right:24%;transform:rotate(-2deg);background:#ffa418;border-radius:100% 55% 90% 45%}
+.shoplink{font-weight:600;color:var(--leaf);gap:3px}
+.shoplink svg:last-child{width:13px}
+.prime12,.more12{padding:0 var(--pad12)}
+.art12{position:relative;aspect-ratio:2.34;background:#ffe9b9 url('art/river12.webp') center/100% 100% no-repeat;border-radius:16px;margin-top:13px;isolation:isolate;overflow:hidden;min-height:130px}
+.orchard12{display:flex;align-items:start;flex-direction:column;position:absolute;inset:0;justify-content:flex-start;text-align:left;width:100%;padding:5% 0 0 4.6%;color:#244129;gap:2px}
+.orchard12>strong{font:400 clamp(26px,7.72vw,37px)/1.18 "MarketBrush","MarketSerif",serif;color:#17402a;letter-spacing:-.4px}
+.orchard12>span{font-size:clamp(12px,3.2vw,15px);color:#604a26;font-weight:550}
+.orchard12 .cost12{gap:4px;align-items:baseline;margin-top:3px}
+.cost12 small{color:#77381b;font-size:12px}
+.cost12 .price{font-size:clamp(20px,5.8vw,28px)}
+.add12{position:absolute;bottom:3.2%;left:4%}
+.add12 .stepper{width:fit-content}
+.add12 .stepper:not(.chosen) .add{width:101px;gap:3px;display:flex;justify-content:center;align-items:center}
+.add12 .stepper:not(.chosen) .add:before{width:98px;height:32px;border-radius:25px;background:#075f40}
+.add12 .stepper:not(.chosen) .add:after{content:'加入购物车';position:relative;font-size:13px;font-weight:580}
+.add12 .stepper:not(.chosen) .add svg{width:16px}
+.add12 .stepper.chosen{background:#fff9ec;border-radius:25px}
+.add12 .stepper.chosen button:before{width:33px;height:33px}
+.vendor12{gap:5px;height:auto;min-height:52px;width:100%;text-align:left;font-size:15px}
+.vendor12 strong{font-weight:700;overflow-wrap:anywhere}
+.vendor12 svg:first-child{color:var(--green)}
+.vendor12 svg:nth-of-type(2){margin-left:-4px}
+.vendor12>span{margin-left:auto;color:var(--muted);font-size:13px;flex:none}
+.comptop12{justify-content:space-between;border-top:1px solid var(--line);padding:4px 0 3px}
+.comptop12 button,.morehead12 button{min-height:44px;font-size:13px;color:var(--leaf);gap:5px;font-weight:520}
+.comptop12 h3,.morehead12 h3{font-size:18px;letter-spacing:.015em}
+.duo12,.fruitline12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.comp12,.other12{min-width:0;position:relative}
+.fruitOpen{display:flex;width:100%;flex-direction:column;align-items:flex-start;text-align:left;gap:8px}
+.fruitOpen>span:last-child{display:flex;width:100%;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fruitOpen strong{font-size:16px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.fruitOpen small{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.slot12{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(95px,29vw,139px);border-radius:12px;overflow:hidden;background:#f4f1ec}
+.photo12{background-image:url("art/fruit12.webp");background-repeat:no-repeat;background-size:301.2% 301.2%;aspect-ratio:1;display:block;flex-shrink:0}
+.slot12>.photo12{height:109%;width:auto;mix-blend-mode:darken}
+.unit12{justify-content:space-between;min-height:44px;gap:0;flex-wrap:wrap}
+.unit12 .price{font-size:22px;letter-spacing:-.45px}
+.unit12 .stepper{margin-right:-6px;margin-left:auto}
+.unit12:has(.chosen){margin-top:5px}
+.prime12{padding-bottom:10px}
+.more12{border-top:8px solid var(--wash)}
+.morehead12{justify-content:space-between;min-height:53px}
+.morehead12+section .vendor12{padding-top:0}
+.seller12{border-top:1px solid var(--line);padding-bottom:14px}
+.seller12 .vendor12{min-height:49px}
+.ship12{font-size:12px;line-height:1.5;display:block;color:var(--muted)}
+.ship12 b{color:var(--leaf);font-weight:600}
+.region{border-top:1px solid var(--line);text-align:left;line-height:1.6}
+.clean12 .picture{aspect-ratio:auto;display:block;text-align:left;min-height:0;width:100%;background:white}
+.pic12{display:grid;place-items:center;width:100%;aspect-ratio:1.3;position:relative;overflow:hidden;background:#f4f1ec}
+.clean12 .pic12 .photo12{position:relative;inset:auto;mix-blend-mode:darken;width:78%;height:auto}
+.clean12 .picture .title,.clean12 .picture .spec{padding:0 10px;display:block;overflow-wrap:anywhere}
+.clean12 .picture .title{margin-top:6px}
+.clean12 .copy{padding-top:0}
+.clean12 .by{min-height:44px;text-align:left;font-size:12px;line-height:1.4}
+.clean12 .by svg:last-child{margin-left:auto}
+.nav-item{font-size:12px}
+.nav-item.active svg{stroke-width:2;fill:#ccebd8}
+.nav-item.active{color:#006c44}
+.nav-item:active svg{transform:scale(.86)}
+#nav{box-shadow:none}
+.cartSwitcher{gap:0;background:white;padding:0 var(--pad12) 9px;justify-content:center}
+.cartSwitcher button{width:50%;min-height:44px;font-size:14px;border-bottom:2px solid var(--line);color:#51645b}
+.cartSwitcher button[aria-pressed=true]{font-weight:700;color:var(--green);border-color:var(--green)}
+.cartSwitcher em{font:inherit;margin-left:5px}
+.cartHint{color:var(--muted);font-size:13px;margin-bottom:12px}
+.checkout small{line-height:1.45}
+.shopmode .modes button[data-qty]{position:relative}
+.shopmode .modes button[data-qty]:before{content:attr(data-qty);position:absolute;top:0;right:-13px;color:#be390d;font-size:11px;font-weight:700}
+.caseinfo .otherphoto{display:flex;align-items:center;justify-content:center;aspect-ratio:1;height:auto}
+.caseinfo .otherphoto .fruit{aspect-ratio:1;height:auto}
+.supply{margin-top:13px;border-top:1px solid #e2eee5;background:#eef7ef}
+.supply small{font-size:13px;color:#43594d}
+.saved{font-size:13px}
+@media (max-width:365px){
+ .newhome .apptop{height:51px;gap:5px}.newhome .brand h1{font-size:20px}.newhome .mark{width:26px;height:26px}.newhome .brand{gap:4px}.newhome .locate{font-size:13px}
+ .mag{min-width:44px;padding-left:8px}.mag span{display:none}.shopmode .modes{gap:18px}.shoplink{gap:3px}
+ .orchard12{padding-top:3.8%;gap:1px}.orchard12 .cost12{margin-top:2px}
+ .add12{bottom:1%}.vendor12>span{font-size:12px}
+ .duo12,.fruitline12{gap:10px}.fruitOpen strong{font-size:15px}.fruitOpen>span:last-child{gap:3px}
+ .unit12 .price{font-size:21px}.checkout .primary{min-width:33%;padding:0 11px}
+ .clean12 .by{flex-wrap:wrap;gap:2px}.clean12 .by svg{display:none}
+}
+@media(max-height:680px){.newhome .apptop{height:48px}.art12{margin-top:9px}.vendor12{min-height:46px}.comptop12{padding-block:0}.slot12{height:92px}}
+@media(prefers-reduced-motion:no-preference){.nav-item svg,button{transition:transform .16s ease-out,opacity .16s ease-out}.add12 .stepper.chosen{animation:pop12 .22s ease-out}@keyframes pop12{from{transform:scale(.93);opacity:.83}to{transform:scale(1);opacity:1}}}
+
+
+.slot12 .photo12,.clean12 .pic12 .photo12{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 92%,transparent)}
+.slot12 .photo12{height:105%}
+.unit12:has(.chosen){margin-top:0}
+.unit12 .stepper.chosen{position:absolute;right:5px;top:calc(clamp(95px,29vw,139px) - 49px);background:#fffefbf5;border-radius:25px;margin:0;box-shadow:0 2px 5px #36281524}
+.fruitline12 .other12.row12{display:grid;grid-template-columns:95px 1fr;grid-template-rows:auto auto auto;column-gap:12px;padding-top:14px;border-top:1px solid var(--line);grid-column:1/-1}
+.other12.row12 .fruitOpen{display:contents}
+.other12.row12 .fruitOpen .slot12{grid-column:1;grid-row:1/4;height:95px}
+.other12.row12 .fruitOpen>span:last-child{grid-column:2;grid-row:1}
+.other12.row12 .unit12{grid-column:2;grid-row:3}
+.other12.row12 .ship12{grid-column:2;grid-row:2}
+.other12.row12 .unit12 .stepper.chosen{position:static;margin-right:-6px;margin-left:auto;box-shadow:none}
+.other12.row12 .unit12 .stepper:not(.chosen){position:absolute;right:0;bottom:0}
+.vendor12 .amount12{color:var(--leaf);font-weight:580}
+@media(max-height:680px){.unit12 .stepper.chosen{top:43px}}
+@media(min-width:371px){.apptop .mag{min-height:44px}.apptop .brand{flex-shrink:0}}
+@media(max-width:365px){.newhome .apptop{gap:4px}.newhome .locate{margin-left:auto}.unit12 .stepper.chosen{right:2px}}
+@media(max-width:330px){.vendor12>span{font-size:12px}.newhome .brand h1{font-size:19px}}
+
+
+/* Copyright 2012 Google Inc. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1.
+
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software
+components as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to,
+deleting, or substituting -- in part or in whole -- any of the
+components of the Original Version, by changing formats or by porting
+the Font Software to a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed,
+modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created using
+the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:MarketSerif;font-weight:900;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+
+/* Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:MarketBrush;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
 </style></head>
-<body><div class="app"><main id="screen"></main><aside id="bar"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
+<body><div class="app"><main id="screen"></main><aside id="bar" aria-live="polite"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
 <script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
@@ -506,11 +821,28 @@ function data(db=LQ.read()){
   g[p.bulk?'bulk':'retail']={...p,unit:esc(p.unit)}
  }
  orders=db.orders.filter(o=>safeId(o.id)&&o.id.startsWith('LQ')&&shop(o.merchantId)&&states[o.status]).map(o=>({...o,...privateInfo[o.id],merchantName:esc(o.merchantName),items:o.items.map(i=>({...i,unit:esc(i.unit),name:esc(i.name)}))}))
- cart=db.cart||{};off=db.off||[]
+ cart=db.cart||{};off=(db.off||[]).flatMap(x=>x.includes('_')?[x]:[x+'_retail',x+'_bulk'])
 }
 const clean=t=>{let n=document.createElement('textarea');n.innerHTML=t;return n.value}
 function weight(i){return size[sku(i.id,i.mode)]||0}
-function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function count(m=mode){return Object.entries(cart).reduce((a,[k,v])=>a+(k.endsWith('_'+m)?v:0),0)}
+function allCount(){return count('retail')+count('bulk')}
+function otherMode(){return mode==='bulk'?'retail':'bulk'}
+function savePrefs(){
+ try{localStorage.setItem('lq12zone',String(zone));sessionStorage.setItem('lq12mode',mode)}catch{}
+}
+function restorePrefs(){
+ try{const z=Number(localStorage.getItem('lq12zone'));if(streets[z])zone=z;if(sessionStorage.getItem('lq12mode')==='bulk')mode='bulk'}catch{}
+}
+function reset12(){
+ if(!LQ.reset())return tip('未能重置，请检查浏览器存储')
+ try{localStorage.removeItem('lq12zone');sessionStorage.removeItem('lq12mode')}catch{}
+ location.reload()
+}
+function pickMode12(m){mode=m;render();$('screen').scrollTop=0}
+function cartSwitcher(){
+ return `<div class="cartSwitcher">${['retail','bulk'].map(m=>`<button aria-pressed="${m===mode}" onclick="pickMode12('${m}')">${m==='retail'?'家庭买果':'整箱采购'}<em>${count(m)}</em></button>`).join('')}</div>`
+}
 function covered(s){return s.open!==false&&s.zones.includes(zone)}
 const enabled=(g,m)=>!!g?.[m]?.on&&g[m].stock>0
 const selected=(g,m=mode)=>cart[g.id+'_'+m]||0
@@ -518,7 +850,7 @@ function rate(g,m=mode,q=selected(g,m)){return LQ.unitPrice(g[m],q||1)}
 function groups(c=cart){
  return sellers.map(s=>{
   const items=[]
-  for(const g of goods.filter(x=>x.seller===s.id))for(const m of ['retail','bulk']){
+  for(const g of goods.filter(x=>x.seller===s.id))for(const m of [mode]){
    const qty=c[g.id+'_'+m]||0,p=g[m]
    if(!qty||!p)continue
    items.push({id:g.id,name:g.name,mode:m,unit:p.unit,price:rate(g,m,qty),qty,invalid:!p.on?'已下架':p.stock<qty?'库存剩 '+p.stock+' 件':''})
@@ -526,7 +858,7 @@ function groups(c=cart){
   const goodsTotal=items.reduce((v,i)=>v+Math.round(i.price*100)*i.qty,0)
   const jin=items.reduce((v,i)=>v+i.qty*weight(i),0),feeCents=Math.round(LQ.freight(s,jin)*100)
   const gap=Math.round(s.min*100)-goodsTotal,problem=s.open===false?'档口休息中':!covered(s)?'暂不送至'+streets[zone]:items.some(i=>i.invalid)?'请调整缺货商品':gap>0?'还差 ¥'+money(gap)+' 起送':''
-  return {...s,items,goodsTotal,jin,feeCents,total:goodsTotal+feeCents,problem,checked:!problem&&!off.includes(s.id)}
+  return {...s,items,goodsTotal,jin,feeCents,total:goodsTotal+feeCents,problem,checked:!problem&&!off.includes(s.id+'_'+mode)}
  }).filter(s=>s.items.length)
 }
 function payable(){return groups().filter(x=>x.checked)}
@@ -538,12 +870,12 @@ function persist(){
  return ok
 }
 function toggleGroup(id){
- off=off.includes(id)?off.filter(i=>i!==id):[...off,id]
+ const k=id+'_'+mode;off=off.includes(k)?off.filter(i=>i!==k):[...off,k]
  persist();render()
 }
 function removeGroup(id){
- delete storeNotes[id];off=off.filter(i=>i!==id)
- for(const g of goods.filter(g=>g.seller===id))for(const m of ['retail','bulk'])delete cart[g.id+'_'+m]
+ delete storeNotes[id+mode];off=off.filter(i=>i!==id+'_'+mode)
+ for(const g of goods.filter(g=>g.seller===id))for(const m of [mode])delete cart[g.id+'_'+m]
  persist();render()
 }
 function change(id,m,n){
@@ -552,8 +884,8 @@ function change(id,m,n){
  if(n>0&&(!p.on||next>Math.min(999,p.stock)))return tip(!p.on?'已下架':'当前最多选 '+Math.min(999,p.stock)+' 件')
  const isNew=!!count()&&!groups().some(x=>x.id===s.id)
  if(next)cart[k]=next;else delete cart[k]
- if(!groups().some(x=>x.id===s.id))delete storeNotes[s.id]
- if(n>0)off=off.filter(x=>x!==s.id)
+ if(!groups().some(x=>x.id===s.id))delete storeNotes[s.id+m]
+ if(n>0)off=off.filter(x=>x!==s.id+'_'+m)
  if(!persist())return
  render()
  if(n>0&&page!=='cart'){
@@ -580,7 +912,7 @@ function quantityCost(id,m){
  $('cost').textContent=valid?'货款 ¥'+money(Math.round(rate(g,m,q)*100)*q):'请输入 1 至 '+cap
  if(valid){
   const a=groups({...cart,[id+'_'+m]:q}).find(x=>x.id===g.seller)
-  $('qtycalc').innerHTML=`${m==='bulk'?tier(g,q):''}<div class="quotehint">单价 ¥${rate(g,m,q).toFixed(2)}　${a.name}运费 ¥${money(a.feeCents)}${a.jin>=50?'（重货）':''}${a.problem?' · '+a.problem:''}</div>`
+  $('qtycalc').innerHTML=`${m==='bulk'?tier(g,q):''}<div class="quotehint">单价 ¥${rate(g,m,q).toFixed(2)}　${a.name}${unknownFreight(a)?'预估':''}运费 ¥${money(a.feeCents)}${unknownFreight(a)?'（运费待确认）':a.jin>=50?'（重货）':''}${a.problem?' · '+a.problem:''}</div>`
  }else $('qtycalc').innerHTML=''
  return valid
 }
@@ -608,7 +940,7 @@ function money(c){return (c/100).toFixed(2)}
 function tip(t){const a=$('toast');if(!a)return;clearTimeout(toastTimer);a.textContent=t;a.classList.add('up');toastTimer=setTimeout(()=>a.classList.remove('up'),1850)}
 function go(p,keepHistory=false){
  if(!keepHistory){navigationStack=[];query='';category='全部';seller='all';if(p==='orders')orderFilter='全部'}
- clearTimeout(toastTimer);$('toast').classList.remove('up');page=p;error='';render();$('screen').scrollTop=0
+ clearTimeout(toastTimer);$('toast').classList.remove('up');if(p==='cart'&&!count()&&count(otherMode()))mode=otherMode();page=p;error='';render();$('screen').scrollTop=0
 }
 function pushScreen(){navigationStack.push({page,selectedProduct,selectedSeller,category,seller,query,mode,scroll:$('screen').scrollTop})}
 function visit(p){if(p==='address')restorePoint={recipient,phone,address,zone};pushScreen();go(p,true)}
@@ -660,7 +992,7 @@ function productList(chosen=seller,storeOnly=false){
  return rows.length?rows.map(product).join(''):empty(miss?'没找到这款水果':any?'这个街道暂无匹配商品':'这个街道暂无档口配送',miss?'试试搜“蜜桔”或“柚子”':'可更换街道查看其他档口',miss?'重新搜索':'切换街道',miss?'startSearch()':'pickArea()')
 }
 function empty(title,desc,action,handler){return `<div class="empty"><span class="art a4"></span><h3>${title}</h3><p>${desc}</p><button class="outline" onclick="${handler}">${action}</button></div>`}
-function modes(){return `<div class="modes">${['retail','bulk'].map((m,i)=>`<button onclick="chooseMode('${m}')" aria-pressed="${mode===m}">${['家庭买果','整箱采购'][i]}</button>`).join('')}</div>`}
+function modes(){return `<div class="modes">${['retail','bulk'].map((m,i)=>`<button onclick="chooseMode('${m}')" ${m!==mode&&count(m)?`data-qty="${count(m)>99?'99+':count(m)}"`:''} aria-pressed="${mode===m}">${['家庭买果','整箱采购'][i]}</button>`).join('')}</div>`}
 function picker(){return `<label class="filter"><select aria-label="筛选档口" onchange="chooseSeller(this.value)"><option value="all">全部档口</option>${sellers.filter(covered).map(s=>`<option value="${s.id}" ${seller===s.id?'selected':''}>${s.name}</option>`).join('')}</select>${icon('down',14)}</label>`}
 function startSearch(){
  if(page!=='search')pushScreen()
@@ -677,9 +1009,10 @@ function searchPage(){return `<div class="front"><div class="searching"><button 
 
 
 function render(){
+ savePrefs()
  const n=count(),gs=groups(),main=['home','categories','cart','orders','mine'].includes(page)
  $('nav').style.display=main?'flex':'none'
- $('nav').innerHTML=main?[['home','果市'],['categories','分类'],['cart','购物车'],['orders','订单'],['mine','我的']].map(([p,t])=>`<button class="nav-item ${page===p?'active':''}" ${page===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p,23)}${t}${p==='cart'&&n?`<span class="badge">${n>99?'99+':n}</span>`:''}</button>`).join(''):''
+ $('nav').innerHTML=main?[['home','果市'],['categories','分类'],['cart','购物车'],['orders','订单'],['mine','我的']].map(([p,t])=>`<button class="nav-item ${page===p?'active':''}" ${page===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p,23)}${t}${p==='cart'&&allCount()?`<span class="badge">${allCount()>99?'99+':allCount()}</span>`:''}</button>`).join(''):''
  const pages={home:homepage,categories:categoryPage,search:searchPage,guide:()=>guide(),market:()=>market(),store:()=>store(),product:()=>detail(),cart:()=>basket(gs),checkout:()=>basket(gs),mine:()=>mine(),service:()=>service(),credits:()=>credits(),address:()=>addressPage(),orders:()=>orderPage(),again:()=>againPage(),orderDetail:()=>orderDetail()}
  const view=$('screen'),scroll=view.scrollTop
  view.innerHTML=pages[page]()
@@ -713,8 +1046,8 @@ function detail(){
  <div class="inner"><div class="panel"><div class="btw"><h2>${p.name}</h2>${currency(rate(p))}</div>
  <p>${p.desc.split(' · ')[0]}${p.origin?'　·　'+p.origin:''}</p>
  <h3 class="gap">选择规格</h3><div class="spec-choices">
- ${['retail','bulk'].filter(m=>p[m]?.on||m===mode).map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><b>${m==='retail'?'家庭零售':'整箱采购'}</b>${p[m].unit}<strong>¥${rate(p,m).toFixed(2)} <small>${average(p,m)}</small></strong></button>`).join('')}</div>
- <p class="muted">库存 ${p[mode].stock} ${p[mode].unit.split('/').pop()} · ${s.cutoff} 截单 · ¥${s.min} 起送</p>
+ ${['retail','bulk'].filter(m=>p[m]?.on||m===mode).map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><b>${m==='retail'?'家庭买果':'整箱采购'}</b>${p[m].unit}<strong>¥${rate(p,m).toFixed(2)} <small>${average(p,m)}</small></strong></button>`).join('')}</div>
+ <p class="muted">库存 ${p[mode].stock} ${p[mode].unit.split('/').pop()} · ${s.cutoff} 截单${s.min?' · ¥'+s.min+' 起送':''}</p>
  ${mode==='bulk'?tier(p,added)+'<p class="muted">采购前请与档口核对果径、等级、净重和包装费。</p>':''}${p.tip?`<div class="advice">${p.tip}</div>`:''}
  ${added?`<div class="btw"><span>这款规格已选 ${added} 件</span>${stepper(p)}</div>`:''}</div>
  <section class="panel"><button class="store-btn" onclick="openSeller('${s.id}')">${icon('store',18)}<b>${s.name}</b><span>进店再挑</span>${arrow}</button>
@@ -729,7 +1062,7 @@ function line(i,editable=false){
 function summary(gs){
  return `<div class="panel"><div class="sum"><span>商品合计</span><span>¥${total(gs,'goodsTotal')}</span></div>
  <div class="sum"><span>配送费 · ${gs.length} 家档口</span><span>¥${total(gs,'feeCents')}</span></div>
- <div class="sum"><b>含运费合计</b><strong class="warning">¥${total(gs)}</strong></div></div>`
+ <div class="sum"><b>${needsEstimate(gs)?'预估合计 · 运费待确认':'含运费合计'}</b><strong class="warning">¥${total(gs)}</strong></div></div>`
 }
 function setStockChoice(v){stockChoice=v;render()}
 function fillExample(){
@@ -759,7 +1092,7 @@ function mine(){
  <p class="muted">${LQ.durable?"订单与库存保存在同一浏览器，三个入口共享。":"浏览器未开启存储，仅本页可用。"}不产生实际交易。</p><button class="light" onclick="resetAsk()">重置本机果市数据</button><p class="muted"></p></div>`
 }
 function credits(){
- return `${subhead('图片来源')}<div class="inner"><div class="panel"><h3>关于果市里的图片</h3><p>路桥插画、图标和菠萝为生成示意图片。其他商品照片来自 Wikimedia Commons，仅作果品类别参考，不代表台州产地、档口实拍或在售批次。</p><small>照片已缩放、压缩，按容器裁切展示。各照片及其适配版本沿用下列原许可。</small></div>
+ return `${subhead('图片来源')}<div class="inner"><div class="panel"><h3>关于果市里的图片</h3><p>首页插画、图标、列表果品图和菠萝为生成示意图。详情与订单中的其他商品照片来自 Wikimedia Commons，仅作果品类别参考，不代表台州产地、档口实拍或在售批次。</p><small>照片已缩放、压缩，按容器裁切展示。各照片及其适配版本沿用下列原许可。</small></div>
  ${photoCredits.map(c=>`<div class="panel"><b>${esc(c.title)}</b><p>${esc(c.author)}</p><a href="${esc(c.license_url)}" target="_blank" rel="noopener noreferrer">${esc(c.license)}</a>　<a href="${esc(c.page)}" target="_blank" rel="noopener noreferrer">查看原图与来源</a></div>`).join('')}</div>`
 }
 function service(){
@@ -775,8 +1108,8 @@ function askCancel(id){
 }
 function orderCard(o,detail=false,repurchase=false){
  return `<section class="panel"><div class="btw"><h3>${o.merchantName}</h3><b class="status">${states[o.status][0]}</b></div><small>${esc(o.createdAt)}</small>
- ${o.items.map(i=>line(i)).join('')}
- <div class="sum"><span>商品 ¥${o.goodsTotal} · 运费 ¥${o.deliveryFee}</span><b>合计 ¥${o.total}</b></div>
+ ${o.estimate?'<small>部分规格重量未标，运费待档口确认。</small>':''}${o.items.map(i=>line(i)).join('')}
+ <div class="sum"><span>商品 ¥${o.goodsTotal} · 运费 ¥${o.deliveryFee}</span><b>${o.estimate?'预估':''}合计 ¥${o.total}</b></div>
  ${detail?`<div class="info"><h3>收货信息</h3><p>${esc(o.recipient)}　${o.phone?esc(o.phone.slice(0,3)+'****'+o.phone.slice(-4)):''}<br>${esc(o.address)}</p><p>缺货处理　${esc(o.stockChoice)}</p>${o.note?`<p>选果备注　${esc(o.note)}</p>`:''}<small>订单编号　${o.id}</small></div>`:''}
  ${claimSummary(o)}<div class="actions">${!repurchase&&o.status==='new'?`<button onclick="askCancel('${o.id}')">取消订单</button>`:''}${!detail?`<button onclick="openOrder('${o.id}')">订单详情</button>`:''}
  <button class="outline" onclick="reorder('${o.id}')">${covered(shop(o.merchantId))?'再买一次':'切换街道'}</button></div></section>`
@@ -801,7 +1134,7 @@ function orderDetail(){
 
 function chooseMode(m){
  mode=m;render()
- if(page==='home')$('screen').scrollTop=0
+ if(['home','categories','store','search'].includes(page))$('screen').scrollTop=0
 }
 function chooseZone(i){
  closeDialog()
@@ -822,7 +1155,7 @@ function photo(g){
 function average(g,m,q=selected(g,m)){
  const a=portions[g.id];if(!a)return ''
  const n=a[m==='bulk'?1:0],unit=(m==='bulk'&&a[3])||a[2]
- return n>1||unit==='斤'?`¥${(Math.round(rate(g,m,q)*100/n)/100).toFixed(2)}/${unit}`:''
+ return n>1||unit==='斤'?`¥${(Math.round(Math.round(rate(g,m,q)*100)/n)/100).toFixed(2)}/${unit}`:''
 }
 function stepper(g,m=mode,edit=false){
  const n=selected(g,m),label=g.name+' '+g[m].unit,can=covered(shop(g.seller))
@@ -845,55 +1178,87 @@ function selectBreak(id,n){
  if(!$('dialog').open)editQty(id,'bulk')
  if($('qty')){$('qty').value=n;quantityCost(id,'bulk')}
 }
+
+const positions12={p7:[0,0],p2:[1,0],p1:[2,0],p8:[0,1],p3:[1,1],p4:[2,1],p5:[0,2],p6:[1,2]}
+function thumb(g){
+ if(!positions12[g.id])return photo(g)
+ const [x,y]=positions12[g.id]
+ return `<span class="fruit photo12" role="img" aria-label="${g.name}商品示意图" style="background-position:${50*x}% ${50*y}%"></span>`
+}
+const unknownFreight=x=>x.jin<50&&!x.items.every(weight)
+const needsEstimate=gs=>gs.some(unknownFreight)
+
+function shipping12(g,m=mode){
+ const s=shop(g.seller),q=selected(g,m),p=g[m],prev=payable(),old=prev.find(a=>a.id===g.seller)
+ if(q>=p.stock)return '已达库存上限'
+ const next=groups({...cart,[g.id+'_'+m]:q+1}).find(a=>a.id===s.id)
+ if(!next)return ''
+ const active=[...prev.filter(a=>a.id!==s.id),next]
+ const extra=next.feeCents-(old?.feeCents||0),unit=p.unit.split('/').pop().trim()
+ if(next.problem)return next.problem
+ const est=needsEstimate(active)
+ if(q)return est?'运费待确认':extra?'再选 1 '+unit+' 运费增加 ¥'+money(extra):'再加不增运费'
+ if(prev.length===0)return `${est?'预估到手':'含运费'} ¥${total(active)}`
+ const cost=old?(extra?'运费增加 ¥'+money(extra):'同档口合送'):'另加 ¥'+money(extra).replace(/\.00$/,'')+' 运费'
+ return `${cost}<br><b>加购后${est?'预估共':'到手共'} ¥${total(active)}</b>`
+}
 function product(g){
  const s=shop(g.seller),q=selected(g),p=g[mode]
  if(!p)return ''
- return `<article class="product" id="product-${g.id}">
- <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}</button>
- <div class="copy"><button class="title" onclick="openProduct('${g.id}')">${g.name}</button>
- <p class="spec">${spec(g,mode)}</p>
+ return `<article class="product clean12" id="product-${g.id}">
+ <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')"><span class="pic12">${thumb(g)}</span><span class="title">${g.name}</span><span class="spec">${spec(g,mode)}</span></button>
+ <div class="copy">
  <button class="by" onclick="openSeller('${s.id}')">${icon('store',14)}${s.name} · 运费¥${s.fee}起${icon('next',12)}</button>
  <div class="price-row ${q?'expanded':''}">${currency(rate(g))}${stepper(g)}</div></div></article>`
 }
-function hero(g){
+function fruitBanner12(g){
+ if(g.id!=='p7')return `<article id="product-${g.id}" class="other12 feature12"><button class="fruitOpen" onclick="openProduct('${g.id}')"><span class="slot12">${thumb(g)}</span><span><strong>${g.name}</strong><small>${g.desc.split(' · ')[0]}</small><small>${spec(g,mode)}</small></span></button><div class="unit12">${currency(rate(g))}${stepper(g)}</div></article>`
+ return `<article id="product-p7" class="art12">
+ <button class="orchard12" aria-label="查看临海涌泉蜜橘详情" onclick="openProduct('p7')">
+ <strong>涌泉蜜橘</strong><span>台州临海 · 皮薄清甜</span>
+ <span class="cost12">${currency(rate(g))}<small>/ 2斤装</small></span></button>
+ <div class="add12">${stepper(g)}</div></article>`
+}
+function compact12(g){
+ const q=selected(g),p=g.retail
+ return `<article class="comp12" id="product-${g.id}"><button class="fruitOpen" onclick="openProduct('${g.id}')"><span class="slot12">${thumb(g)}</span><span><strong>${g.name}</strong><small>${p.unit}</small></span></button><div class="unit12 ${q?'withQty':''}">${currency(rate(g))}${stepper(g)}</div></article>`
+}
+function alt12(g,i,a){
  const s=shop(g.seller)
- return `<article id="product-${g.id}" class="lead">
- <button class="orchard" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}<span class="where">${g.id==='p7'?'台州 · 临海':g.id==='p8'?'台州 · 玉环':'路桥果市'}</span><strong>${g.id==='p7'?'涌泉蜜橘':g.name}</strong>
- <span>${g.desc.split(' · ')[0]}　|　${g.retail.unit.replaceAll(' ','')}</span></button>
- <div class="leadprice">${currency(g.retail.price)}<small>${average(g,'retail')}</small>${stepper(g)}</div>
- <button class="leadshop" onclick="openSeller('${s.id}')">${icon('store',17)}<b>${s.name}</b>${arrow}<span>运费 ¥${s.fee}起 · ${s.cutoff} 截单</span></button></article>`
+ return `<article id="product-${g.id}" class="other12${a.length%2===1&&i===a.length-1?' row12':''}">
+ <button class="fruitOpen" onclick="openProduct('${g.id}')"><span class="slot12">${thumb(g)}</span><span><strong>${g.name}</strong><small>${g.retail.unit}</small></span></button>
+ <div class="unit12">${currency(rate(g))}${stepper(g)}</div>
+ <div class="ship12">${shipping12(g)}</div></article>`
 }
-function plusOne(g){
- const q=selected(g),s=shop(g.seller)
- return `<button class="miniAdd" aria-label="${q?'调整':'加入购物车，'}${g.name}" onclick="${q?`editQty('${g.id}','retail')`:`change('${g.id}','retail',1)`}">${q?'<b>'+q+'</b>':icon('plus',18)}</button>`
+function leaderPrice12(g,s){
+ const old=groups().find(x=>x.id===s.id)
+ if(old?.problem)return old.problem
+ if(!selected(g)&&!old&&!payable().length&&weight({id:g.id,mode:'retail'})&&s.min<=rate(g))return `<b class="amount12">含运费 ¥${money(Math.round(rate(g)*100)+Math.round(s.fee*100))}</b>`
+ return `运费 ¥${s.fee}起`
 }
-function mini(g){
- return `<article id="product-${g.id}" class="miniGood"><button onclick="openProduct('${g.id}')" aria-label="查看${g.name}详情"><div>${photo(g)}</div><span><b>${g.name}</b><small>${g.retail.unit}</small><strong>¥${g.retail.price.toFixed(2)}</strong></span></button>${plusOne(g)}</article>`
-}
-function other(g,show){
- const s=shop(g.seller),q=selected(g),old=groups().find(a=>a.id===g.seller)
- const after=groups({...cart,[g.id+'_retail']:q+1}),next=after.find(x=>x.id===g.seller)
- const can=after.filter(a=>!a.problem&&(!off.includes(a.id)||a.id===s.id))
- const delta=next.feeCents-(old?.checked?old.feeCents:0)
- const extra=delta>0?(payable().length?'另加 ¥':'运费 ¥')+money(delta).replace('.00','')+(payable().length?' 运费':''):'不加运费'
- const quote=!q&&show&&payable().length&&can.length>1&&!next.problem&&!old?.checked
- return `<article class="otherrow" id="product-${g.id}"><div class="otherflex"><button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}</button>
- <div class="otherinfo"><button class="othername" onclick="openProduct('${g.id}')">${g.name}　<small>${g.retail.unit}</small></button>
- <button class="otherby" onclick="openSeller('${s.id}')">${s.name}　<span>${extra}${quote?' · 分开送':''}</span></button><div class="otherprice"><strong>¥${g.retail.price.toFixed(2)}</strong>${quote?`<small class="projection">加购后到手共 ¥${total(can)}</small>`:''}${stepper(g)}</div></div></div>
- </article>`
-}
-function inStock(m){return goods.filter(g=>enabled(g,m)&&covered(shop(g.seller)))}
 function retail(){
  const list=inStock('retail')
  if(!list.length)return empty('这个街道暂无可买商品','切换街道查看其他档口','切换街道','pickArea()')
- const g=list[0],same=list.filter(x=>x.seller===g.seller&&x!==g),different=list.filter(x=>x.seller!==g.seller)
- return `${hero(g)}
- ${same.length?`<section class="samepick"><div class="rh"><h3>同店再挑</h3><button onclick="openSeller('${g.seller}')">${icon('truck',17)}同档口合送 · 满50斤按重货${arrow}</button></div>
- <div class="minilist">${same.sort((a,b)=>a.id==='p2'?-1:b.id==='p2'?1:0).slice(0,2).map(mini).join('')}</div></section>`:''}
- <section class="others"><div class="rh"><h3>${different.length?'其他档口':'更多鲜果'}</h3><button onclick="gotoCategory('全部')">全部水果 ${arrow}</button></div>
- ${different.map(x=>other(x,true)).join('')}
+ const g=list[0],s=shop(g.seller),same=list.filter(x=>x.seller===g.seller&&x!==g),different=list.filter(x=>x.seller!==g.seller)
+ return `<section class="prime12">${fruitBanner12(g)}
+ <button class="vendor12" onclick="openSeller('${s.id}')">${icon('store',18)}<strong>${s.name}</strong>${arrow}<span>${leaderPrice12(g,s)}　${s.cutoff} 截单</span></button>
+ ${same.length?`<div class="comptop12"><h3>同店再挑</h3><button onclick="openSeller('${s.id}')">${icon('truck',17)}同档口合送${arrow}</button></div><div class="duo12">${same.sort((a,b)=>a.id==='p2'?-1:b.id==='p2'?1:0).slice(0,2).map(compact12).join('')}</div>`:''}
+ </section>
+ <section class="more12">
+ <div class="morehead12"><h3>${different.length?'其他档口':'市场档口'}</h3><button onclick="gotoCategory('全部')">全部水果 ${arrow}</button></div>
+ ${sellers.filter(x=>different.some(g=>g.seller===x.id)).map(st=>`<section class="seller12"><button class="vendor12" onclick="openSeller('${st.id}')">${icon('store',17)}<strong>${st.name}</strong>${arrow}<span>单独配送 · 运费 ¥${st.fee}起</span></button><div class="fruitline12">${different.filter(x=>x.seller===st.id).map(alt12).join('')}</div></section>`).join('')}
  <button class="region" onclick="visit('guide')">台州果历 · 涌泉蜜橘和玉环文旦怎么挑？${arrow}</button></section>`
 }
+function homepage(){
+ const bulk=mode==='bulk',hist=bulk&&orders.some(o=>o.bulk&&o.status!=='cancelled')
+ return `<div class="newhome"><div class="apptop"><div class="brand">${mark}<h1>路桥果市</h1><span class="place12">台<br>州</span></div>${locate()}<button class="mag" aria-label="搜索水果或档口" onclick="startSearch()">${icon('search',19)}<span>搜索</span></button></div>
+ <div class="shopmode">${modes()}<button class="shoplink" onclick="visit('${hist?'again':'market'}')">${icon(hist?'orders':'store',17)}${hist?'上次采购':'逛档口'}${arrow}</button></div>
+ ${!LQ.durable?'<div class="alert">浏览器未启用存储，仅当前页可用。</div>':''}
+ ${bulk?wholesale():retail()}${disclaimer()}</div>`
+}
+
+
+function inStock(m){return goods.filter(g=>enabled(g,m)&&covered(shop(g.seller)))}
 function wholesale(){
  const list=inStock('bulk')
  const ss=sellers.filter(s=>list.some(x=>x.seller===s.id))
@@ -908,20 +1273,11 @@ function wholesale(){
  ${list.filter(g=>g.seller===bulkShop).map(g=>{
  const q=selected(g),p=g.bulk
  return `<article id="product-${g.id}" class="case"><div class="caseinfo">
- <button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}</button><div class="otherinfo">
+ <button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${thumb(g)}</button><div class="otherinfo">
  <button class="casename" onclick="openProduct('${g.id}')">${g.name}<small>${p.unit.split('/')[0]} · ${average(g,'bulk')} · 余${p.stock}${p.unit.split('/').pop().trim()}</small></button>
  <div class="otherprice">${currency(rate(g))}${stepper(g)}</div></div></div>${tier(g,q)}</article>`
  }).join('')}</div>`
 }
-function homepage(){
- const bulk=mode==='bulk',history=bulk&&orders.some(o=>o.bulk&&o.status!=='cancelled')
- return `<div class="newhome"><div class="apptop"><div class="brand">${mark}<h1>路桥果市</h1></div>${locate()}<button class="mag" aria-label="搜索水果或档口" onclick="startSearch()">${icon('search',22)}</button></div>
- <div class="shopmode">${modes()}<button class="shoplink" onclick="visit('${history?'again':'market'}')">${icon(history?'orders':'store',17)}${history?'上次采购':'逛档口'}</button></div>
- ${!LQ.durable?'<div class="alert">浏览器未启用存储，仅当前页可用。</div>':''}
- ${bulk?wholesale():retail()}${disclaimer()}</div>`
-}
-
-
 function groupHtml(g,editable=true){
  return `<div class="panel" id="basket-${g.id}"><div class="btw">
  <div class="row">${editable?`<button class="selectShop" role="checkbox" aria-label="选择${g.name}结算" aria-checked="${g.checked}" ${g.problem?'disabled':''} onclick="toggleGroup('${g.id}')"><span>${g.checked?icon('check',15):''}</span></button>`:''}
@@ -929,20 +1285,20 @@ function groupHtml(g,editable=true){
  ${editable?`<button class="light" onclick="${covered(g)?`openSeller('${g.id}')`:`removeGroup('${g.id}')`}">${covered(g)?'同店再挑':'移除该档口'}</button>`:'<small>独立配送</small>'}</div>
  ${g.problem?`<div class="alert">${g.problem}，保留在购物车</div>`:''}
  ${g.items.map(i=>line(i,editable)).join('')}
- ${g.items.some(i=>i.mode==='bulk')?`<p class="muted">${g.items.every(weight)?'约 '+g.jin+' 斤 · ':''}${g.items.every(weight)?'':'部分规格未标重量，运费待确认。'}满 50 斤重货运费 ¥${g.heavy} / 单 · ${g.cutoff} 截单</p>`:''}
- ${!editable?`<label class="picknote">给${g.name}的备注<textarea class="side-note" aria-label="给${g.name}的备注" maxlength="120" placeholder="选果偏好，仅当前页可见" oninput="storeNotes['${g.id}']=this.value">${esc(storeNotes[g.id]||'')}</textarea></label>`:''}
- <div class="sum"><span>${g.jin>=50?'重货':''}配送费</span><span>${covered(g)?'¥'+money(g.feeCents):'不可配送'}</span></div>
- <div class="sum"><small>商品 ¥${money(g.goodsTotal)}</small><strong>${g.problem?'暂不结算':'小计 ¥'+money(g.total)}</strong></div></div>`
+ ${unknownFreight(g)||g.items.some(i=>i.mode==='bulk')?`<p class="muted">${g.items.every(weight)?'约 '+g.jin+' 斤 · ':''}${unknownFreight(g)?'部分规格未标重量，运费待确认。':''}满 50 斤重货运费 ¥${g.heavy} / 单 · ${g.cutoff} 截单</p>`:''}
+ ${!editable?`<label class="picknote">给${g.name}的备注<textarea class="side-note" aria-label="给${g.name}的备注" maxlength="120" placeholder="选果偏好，仅当前页可见" oninput="storeNotes['${g.id}'+mode]=this.value">${esc(storeNotes[g.id+mode]||'')}</textarea></label>`:''}
+ <div class="sum"><span>${unknownFreight(g)?'预估':g.jin>=50?'重货':''}配送费</span><span>${covered(g)?'¥'+money(g.feeCents):'不可配送'}</span></div>
+ <div class="sum"><small>商品 ¥${money(g.goodsTotal)}</small><strong>${g.problem?'暂不结算':(unknownFreight(g)?'预估小计 ¥':'小计 ¥')+money(g.total)}</strong></div></div>`
 }
 function basket(gs){
  const check=page==='checkout',active=gs.filter(g=>g.checked),unpaid=gs.length-active.length
- return `${check?subhead('确认订单','',"go('cart')"):`<header class="head btw"><h2>购物车</h2>${locate()}</header>`}
- <div class="inner">${gs.length?`${check?addressForm():''}
- <div class="explain">${icon('truck',19)}<span>${active.length?`已选 ${active.length} 家，${active.length>1?'分开配送':'同店合送'} · 运费 ¥${total(active,'feeCents')}`:'请勾选可配送的档口'}${unpaid?'。另有 '+unpaid+' 家留在购物车':''}</span></div>
+ return `${check?subhead('确认订单','',"go('cart')"):`<header class="head btw"><h2>购物车</h2>${locate()}</header>${cartSwitcher()}`}
+ <div class="inner">${count(otherMode())?`<div class="cartHint">${mode==='bulk'?'家庭买果':'整箱采购'}另有 ${count(otherMode())} 件，分开结算。</div>`:''}${gs.length?`${check?addressForm():''}
+ <div class="explain">${icon('truck',19)}<span>${active.length?`已选 ${active.length} 家，${active.length>1?'分开配送':'同店合送'} · ${needsEstimate(active)?'预估':''}运费 ¥${total(active,'feeCents')}`:'请勾选可配送的档口'}${unpaid?'。另有 '+unpaid+' 家留在购物车':''}</span></div>
  ${(check?active:gs).map(g=>groupHtml(g,!check)).join('')}
  ${check?`<section class="panel"><b>缺货时</b><div class="chips">${['联系我确认','取消缺货商品'].map(v=>`<button aria-pressed="${v===stockChoice}" onclick="setStockChoice('${v}')">${v}</button>`).join('')}</div></section>`:''}
  ${active.length?summary(active):''}
- <p class="muted">${check?'仅供本机试用。收货人、手机号、详细地址和自由备注只在当前页面显示，不写入共享订单。':'按各档口起送金额及街道分别结算。到达时间由档口确认。'}</p>`:empty('购物车还是空的','看看路桥市场里有什么','去挑水果',"go('home')")}</div>`
+ <p class="muted">${check?'仅供本机试用。收货人、手机号、详细地址和自由备注只在当前页面显示，不写入共享订单。':'按各档口起送金额及街道分别结算。到达时间由档口确认。'}</p>`:empty((mode==='bulk'?'采购单':'家庭购物车')+'还是空的','看看路桥市场里有什么','去挑水果',"go('home')")}</div>`
 }
 function checkout(){
  data();const sel=payable()
@@ -963,15 +1319,15 @@ function submit(){
     p.stock-=i.qty;delete db.cart[i.id+'_'+i.mode]
    }
    const oid=id+'-'+(index+1)
-   const o={id:oid,merchantId:g.id,merchantName:db.settings[g.id].name,items:g.items.map(i=>({...i,name:clean(i.name),unit:clean(i.unit)})),bulk:g.items.some(i=>i.mode==='bulk'),goodsTotal:money(g.goodsTotal),deliveryFee:money(g.feeCents),total:money(g.total),status:'new',issue:false,recipient:'本机顾客',phone:'',street:streets[zone],address:streets[zone]+' · 地址已隐藏',note:stockChoice,stockChoice,createdAt:new Date().toLocaleString('zh-CN')}
+   const o={id:oid,estimate:unknownFreight(g),merchantId:g.id,merchantName:db.settings[g.id].name,items:g.items.map(i=>({...i,name:clean(i.name),unit:clean(i.unit)})),bulk:g.items.some(i=>i.mode==='bulk'),goodsTotal:money(g.goodsTotal),deliveryFee:money(g.feeCents),total:money(g.total),status:'new',issue:false,recipient:'本机顾客',phone:'',street:streets[zone],address:streets[zone]+' · 地址已隐藏',note:stockChoice,stockChoice,createdAt:new Date().toLocaleString('zh-CN')}
    created.push(o)
   }
   db.orders.unshift(...created)
  })
  if(!ok){data();go('cart');return tip('库存、报价或购物车已变化，请重新核对')}
  for(const o of created){
-  privateInfo[o.id]={recipient:recipient.trim(),address:streets[zone]+' '+address.trim(),phone:phone.trim(),note:storeNotes[o.merchantId]||''}
-  delete storeNotes[o.merchantId]
+  privateInfo[o.id]={recipient:recipient.trim(),address:streets[zone]+' '+address.trim(),phone:phone.trim(),note:storeNotes[o.merchantId+mode]||''}
+  delete storeNotes[o.merchantId+mode]
  }
  data();snapshot='';go('orders');tip('已在本机生成 '+created.length+' 笔订单，无实际扣款')
 }
@@ -985,7 +1341,7 @@ function bottom(gs,n){
  const act=check?'submit()':cartPage?'checkout()':"go('cart')"
  const label=check?'提交订单':cartPage?'去结算 ('+qty+')':mode==='bulk'?'核对采购单':'去结算'
  return `${check?'<div class="receipt-disclaimer">仅本机联动 · 不付款、不配送</div>':''}<div class="checkout ${['home','categories','cart'].includes(page)?'':'child'}">
- <div>${sel.length?`<b>到手合计 <strong>¥${total(sel)}</strong></b><small>${qty} ${sel.every(s=>s.items.every(i=>i.mode==='bulk'&&i.unit.endsWith('箱')))?'箱':'件'} · ${sel.length} 家 · 含运费 ¥${total(sel,'feeCents')}</small>`:'<b>未选可结算的档口</b><small>请查看起送、库存和配送范围</small>'}</div>
+ <div>${sel.length?`<b>${needsEstimate(sel)?'预估合计':'到手合计'} <strong>¥${total(sel)}</strong></b><small>${qty} ${sel.every(s=>s.items.every(i=>i.mode==='bulk'&&i.unit.endsWith('箱')))?'箱':'件'} · ${sel.length} 家 · ${needsEstimate(sel)?'运费待确认':'含运费 ¥'+total(sel,'feeCents')}</small>`:'<b>未选可结算的档口</b><small>请查看起送、库存和配送范围</small>'}</div>
  <button class="primary" ${!sel.length&&(cartPage||check)?'disabled':''} onclick="${act}">${sel.length?label:cartPage?'去结算':'查看购物车'}</button></div>`
 }
 function cancelOrder(id){
@@ -1006,7 +1362,7 @@ function reorder(id){
  if(!covered(shop(o.merchantId)))return pickArea()
  if(o.items.some(i=>!enabled(item(i.id),i.mode)||selected(item(i.id),i.mode)+i.qty>Math.min(999,item(i.id)[i.mode].stock)))return tip('库存不足或商品已下架，请重新选择')
  for(const i of o.items){const k=i.id+'_'+i.mode;cart[k]=(cart[k]||0)+i.qty}
- off=off.filter(x=>x!==o.merchantId)
+ mode=o.items[0].mode;off=off.filter(x=>x!==o.merchantId+'_'+mode)
  if(persist()){go('cart');tip('已按当前报价加入，请核对金额')}
 }
 function afterSales(id){
@@ -1034,7 +1390,7 @@ function claimSummary(o){
  return o.claim?`<div class="advice">${esc(o.claim.name)} × ${o.claim.qty} · ${esc(o.claim.reason)}<br>售后${({pending:'待处理',accepted:'已受理',closed:'已办结'})[o.claim.status]} · 无实际退款</div>`:`<button class="light" onclick="afterSales('${o.id}')">申请售后 ${arrow}</button>`
 }
 function resetAsk(){
- showDialog('重置本机果市数据？',`<p>这会还原同一浏览器内的商品、订单、费率和购物车，仅影响本机果市试用记录。</p><div class="choices"><button class="outline" onclick="closeDialog()">取消</button><button class="primary" onclick="if(LQ.reset())location.reload()">确认重置</button></div>`)
+ showDialog('重置本机果市数据？',`<p>这会还原同一浏览器内的商品、订单、费率和购物车，仅影响本机果市试用记录。</p><div class="choices"><button class="outline" onclick="closeDialog()">取消</button><button class="primary" onclick="reset12()">确认重置</button></div>`)
 }
 function sync(){
  const previous=signature(payable())
@@ -1046,6 +1402,5 @@ function sync(){
  render()
 }
 LQ.on(sync);window.addEventListener('pageshow',e=>{if(e.persisted)sync()})
-data();render()
-
+restorePrefs();data();render()
 </script></body></html>
