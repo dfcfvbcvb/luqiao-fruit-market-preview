@@ -1208,6 +1208,231 @@ button{touch-action:manipulation}
  #screen .feature15 .sellerLink13{min-height:46px}
 }
 
+
+/* Mobile actions */
+:root{--action16:#104737;--hint16:#edf3ef;--line16:#d4ded8;--wine16:#762c3a}
+#screen .newhome.giftHome{--action16:var(--wine16);--hint16:#f5eae8}
+button,summary,label{ -webkit-tap-highlight-color:transparent }
+button,summary{transition:background-color .15s ease,color .15s ease,transform .14s ease-out,filter .12s ease}
+button:not(:disabled):active,summary:active{opacity:1;filter:brightness(.87);transition-duration:0s}
+button:focus-visible,summary:focus-visible{outline:2px solid #9d6c37;outline-offset:-2px}
+#bar .checkout .primary,.app #screen button.primary,#dialog .primary{
+ display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:0;
+ background:var(--action16);color:white;border:0;border-radius:8px;padding:0 20px;font-size:16px;line-height:1.35;font-weight:620;gap:6px;white-space:nowrap
+}
+#bar .checkout .primary{min-width:clamp(131px,35vw,162px)}
+#bar .checkout.giftFoot .primary,#dialog #chooser15 .primary,#dialog .wrap15 .primary{background:var(--wine16)}
+#bar .checkout.giftFoot .primary{min-width:42%}
+#bar .checkout .forward16{gap:4px}
+#bar .checkout{padding-inline:var(--gutter,16px);padding-top:9px;background:#fffefb;box-shadow:0 -4px 18px #212a1e06;min-height:66px;align-items:center}
+#bar .checkout:not(.child){padding-bottom:0}
+#screen[data-page=categories] .front>.chips{display:grid;grid-template-columns:.72fr repeat(4,1fr);gap:2px;overflow:visible;width:100%;margin-inline:0}
+#screen[data-page=categories] .front>.chips button{font-size:clamp(12px,3.45vw,14px);min-width:0;padding:0}
+#bar .checkout>div:first-child{min-width:0}
+#bar .checkout strong{font-variant-numeric:tabular-nums;font-size:23px;line-height:1.2;letter-spacing:-.015em}
+#bar .checkout:not(.giftFoot) strong{color:#173e32}
+#bar .giftFoot strong{color:#712536}
+#bar .checkout b{font-size:13px;line-height:1.5;font-weight:540}
+#bar .checkout small{font-size:12px;color:#5d6660;margin-top:2px}
+#bar .goto-cart{min-height:46px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#bar .primary:disabled,.app #screen .primary:disabled,#dialog .primary:disabled{background:#e4e9e6;color:#68746d;opacity:1}
+.app .actions button,.app #screen .outline,#dialog .outline{min-height:44px;font-size:14px;line-height:1.4;border-radius:8px}
+.app #screen .actions{column-gap:8px}
+.app #screen .actions button{padding:0 13px;background:white;border:1px solid #d4ddd7;color:#384a41}
+.app #screen .actions .outline{color:var(--action16);font-weight:630;border-color:#79a08d;background:#fff}
+.app #screen .actions button[onclick^=askCancel]{padding-left:0;margin-right:auto;border-color:transparent;color:#646963;font-size:13px}
+.app #screen .actions button:disabled{opacity:1;background:#f1f3f1;color:#6c776f;border-color:#e1e5df}
+#dialog .choices{gap:12px}
+#dialog .choices .primary[onclick*="cancelOrder"],#dialog .choices .primary[onclick*="reset12"],#dialog .choices .primary[onclick*="putPlan15"]{background:#963d2f}
+#dialog .dialog-h>button{width:44px;min-height:44px;display:grid;place-items:center;background:radial-gradient(circle,#f1f3f0 48%,transparent 51%);color:#334138}
+#dialog .dialog-h>button svg{width:18px;height:18px}
+#screen .stepper.adjuster16{position:relative;display:flex;justify-content:flex-end;align-items:center;height:46px;gap:0;padding:0;flex:none}
+#screen .stepper.adjuster16.chosen{border-radius:8px;isolation:isolate;overflow:visible;position:relative;inset:auto;width:132px;min-width:132px;height:46px}
+#screen .adjuster16.chosen::before{content:"";position:absolute;inset:6px 4px;background:#fff;border:1px solid var(--line16);border-radius:7px;z-index:-1}
+#screen .adjuster16 button,#screen .price-row.expanded .stepper.adjuster16 button{
+ width:44px;min-width:44px;height:46px;display:grid;place-items:center;position:relative;flex-shrink:0;padding:0;
+ font-size:16px;font-weight:600;line-height:1.2;border-radius:8px
+}
+#screen .adjuster16 .qty{font-variant-numeric:tabular-nums;color:#163c30}
+#screen .adjuster16 .qty span{border:0;padding:0}
+#screen .adjuster16 button:before,#screen .price-row.expanded .stepper.adjuster16 button:before{width:33px;height:33px;background:transparent;border:0;border-radius:50%;box-sizing:border-box}
+#screen .adjuster16 button.qty:before{display:none}
+#screen .adjuster16 button.add:before,#screen .price-row.expanded .stepper.adjuster16 button.add:before{background:var(--action16);border:0;width:31px;height:31px}
+#screen .stepper.adjuster16 button.add:disabled{opacity:1;color:#718078}
+#screen .stepper.adjuster16 button.add:disabled:before{background:#dfe7e2}
+#screen .stepper.adjuster16 button svg{stroke-width:2.2;position:relative}
+#screen .stepper.adjuster16 .take16{color:#1c513e}
+#screen .feature15 .offer13 .adjuster16{margin:0}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add{color:#fff;background:var(--action16);border-radius:8px;min-width:132px;display:flex;justify-content:center;align-items:center;gap:7px;font-size:15px;line-height:1.3;letter-spacing:.03em;font-weight:610}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add:before,#screen .feature15 .offer13 .adjuster16:not(.chosen) .add:after{content:none}
+#screen .feature15 .offer13 .adjuster16.chosen:before{inset:2px 0}
+#screen .feature15 .offer13 .adjuster16.chosen button:not(.qty):before{width:36px;height:36px}
+#screen .feature15 .offer13 .offerInfo{min-width:0}
+#screen .feature15 .offer13 .offerInfo small{overflow-wrap:anywhere}
+#screen .grid13 .each13 .eachCost13,#screen .clean12 .price-row{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;margin:0;min-height:46px;gap:0
+}
+#screen .grid13 .each13 .eachCost13 .adjuster16,#screen .clean12 .price-row .adjuster16{margin:0 -5px 0 auto}
+#screen .grid13 .each13 .eachCost13 .adjuster16.chosen,#screen .clean12 .price-row .adjuster16.chosen{width:calc(100% + 10px);max-width:none;margin:0 -5px;justify-content:space-between}
+#screen .grid13 .each13 .eachCost13 .qty,#screen .clean12 .price-row .qty{flex:1}
+#screen .grid13 .each13 .open13 small,#screen .clean12 .picture .spec{min-height:22px;display:flex;align-items:center}
+#screen .pickedPrice16{color:#505b52;font-size:13px;display:flex;gap:4px;align-items:baseline;line-height:1.25;flex-wrap:wrap}
+#screen .pickedPrice16 strong.price{font-size:19px;color:var(--price);line-height:1.1;display:inline-block;padding:0;font-weight:680}
+#screen .pickedPrice16 .price small,#screen .grid13 .each13 .open13 .pickedPrice16 .price small{display:inline;min-height:0;margin:0;color:inherit;font-size:12px;line-height:1}
+#screen .cart-line .adjuster16{margin-right:-5px}
+#screen .grid13 .each13 .saveFruit{margin-right:-6px}
+#screen .grid13 .each13 .saveFruit[aria-pressed=true],#screen .photostory13 .saveFruit[aria-pressed=true]{color:#a43e2b}
+#screen .caseinfo .otherprice{flex-wrap:wrap}
+#screen .caseinfo .otherprice .adjuster16{margin-left:auto;margin-right:-5px}
+#screen .spec-choices button,#screen .zones button,#dialog .zones button,.app .interval15 button,.app .greetings15 button,.app .times15 button,#dialog .greetings15 button{border-radius:9px}
+#screen .spec-choices button[aria-pressed=true],#dialog .zones button[aria-pressed=true],#screen .times15 button[aria-pressed=true]{box-shadow:inset 0 0 0 .5px var(--action16)}
+#screen .giftTabs button[aria-pressed=true]:before{background:#712938}
+#screen .giftTabs button:before{border-radius:9px}
+#screen .giftTabs button{min-height:46px}
+#screen .familyRow15 .stepper button{min-width:44px;min-height:44px}
+
+
+#dialog:has(.countSheet16){max-height:94dvh;padding:13px 19px calc(16px + env(safe-area-inset-bottom));background:#fffefb}
+#dialog:has(.countSheet16) .dialog-h h2{font-size:21px;letter-spacing:.01em}
+#dialog .sku16,#dialog .adjust16,#dialog .commit16,#dialog .quote16{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#dialog .sku16{justify-content:flex-start;padding-block:9px 16px;border-bottom:1px solid var(--line);gap:14px}
+#dialog .sku16 img.fruit{width:68px;height:68px;aspect-ratio:1;object-fit:contain;border-radius:10px}
+#dialog .sku16 b{font-size:16px;font-weight:600}
+#dialog .sku16 small{display:block;font-size:13px;margin-top:5px;color:#526259}
+#dialog .adjust16{margin:14px 0 12px}
+#dialog .adjust16 label{font-weight:600;font-size:15px}
+#dialog .adjust16 label small{font-weight:450}
+#dialog .tally16{display:flex;align-items:center;gap:0;background:#edf2ed;border-radius:8px}
+#dialog .tally16 button{width:44px;height:44px;display:grid;place-items:center;color:var(--action16);border-radius:50%}
+#dialog .tally16 button:disabled{color:#77857f;opacity:.68}
+#dialog #qty{width:56px;min-height:44px;text-align:center;font-size:19px;font-weight:650;background:#fafbf8;border-radius:7px;box-shadow:inset 0 0 0 1px #dce6df}
+#dialog #qty[aria-invalid=true]{box-shadow:inset 0 0 0 1px #ad442c}
+#dialog #qty:focus{outline:2px solid #32694f;outline-offset:-2px}
+#dialog .preset16{display:flex;gap:8px;margin-bottom:14px}
+#dialog .preset16 button{flex:1;min-height:44px;min-width:44px;background:#fff;color:#34483e;font-size:14px;font-weight:550;border:1px solid #d9dfd9;border-radius:9px}
+#dialog .preset16 button[aria-pressed=true]{border-color:#2c5e46;color:#133f30;font-weight:650;background:#e4f0e7}
+#dialog .quote16{padding:7px 0;font-size:14px;color:#344e40}
+#dialog .commit16{border-top:1px solid #e4e8df;margin-top:8px;padding-top:14px;gap:6px;position:sticky;bottom:0;background:#fffefb}
+#dialog #cost{font-size:17px;color:#87371e;line-height:1.35;overflow-wrap:anywhere}
+#dialog #saveqty{min-width:41%}
+#dialog .countSheet16 .warning{color:#9a3721}
+#dialog .countSheet16 small{font-size:13px}
+#bar .primary:not(:disabled):active,#screen .primary:not(:disabled):active,#dialog .primary:not(:disabled):active,#screen .stepper button:not(:disabled):active,#dialog .tally16 button:not(:disabled):active,#screen .actions button:not(:disabled):active,#screen .saveFruit:active,.preset16 button:active,.greetings15 button:active,.giftTabs button:active,.spec-choices button:active,.chips button:active{transform:scale(.963);filter:brightness(.88);transition-duration:0s}
+#screen .stepper .qty:active{background:#dae7db}
+#nav .nav-item:active svg{transform:scale(.88)}
+#screen button.tapDone16,#screen svg.tapDone16,#bar .tapDone16,#nav .badge.tapDone16{animation:tap16 .21s ease-out}
+@keyframes tap16{0%{scale:.88}52%{scale:1.09}100%{scale:1}}
+@media(max-width:360px){
+ #bar .checkout{padding-inline:11px}
+ #bar .checkout .primary{min-width:119px;padding-inline:13px;font-size:15px}
+ #bar .checkout strong{font-size:20px}
+ #bar .checkout.giftFoot .primary{min-width:130px}
+ #screen .feature15 .offer13{gap:5px}
+ #screen .feature15 .sellerLink13{gap:2px}
+ #screen .grid13 .each13 .open13 small{font-size:12px}
+ #screen .cart-line .btw{column-gap:1px}
+ #screen .cart-line .btw>b{font-size:14px}
+ #screen .caseinfo .otherprice{margin-top:0;gap:2px}
+ #screen .caseinfo .otherprice .price{font-size:20px}
+ #screen .pickedPrice16 strong.price{font-size:17px}
+ #screen .pickedPrice16{font-size:12px}
+ .app #screen .actions button{font-size:13px;padding-inline:10px}
+ #dialog:has(.countSheet16){padding:8px 15px calc(10px + env(safe-area-inset-bottom))}
+ #dialog .sku16{padding-block:5px 10px}
+ #dialog .sku16 img.fruit{width:56px;height:56px}
+ #dialog .adjust16{margin:10px 0}
+ #dialog .adjust16 label{font-size:14px}
+ #dialog .adjust16 label small{font-size:12px}
+ #dialog .preset16{gap:6px;margin-bottom:10px}
+ #dialog .rates button small{font-size:12px}
+ #dialog .rates button b{font-size:15px}
+ #dialog #cost{font-size:15px}
+ #dialog #saveqty{padding-inline:14px}
+ #dialog .commit16{padding-top:10px}
+}
+@media(prefers-reduced-motion:reduce){button,button *,summary,#nav .badge,button:active,summary:active{transition:none!important;animation:none!important}button:active,button:active svg{transform:none!important}}
+
+#screen .clean12 .picture{max-height:none}
+#screen .feature15 .offer13{padding-top:12px}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add{width:132px;min-height:44px;height:44px}
+#screen .stepper.adjuster16.chosen .add,#screen .stepper.adjuster16.chosen .take16{color:var(--action16)}
+#screen .stepper.adjuster16.chosen button:not(.qty)::before,#screen .price-row.expanded .stepper.adjuster16.chosen button:not(.qty)::before{display:none}
+#screen .stepper.adjuster16.chosen .qty{font-size:16px;line-height:1;color:#19372e}
+#screen .stepper.adjuster16.chosen .qty:before,#screen .price-row.expanded .stepper.adjuster16.chosen .qty:before{
+ content:"";display:block;position:absolute;inset:7px 0;z-index:-1;background:#f1f5f1;border-inline:1px solid #e1e8e2;width:auto;height:auto;border-radius:0
+}
+#screen .feature15 .stepper.adjuster16.chosen .qty:before{inset:3px 0}
+#screen .stepper.adjuster16.chosen button:disabled,#screen .price-row.expanded .stepper.adjuster16.chosen button:disabled{color:#a0aca2}
+#screen .stepper.adjuster16.chooseCases16 .add{width:80px;padding:0;border:0;isolation:isolate;color:#164837;position:relative;font-size:14px;font-weight:580;min-height:44px}
+#screen .stepper.adjuster16.chooseCases16 .add:before{position:absolute;inset:6px 4px;border:1px solid #9eb8a9;background:#f9fbf8;border-radius:6px;width:auto;height:auto;z-index:-1}
+#screen .stepper.adjuster16.chosen button:not(:disabled):active{background:#dce9df}
+#screen .stepper.adjuster16.chosen button:not(:disabled):active:before{background:transparent}
+#screen .caseinfo .otherprice .adjuster16{margin-right:-4px}
+#screen .caseinfo .otherprice>.price{margin-right:auto}
+#screen .focus-img+.inner .panel:first-child>.btw:first-child{padding-right:0}
+#screen .giftTabs button[aria-pressed=false]:before{background:none;border:0}
+#screen .giftTabs button[aria-pressed=false]{color:#68504b}
+#screen .giftTabs button:before{border-radius:6px;inset:6px 0}
+#screen .giftTabs button[aria-pressed=true]:before{background:#f0e1dc;border:0}
+#screen .giftTabs button[aria-pressed=true]{color:#6a202e;font-weight:700}
+#screen .giftTabs button[aria-pressed=false]:active{background:#f4ede8}
+#screen .giftTabs{gap:2px;min-height:59px}
+#screen .giftTabs button{font-size:clamp(13px,3.65vw,15px)}
+#screen .panel .spec-choices button,.app .greetings15 button,#dialog .greetings15 button,.app .times15 button,.app .interval15 button,#dialog .zones button{border-radius:6px}
+#screen .spec-choices button[aria-pressed=true],#dialog .zones button[aria-pressed=true],#screen .times15 button[aria-pressed=true]{box-shadow:none;background:#eaf2eb;border:1px solid #32694c;color:#133e30}
+#screen .chips:not(.orderfilters) button{border-radius:6px;background:transparent;min-height:44px;position:relative;isolation:isolate;box-shadow:none;font-size:14px}
+#screen .chips:not(.orderfilters) button[aria-pressed=true]:before{content:'';inset:5px 0;position:absolute;background:#e3eee6;border-radius:6px;z-index:-1}
+#screen .chips:not(.orderfilters) button[aria-pressed=true]{color:#143f32}
+#screen .search-field{border-radius:9px}
+#screen .search-field b{background:none;border-radius:0;color:var(--action16);border-left:1px solid var(--line16);height:21px;padding:0 15px;font-weight:570}
+#bar .detailBar16{gap:8px;padding-inline:15px}
+#bar .detailBar16 .utility16{position:relative;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:3px;min-height:46px;width:54px;min-width:46px;font-size:12px;line-height:1.25;color:#36473e}
+#bar .detailBar16 .utility16[aria-pressed=true]{color:#9e3926}
+#bar .detailBar16 .primary{flex:1;gap:8px;font-size:16px}
+#bar .detailBar16 .primary span{font-size:15px}
+#bar .detailBar16 .badge{position:absolute;top:0;right:1px;left:auto;line-height:16px;min-width:17px;padding:0 4px;border-radius:10px;font-size:11px;background:#a0381e;color:white}
+#bar .dock16,#bar .giftFoot{display:flex;gap:9px;align-items:stretch;padding:0 0 0 var(--gutter);min-height:62px;background:#fff;box-shadow:0 -3px 10px #26251405}
+#bar .dock16.child{padding-bottom:env(safe-area-inset-bottom)}
+#bar .dock16 .primary,#bar .giftFoot .primary{margin-left:auto;border-radius:0;padding:0 18px;min-width:35%;font-size:16px;letter-spacing:.02em}
+#bar .dock16 .primary:active,#bar .giftFoot .primary:active{transform:none;filter:brightness(.8)}
+#bar .giftFoot .primary{min-width:39%}
+#bar .dock16 .sum16,#bar .giftFoot>div{min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.35;padding-block:7px}
+#bar .dock16 strong,#bar .giftFoot strong{font-size:22px;letter-spacing:0}
+#bar .dock16 .sum16 small{margin:1px 0 0;line-height:1.4;font-size:12px}
+#bar .allCheck16{white-space:nowrap;flex-shrink:0;position:relative;display:flex;align-items:center;gap:6px;padding-right:5px;font-size:13px}
+#bar .allCheck16 input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+#bar .allCheck16 input:focus-visible+span{outline:2px solid #a37241;outline-offset:3px}
+#bar .allCheck16 span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #9eafa5;border-radius:50%;color:transparent}
+#bar .allCheck16 input:checked+span{background:var(--action16);color:white;border-color:var(--action16)}
+#bar .dock16.several16 .sum16{text-align:right;flex:1;margin-right:5px}
+#bar .dock16.several16 .primary{min-width:32%}
+#bar .dock16.several16 #checkAll16:disabled+span{color:transparent;background:#edf2ed}
+#dialog .tally16{border:1px solid #d8e1da;background:white;border-radius:7px}
+#dialog .tally16 button{border-radius:6px}
+#dialog #qty{background:#f1f5f1;border-inline:1px solid #dde5de;border-radius:0;box-shadow:none}
+#dialog .preset16 button{border-radius:6px;background:#f5f5f1;border-color:transparent}
+#dialog .preset16 button[aria-pressed=true]{border:1px solid #29634a;background:#eaf2ec;color:#134433}
+#dialog .tierLine16{display:flex;align-items:center;gap:4px;font-size:13px;color:#275f40;line-height:1.5;margin:8px 0 1px}
+#dialog .tierLine16 svg{flex:none}
+#dialog .commit16 #saveqty{min-width:44%;font-size:16px;font-weight:600}
+#dialog .commit16 #cost{font-size:18px}
+#dialog .commit16{margin-top:6px}
+#dialog .sku16 b{font-weight:580}
+@media(max-width:360px){
+ #bar .dock16,#bar .giftFoot{padding-left:12px;gap:6px}
+ #bar .dock16 .primary,#bar .giftFoot .primary{min-width:35%;padding-inline:12px;font-size:15px}
+ #bar .dock16 strong,#bar .giftFoot strong{font-size:20px}
+ #bar .detailBar16{gap:4px;padding-inline:10px}
+ #bar .detailBar16 .primary{padding-inline:8px;font-size:15px}
+ #bar .detailBar16 .utility16{width:49px}
+ #bar .allCheck16{padding:0}
+ #bar .dock16.several16 .sum16 b{font-size:12px}
+ #bar .dock16.several16 .sum16 strong{font-size:18px}
+ #screen .chips:not(.orderfilters) button{font-size:13px;padding-inline:8px}
+ #screen .giftTabs button{font-size:12.5px}
+ #dialog .commit16 #cost{font-size:16px}
+}
+
 </style></head>
 <body><div class="app"><main id="screen"></main><aside id="bar" aria-live="polite"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
 <script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
@@ -1333,7 +1558,7 @@ function restorePrefs(){
 function reset12(){
  if(!LQ.reset())return tip('未能重置，请检查浏览器存储')
  try{localStorage.removeItem('lq12zone');sessionStorage.removeItem('lq12mode')}catch{}
- location.href=location.pathname+'?v=luqiao15'
+ location.href=location.pathname+'?v=luqiao16'
 }
 function pickMode12(m){mode=m;render();$('screen').scrollTop=0}
 function cartSwitcher(){
@@ -1380,40 +1605,106 @@ function change(id,m,n){
  const g=item(id),s=shop(g.seller),k=id+'_'+m,p=g[m],next=Math.max(0,selected(g,m)+n)
  if(n>0&&!covered(s))return pickArea()
  if(n>0&&(!p.on||next>Math.min(999,p.stock)))return tip(!p.on?'已下架':'当前最多选 '+Math.min(999,p.stock)+' 件')
+ const before=document.querySelector(`[data-step16="${id}-${m}"]`)?.getBoundingClientRect()
  const isNew=!!count()&&!groups().some(x=>x.id===s.id)
  if(next)cart[k]=next;else delete cart[k]
  if(!groups().some(x=>x.id===s.id)){delete storeNotes[s.id+m];if(m==='bulk')delete wish14[s.id]}
  if(n>0)off=off.filter(x=>x!==s.id+'_'+m)
  if(!persist())return
- render()
+ render();reveal16(id,m,next,before)
  if(n>0&&page!=='cart'){
   const current=groups().find(x=>x.id===s.id)
-  if(current.problem||page!=='home')tip(current.problem||(isNew?`分开配送 · 另计运费 ¥${money(current.feeCents)}`:`${clean(g.name)} · 已选 ${next} ${clean(p.unit.split('/').pop().trim())}`))
+  if(current.problem||isNew)tip(current.problem||(isNew?`分开配送 · 另计运费 ¥${money(current.feeCents)}`:`${clean(g.name)} · 已选 ${next} ${clean(p.unit.split('/').pop().trim())}`))
  }
+}
+// Only guard a second tap when a new action has moved under the same finger.
+let tap16=null
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('button,summary,label.giftCheck')
+ if(!el||ev.detail===0){tap16=null;return}
+ const now=performance.now(), last=tap16
+ const key=el.dataset.tap||el.getAttribute('onclick')||el.id||el.getAttribute('aria-label')||el.innerText
+ const sameSpot=last&&Math.hypot(last.x-ev.clientX,last.y-ev.clientY)<21
+ const opensCounter=sameSpot&&el.matches('.qty')&&last.el.matches('.stepper:not(.chosen) .add')
+ if(sameSpot&&now-last.at<(opensCounter?550:340)&&last.key!==key&&
+    (!last.el.isConnected||last.area!==page||last.dialog!==$('dialog').open)){
+  ev.preventDefault()
+  ev.stopImmediatePropagation()
+  return
+ }
+ tap16={x:ev.clientX,y:ev.clientY,at:now,el,key,area:page,dialog:$('dialog').open}
+},true)
+
+function signal16(el){
+ if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ el.classList.remove('tapDone16')
+ void el.offsetWidth
+ el.classList.add('tapDone16')
+}
+function reveal16(id,m,qty,before){
+ const el=document.querySelector(`[data-step16="${id}-${m}"]`)
+ if(!el)return
+ const view=$('screen'),box=el.getBoundingClientRect(),limit=view.getBoundingClientRect()
+ const bottom=limit.bottom-8
+ const top=limit.top+(view.querySelector('.tabs13,.front')?.getBoundingClientRect().height||0)+4
+ if(before&&box.bottom>bottom&&before.top<innerHeight&&box.top<limit.bottom+125){
+  view.scrollTop+=Math.ceil(box.bottom-bottom)
+ }else if(before&&box.top<top&&before.bottom>top&&box.bottom>limit.top){
+  view.scrollTop-=Math.ceil(top-box.top)
+ }
+ signal16(el.querySelector('.qty')||el.querySelector('.add'))
+ signal16($('nav').querySelector('.badge')||$('bar').querySelector('.goto-cart svg'))
+ if(el.querySelector('.add:disabled')&&qty>0)el.setAttribute('title','已达库存上限')
 }
 function editQty(id,m){
  const g=item(id),cur=selected(g,m),p=g[m]
  if(!covered(shop(g.seller)))return pickArea()
  if(!p.on||!p.stock)return tip('这款规格暂无库存')
  const unit=p.unit.split('/').pop().trim(),cap=Math.min(p.stock,999)
- showDialog(g.name,`<p>${p.unit}　可选 ${cap} ${unit}</p>
- <form onsubmit="event.preventDefault();saveQty('${id}','${m}')">
- <div class="qty-edit"><input autocomplete="off" inputmode="numeric" maxlength="3" value="${Math.min(cap,cur||1)}" aria-label="购买数量" id="qty" oninput="quantityCost('${id}','${m}')">${unit}<strong id="cost"></strong></div>
- <div class="chips">${(m==='bulk'?[1,5,10,20]:[1,2,3,5]).filter(x=>x<=cap).map(x=>`<button type="button" onclick="$('qty').value=${x};quantityCost('${id}','${m}')">${x}${unit}</button>`).join('')}</div>
- <div id="qtycalc"></div><button id="saveqty" type="submit" class="primary wide">确认数量</button></form>`)
- quantityCost(id,m);$('qty').select()
+ const quick=(m==='bulk'?[1,5,10,20]:[1,2,3,5]).filter(q=>q<=cap)
+ const set=`quantityCost('${id}','${m}')`
+ showDialog(g.name,`<form class="countSheet16" onsubmit="event.preventDefault();saveQty('${id}','${m}')">
+ <div class="sku16">${photo(g)}<div><b>${p.unit} · ${m==='bulk'?'整箱采购':'家庭装'}</b><small>${shop(g.seller).name} · 最多 ${cap} ${unit}</small></div></div>
+ <div class="adjust16"><label for="qty">${cur?'修改':'选择'}数量 <small>（${unit}）</small></label>
+ <div class="tally16"><button type="button" id="dec16" aria-label="减少一${unit}" onclick="adjust16(-1);${set}">${icon('minus',18)}</button>
+ <input autocomplete="off" inputmode="numeric" maxlength="3" value="${Math.min(cap,cur||1)}" aria-label="购买数量" id="qty" onfocus="this.select()" oninput="${set}" enterkeyhint="done">
+ <button type="button" id="inc16" aria-label="增加一${unit}" onclick="adjust16(1);${set}">${icon('plus',18)}</button></div></div>
+ ${quick.length>=2?`<div class="preset16" role="group" aria-label="常用数量">${quick.map(q=>`<button type="button" data-qty16="${q}" onclick="$('qty').value=${q};${set}">${q} ${unit}</button>`).join('')}</div>`:''}
+ <div id="qtycalc"></div><div class="commit16"><strong id="cost" role="status"></strong><button id="saveqty" type="submit" class="primary">${cur?'确认修改':'加入购物车'}</button></div></form>`)
+ quantityCost(id,m)
+}
+function adjust16(n){
+ const input=$('qty')
+ input.value=Math.max(1,(/^\d+$/.test(input.value)?Number(input.value):0)+n)
 }
 function quantityCost(id,m){
  const g=item(id),t=$('qty').value.trim(),q=Number(t),cap=Math.min(g[m].stock,999)
  const valid=/^[1-9]\d{0,2}$/.test(t)&&q<=cap
  $('saveqty').disabled=!valid
+ $('qty').setAttribute('aria-invalid',!valid)
+ $('dec16').disabled=!Number.isFinite(q)||q<=1
+ $('inc16').disabled=q>=cap
+ $('dialog').querySelectorAll('[data-qty16]').forEach(b=>b.setAttribute('aria-pressed',valid&&q===Number(b.dataset.qty16)))
  $('cost').textContent=valid?'货款 ¥'+money(Math.round(rate(g,m,q)*100)*q):'请输入 1 至 '+cap
  if(valid){
   const a=groups({...cart,[id+'_'+m]:q}).find(x=>x.id===g.seller)
-  $('qtycalc').innerHTML=`${m==='bulk'?tier(g,q):''}<div class="quotehint">单价 ¥${rate(g,m,q).toFixed(2)}　${a.name}${unknownFreight(a)?'预估':''}运费 ¥${money(a.feeCents)}${unknownFreight(a)?'（运费待确认）':a.jin>=50?'（重货）':''}${a.problem?' · '+a.problem:''}</div>`
- }else $('qtycalc').innerHTML=''
+  $('qtycalc').innerHTML=`${m==='bulk'?tierNote16(g,q):''}<div class="quote16"><span>单价 ¥${rate(g,m,q).toFixed(2)}</span><span>${unknownFreight(a)?'预估':a.jin>=50?'重货':''}运费 ¥${money(a.feeCents)}</span></div>${unknownFreight(a)?'<small>重量未标全，运费需档口确认。</small>':''}${a.problem?`<small class="warning">${a.problem}</small>`:''}`
+ }else $('qtycalc').innerHTML=`<p class="warning">${q>cap?'超过库存上限，可减少数量或重新输入。':'请输入有效的整数数量。'}</p>`
  return valid
 }
+function stepper(g,m=mode,edit=false,hero=false){
+ const n=selected(g,m),label=g.name+' '+g[m].unit,can=covered(shop(g.seller))
+ const full=n>=Math.min(999,g[m].stock)||!g[m].on
+ if(!n&&!enabled(g,m))return '<small>已售罄</small>'
+ return `<div class="stepper adjuster16 ${n?'chosen':m==='bulk'&&!edit?'chooseCases16':''}" data-step16="${g.id}-${m}" role="group" aria-label="${g.name}购买数量">
+ ${n?`<button class="take16" aria-label="减少${label}数量" onclick="change('${g.id}','${m}',-1)">${icon('minus',17)}</button><button class="qty" aria-label="修改${g.name}数量，当前${n}" onclick="editQty('${g.id}','${m}')"><span>${n}</span></button>`:''}
+ ${can?`<button class="add" ${full?'disabled':''} aria-label="${full?'已达购买上限，':n?'增加':m==='bulk'?'选择采购数量，':'加入购物车，'}${label}" onclick="${!n&&m==='bulk'?`editQty('${g.id}','${m}')`:`change('${g.id}','${m}',1)`}">${hero&&!n?'加入购物车':m==='bulk'&&!n&&!edit?'选箱数':icon('plus',19)}</button>`:''}</div>`
+}
+function inlinePrice16(g,m){
+ return `<span class="pickedPrice16">${currency(rate(g,m))}<span> / ${g[m].unit.replaceAll(' ','').split('/')[0]}</span></span>`
+}
+
+
 function saveQty(id,m){
  if(!quantityCost(id,m))return
  const d=Number($('qty').value)-selected(item(id),m)
@@ -1542,7 +1833,7 @@ function giftFooter14(){
  const count=chosen.length,combined=q.prev||count>1
  const label=q.next.problem?'当前组合 · 未达结算条件':combined?`加选后 · ${count} 家含运费`:'本组合计 · 含运费'
  const value=q.next.problem?money(q.base.total):total(chosen)
- return `<div class="checkout giftFoot"><div><small>${label}</small><strong>${needsEstimate(chosen)?'约 ':''}¥${value}</strong></div><button class="primary" onclick="addGift13()" ${q.next.problem?'disabled':''}>加入购物车</button></div>`
+ return `<div class="checkout giftFoot"><div><small>${label}</small><strong>${needsEstimate(chosen)?'约 ':''}¥${value}</strong></div><button class="primary toBag16" onclick="addGift13()" ${q.next.problem?'disabled':''}>加入购物车</button></div>`
 }
 function story15(g,local){
  const s=shop(g.seller),p=g.retail,orange=g.id==='p7',pomelo=g.id==='p8'
@@ -1558,7 +1849,7 @@ function story15(g,local){
  <span class="type15"><small>${source}</small><strong>${orange?'涌泉蜜橘':g.name}</strong><span>${note}</span></span></button>
  ${favButton13(g)}
  ${alternate?`<button class="swap13 more15" onclick="heroPick13='${alternate.id}';render()" aria-label="换看${alternate.name}">${alternate.id==='p8'?'玉环文旦':'涌泉蜜橘'} ${icon('next',14)}</button>`:''}</div>
- <div class="offer13"><div class="offerInfo"><div>${currency(rate(g))}<b> / ${p.unit.split('/')[0]}</b></div><small>${un?'折合 '+un:p.unit}${sum?.problem?' · '+sum.problem:s.min?' · ¥'+s.min+'起送':''}</small></div>${stepper(g)}</div>
+ <div class="offer13"><div class="offerInfo"><div>${currency(rate(g))}<b> / ${p.unit.split('/')[0]}</b></div><small>${un?'折合 '+un:p.unit}${q>=p.stock?' · 已达上限':sum?.problem?' · '+sum.problem:s.min?' · ¥'+s.min+'起送':''}</small></div>${stepper(g,mode,false,true)}</div>
  <button class="sellerLink13" onclick="openSeller('${s.id}')">${icon('store',17)}<b>${s.name}</b>${arrow}<span>${q?'运费 ¥'+s.fee+'起':leaderPrice12(g,s)}<i></i>${eta}</span></button></article>`
 }
 function when15(s){
@@ -1737,9 +2028,10 @@ function gotoCategory(c){query='';seller='all';category=c;navigationStack=[];go(
 function chooseCat(c){gotoCategory(c)}
 function showDialog(title,body){
  const d=$('dialog')
- d.innerHTML=`<div class="dialog-h"><h2>${title}</h2><button aria-label="关闭" onclick="closeDialog()">${icon('close')}</button></div>${body}`
+ d.innerHTML=`<div class="dialog-h"><h2 id="dialogTitle16">${title}</h2><button aria-label="关闭" onclick="closeDialog()">${icon('close')}</button></div>${body}`
  d.onclick=e=>{if(e.target===d&&(e.clientY<d.getBoundingClientRect().top||e.clientX<d.getBoundingClientRect().left||e.clientX>d.getBoundingClientRect().right))closeDialog()}
- d.showModal()
+ d.setAttribute('aria-labelledby','dialogTitle16')
+ d.showModal();d.scrollTop=0
 }
 function closeDialog(){$('dialog').close()}
 function pickArea(){
@@ -1790,9 +2082,16 @@ function render(){
  $('nav').innerHTML=main?[['home','果市'],['categories','分类'],['cart','购物车'],['orders','订单'],['mine','我的']].map(([p,t])=>`<button class="nav-item ${page===p||(page==='gift'&&p==='home')?'active':''}" ${page===p||(page==='gift'&&p==='home')?'aria-current="page"':''} onclick="${p==='home'&&page==='gift'?`switch13('retail')`:`go('${p}')`}">${icon(p,23)}${t}${p==='cart'&&allCount()?`<span class="badge">${allCount()>99?'99+':allCount()}</span>`:''}</button>`).join(''):''
  const pages={home:homepage,gift:homepage,favorites:favorites13,categories:categoryPage,search:searchPage,guide:()=>guide(),market:()=>market(),store:()=>store(),product:()=>detail(),cart:()=>basket(gs),checkout:()=>basket(gs),mine:()=>mine(),service:()=>service(),credits:about15,club:club15,address:()=>addressPage(),orders:()=>orderPage(),again:()=>againPage(),orderDetail:()=>orderDetail()}
  const view=$('screen'),scroll=view.scrollTop
+ const prev=document.activeElement,focus16=prev?.matches('button:focus-visible')?prev.getAttribute('onclick'):null
+ const oldPage=view.dataset.last16
+ view.dataset.last16=page
  view.innerHTML=pages[page]();syncHref14()
  $('bar').innerHTML=typeof bottom==='function'?bottom(gs,n):''
  view.scrollTop=scroll
+ if(focus16&&oldPage===page&&!$('dialog').open){
+  const target=[...document.querySelectorAll('.app button:not(:disabled)')].find(b=>b.getAttribute('onclick')===focus16)
+  target?.focus({preventScroll:true})
+ }
 }
 
 
@@ -1817,7 +2116,7 @@ function store(){
 function detail(){
  const p=item(selectedProduct),s=shop(p.seller),ok=covered(s),added=cart[p.id+'_'+mode]||0
  return `${subhead('商品详情',locate())}
- <div class="focus-img">${realFruitImages[p.id]?image14(p):photo(p)}${favButton13(p)}</div>
+ <div class="focus-img">${realFruitImages[p.id]?image14(p):photo(p)}</div>
  <div class="inner"><div class="panel"><div class="btw"><h2>${p.name}</h2>${currency(rate(p))}</div>
  <p>${p.desc.split(' · ')[0]}${p.origin?'　·　'+p.origin:''}</p>
  <h3 class="gap">选择规格</h3><div class="spec-choices">
@@ -1886,7 +2185,7 @@ function orderCard(o,detail=false,repurchase=false){
  <div class="sum"><span>商品 ¥${o.goodsTotal} · 运费 ¥${o.deliveryFee}</span><b>${o.estimate?'预估':''}合计 ¥${o.total}</b></div>
  ${detail?`<div class="info"><h3>收货信息</h3><p>${esc(o.recipient)}　${o.phone?esc(o.phone.slice(0,3)+'****'+o.phone.slice(-4)):''}<br>${esc(o.address)}</p><p>缺货处理　${esc(o.stockChoice)}</p>${privateInfo[o.id]?.note?`<p>选果备注　${esc(o.note)}</p>`:''}<small>订单编号　${o.id}</small></div>`:''}
  ${claimSummary(o)}<div class="actions">${!repurchase&&cancelable14(o)?`<button onclick="askCancel('${o.id}')">取消订单</button>`:''}${!detail?`<button onclick="openOrder('${o.id}')">订单详情</button>`:''}
- <button class="outline" onclick="reorder('${o.id}')">${shop(o.merchantId).open===false?'档口休息中':covered(shop(o.merchantId))?'再买一次':'切换街道'}</button></div></section>`
+ <button class="outline" ${shop(o.merchantId).open===false?'disabled':''} onclick="reorder('${o.id}')">${shop(o.merchantId).open===false?'档口休息中':covered(shop(o.merchantId))?'再买一次':'切换街道'}</button></div></section>`
 }
 function againPage(){
  const valid=orders.filter(o=>o.status!=='cancelled'&&(navigationStack.at(-1)?.page!=='home'||mode!=='bulk'||o.bulk))
@@ -1922,7 +2221,7 @@ function chooseZone(i){
 function photo(g){
  if(!g)return ''
  const u=realFruitImages[g.id]
- if(u)return `<img class="fruit" onerror="failed14(this)" loading="${g.origin||page!=='home'?'eager':'lazy'}" src="${u}" alt="${g.name}参考图">`
+ if(u)return `<img class="fruit" onerror="failed14(this)" loading="${g.origin||page!=='home'||['p1','p2'].includes(g.id)?'eager':'lazy'}" src="${u}" alt="${g.name}参考图">`
  if(g.id!=='p6')return `<span class="no-image">${icon('box',28)}待上传</span>`
  return `<span class="fruit sheet" style="background-position:${g.pos}" role="img" aria-label="菠萝参考图"></span>`
 }
@@ -1931,13 +2230,7 @@ function average(g,m,q=selected(g,m)){
  const n=a[m==='bulk'?1:0],unit=(m==='bulk'&&a[3])||a[2]
  return n>1||unit==='斤'?`¥${(Math.round(Math.round(rate(g,m,q)*100)/n)/100).toFixed(2)}/${unit}`:''
 }
-function stepper(g,m=mode,edit=false){
- const n=selected(g,m),label=g.name+' '+g[m].unit,can=covered(shop(g.seller))
- if(!n&&!enabled(g,m))return '<small>已售罄</small>'
- return `<div class="stepper ${n?'chosen':''}">
- ${n?`<button aria-label="减少${label}数量" onclick="change('${g.id}','${m}',-1)">${icon('minus',16)}</button><button class="qty" aria-label="修改数量，当前${n}" onclick="editQty('${g.id}','${m}')">${n}</button>`:''}
- ${can?`<button class="add" ${n>=g[m].stock?'disabled':''} aria-label="${n?'增加':m==='bulk'?'选择采购数量，':'加入购物车，'}${label}" onclick="${!n&&m==='bulk'?`editQty('${g.id}','${m}')`:`change('${g.id}','${m}',1)`}">${icon('plus',19)}</button>`:''}</div>`
-}
+
 const limit=p=>[1,...(p.tiers||[]).map(t=>t.min)]
 function tier(g,q){
  const p=g.bulk
@@ -1945,7 +2238,7 @@ function tier(g,q){
  const a=limit(p),saved=(Math.round(p.price*100)-Math.round(rate(g,'bulk',q)*100))*q
  return `<div class="rates">${a.map((n,i)=>{
   const active=q>=n&&(!a[i+1]||q<a[i+1])
-  return `<button type="button" class="${active?'used':''}" ${n>p.stock?'disabled':''} onclick="selectBreak('${g.id}',${n})"><small>${a[i+1]?n+'–'+(a[i+1]-1)+' 箱':n+' 箱起'}${active?icon('check',15):''}</small><b>¥${rate(g,'bulk',n)}<em> / 箱</em></b></button>`
+  return `<button type="button" class="${active?'used':''}" aria-pressed="${active}" ${n>p.stock?'disabled':''} onclick="selectBreak('${g.id}',${n})"><small>${a[i+1]?n+'–'+(a[i+1]-1)+' 箱':n+' 箱起'}${active?icon('check',15):''}</small><b>¥${rate(g,'bulk',n)}<em> / 箱</em></b></button>`
  }).join('')}</div>${saved>0?`<div class="saved">${icon('check',16)}已按 ${q} 箱计价，比原箱价省 ¥${money(saved)}</div>`:''}`
 }
 function selectBreak(id,n){
@@ -1975,10 +2268,10 @@ function product(g){
  const s=shop(g.seller),q=selected(g),p=g[mode]
  if(!p)return ''
  return `<article class="product clean12" id="product-${g.id}">
- <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')"><span class="pic12">${thumb(g)}</span><span class="title">${g.name}</span><span class="spec">${spec(g,mode)}</span></button>
+ <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')"><span class="pic12">${thumb(g)}</span><span class="title">${g.name}</span><span class="spec">${q?inlinePrice16(g,mode):spec(g,mode)}</span></button>
  <div class="copy">
  <button class="by" onclick="openSeller('${s.id}')">${icon('store',14)}${s.name} · 运费¥${s.fee}起${icon('next',12)}</button>
- <div class="price-row ${q?'expanded':''}">${currency(rate(g))}${stepper(g)}</div></div></article>`
+ <div class="price-row ${q?'expanded':''}">${q?'':currency(rate(g))}${stepper(g)}</div></div></article>`
 }
 
 function leaderPrice12(g,s){
@@ -1995,12 +2288,14 @@ function heart13(solid=false){
 }
 function favButton13(g){
  const pressed=fav13.includes(g.id)
- return `<button class="saveFruit" aria-label="${pressed?'取消收藏':'收藏'}${g.name}" aria-pressed="${pressed}" onclick="saveFruit13('${g.id}')">${heart13(pressed)}</button>`
+ return `<button class="saveFruit" data-save16="${g.id}" aria-label="${pressed?'取消收藏':'收藏'}${g.name}" aria-pressed="${pressed}" onclick="saveFruit13('${g.id}')">${heart13(pressed)}</button>`
 }
 function saveFruit13(id){
  if(!item(id))return
  if(!LQ.update(d=>{const a=d.saved||[];d.saved=a.includes(id)?a.filter(k=>k!==id):[id,...a]}))return tip('当前无法保存收藏')
  data();render()
+ const active=document.querySelector(`[data-save16="${id}"]`)
+ if(fav13.includes(id))signal16(active?.querySelector('svg'))
 }
 function favorites13(){
  const list=fav13.map(item).filter(Boolean)
@@ -2028,9 +2323,9 @@ function top13(){
 
 function card13(g,other=false){
  const u=g.retail,normal=u.unit.replaceAll(' ','')
- return `<article class="each13" id="product-${g.id}"><button class="open13" onclick="openProduct('${g.id}')"><span class="img13">${photo(g)}</span><b>${g.name}</b><small>${normal}${g.id==='p1'?' · 香甜多汁':g.id==='p2'?' · 脆甜爽口':g.id==='p8'?' · 酸甜脆嫩':g.id==='p3'?' · 饱满多汁':''}</small></button>
+ return `<article class="each13" id="product-${g.id}"><button class="open13" onclick="openProduct('${g.id}')"><span class="img13">${photo(g)}</span><b>${g.name}</b><small>${selected(g)?inlinePrice16(g,mode):`${normal}${g.id==='p1'?' · 香甜多汁':g.id==='p2'?' · 脆甜爽口':g.id==='p8'?' · 酸甜脆嫩':g.id==='p3'?' · 饱满多汁':''}`}</small></button>
  ${favButton13(g)}
- <div class="eachCost13">${currency(rate(g))}${stepper(g)}</div>
+ <div class="eachCost13">${selected(g)?'':currency(rate(g))}${stepper(g)}</div>
  ${other?`<div class="ship13">${shipping12(g)}</div>`:''}</article>`
 }
 function home13(){
@@ -2299,20 +2594,47 @@ function submit(){
  }
  data();snapshot='';go('orders');tip('已在本机生成 '+created.length+' 笔订单，无实际扣款')
 }
+function toggleAll16(yes){
+ const ids=groups().filter(g=>!g.problem).map(g=>g.id+'_'+mode)
+ off=off.filter(k=>!ids.includes(k))
+ if(!yes)off.push(...ids)
+ persist();render()
+}
 function bottom(gs,n){
  if(page==='gift')return giftFooter14()
  if(page==='product'){
- const p=item(selectedProduct),s=shop(p.seller),ok=covered(s),avail=enabled(p,mode)
- return `<div class="checkout child"><button class="goto-cart" onclick="go('cart')">${icon('cart',21)}购物车${n?' · '+n:''}</button><button class="primary" ${avail?'':'disabled'} onclick="${ok?(mode==='bulk'?`editQty('${p.id}','${mode}')`:`change('${p.id}','${mode}',1)`):'pickArea()'}">${!avail?'暂不可购':ok?(mode==='bulk'?'选择采购数量':'加入购物车　¥'+p[mode].price.toFixed(2)):'切换配送街道'}</button></div>`
+  const p=item(selectedProduct),s=shop(p.seller),ok=covered(s),avail=enabled(p,mode)
+  const already=selected(p),full=mode==='retail'&&already>=Math.min(999,p[mode].stock)
+  const unit=p[mode].unit.split('/').pop().trim()
+  const action=!avail?'暂不可购':!ok?'切换配送街道':full?'已达购买上限':mode==='bulk'?(already?'修改采购数量':'选择采购数量'):(already?'再加一'+unit:'加入购物车')
+  const handler=!ok?'pickArea()':mode==='bulk'?`editQty('${p.id}','${mode}')`:`change('${p.id}','${mode}',1)`
+  const saved=fav13.includes(p.id)
+  return `<div class="checkout child detailBar16"><button class="utility16" data-save16="${p.id}" aria-pressed="${saved}" aria-label="${saved?'取消收藏':'收藏'}${p.name}" onclick="saveFruit13('${p.id}')">${heart13(saved)}<span>${saved?'已收藏':'收藏'}</span></button>
+   <button class="goto-cart utility16" onclick="go('cart')">${icon('cart',22)}<span>购物车</span>${allCount()?`<b class="badge">${allCount()>99?'99+':allCount()}</b>`:''}</button>
+   <button class="primary" ${!avail||ok&&full?'disabled':''} onclick="${handler}">${action}${avail&&ok&&!full&&mode==='retail'?`<span>¥${rate(p,mode,already+1).toFixed(2)}</span>`:''}</button></div>`
  }
  if(!n||!['home','categories','store','guide','search','cart','checkout'].includes(page))return ''
  const cartPage=page==='cart',check=page==='checkout',sel=gs.filter(g=>g.checked),qty=sel.flatMap(g=>g.items).reduce((a,i)=>a+i.qty,0)
  const act=check?'submit()':cartPage?'checkout()':"go('cart')"
- const label=check?'提交订单':cartPage?'去结算 ('+qty+')':mode==='bulk'?'核对采购单':'去结算'
- return `${check?'<div class="receipt-disclaimer">仅本机联动 · 不付款、不配送</div>':''}<div class="checkout ${['home','categories','cart'].includes(page)?'':'child'}">
- <div>${sel.length?`<b>${needsEstimate(sel)?'预估合计':'到手合计'} <strong>¥${total(sel)}</strong></b><small>${qty} ${sel.every(s=>s.items.every(i=>i.mode==='bulk'&&i.unit.endsWith('箱')))?'箱':'件'} · ${sel.length} 家 · ${needsEstimate(sel)?'运费待确认':'含运费 ¥'+total(sel,'feeCents')}</small>`:'<b>未选可结算的档口</b><small>请查看起送、库存和配送范围</small>'}</div>
- <button class="primary" ${!sel.length&&(cartPage||check)?'disabled':''} onclick="${act}">${sel.length?label:cartPage?'去结算':'查看购物车'}</button></div>`
+ const eligible=gs.filter(g=>!g.problem).length
+ const label=check?'提交订单':cartPage?('去结算'+(qty?' ('+qty+')':'')):mode==='bulk'?'核对采购单':'查看购物车'
+ const boxes=sel.every(g=>g.items.every(i=>i.mode==='bulk'&&i.unit.endsWith('箱')))
+ const all=cartPage&&eligible>1
+ const hint=needsEstimate(sel)?'运费待确认':'含运费 ¥'+total(sel,'feeCents')
+ return `${check?'<div class="receipt-disclaimer">仅本机联动 · 不付款、不配送</div>':''}<div class="checkout dock16 ${['home','categories','cart'].includes(page)?'':'child'} ${all?'several16':''}">
+ ${all?`<label class="allCheck16"><input id="checkAll16" type="checkbox" aria-label="全选可配送档口" ${sel.length===eligible?'checked':''} onchange="toggleAll16(this.checked)"><span>${icon('check',15)}</span>全选</label>`:''}
+ <div class="sum16">${sel.length?`<b>${needsEstimate(sel)?'预估合计':'到手合计'} <strong>¥${total(sel)}</strong></b><small>${all?sel.length+'家 · ':qty+(boxes?'箱':'件')+' · '}${hint}</small>`:`<b>${eligible?'请勾选商品':'暂无可结算商品'}</b><small>${eligible?'可按档口选择':'请核对配送范围和库存'}</small>`}</div>
+ <button class="primary forward16" ${!sel.length&&(cartPage||check)?'disabled':''} onclick="${act}">${!sel.length&&!cartPage&&!check?'查看购物车':label}</button></div>`
 }
+function tierNote16(g,q){
+ const p=g.bulk
+ if(!p?.tiers?.length)return ''
+ const after=limit(p).find(k=>k>q&&k<=p.stock), saved=(Math.round(p.price*100)-Math.round(rate(g,'bulk',q)*100))*q
+ if(saved>0)return `<p class="tierLine16">${icon('check',16)}已按 ${q} 箱计价，比原箱价省 ¥${money(saved)}</p>`
+ return after?`<p class="tierLine16">满 ${after} 箱，每箱 ¥${rate(g,'bulk',after).toFixed(2)}</p>`:''
+}
+
+
 function cancelOrder(id){
  const ok=LQ.update(db=>{
   const o=db.orders.find(x=>x.id===id&&cancelable14(x))

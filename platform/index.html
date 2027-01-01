@@ -84,6 +84,43 @@ button:active{opacity:.72}
 
 .attention15 small{font-size:13px;color:var(--muted);margin-left:12px}.attention15 span{min-width:0;overflow-wrap:anywhere}.attention15 strong{flex:none}
 
+
+/* Immediate touch feedback without moving rows under the finger. */
+button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:enabled:active,summary:active,button.pressed16,summary.pressed16{opacity:1;background-color:#e4ede7;color:#173e34}
+button.action:enabled:active,button.action.pressed16,button.save:enabled:active,button.save.pressed16,button.chip.active:active,.filters button.active:active{background:#0b2e25;color:#fff}
+button:disabled{cursor:default;opacity:1;background:#e2e8e3;color:#627168;border-color:transparent}
+button:focus-visible,summary:focus-visible,.nav button:focus-visible{outline:2px solid #a86b32;outline-offset:-3px}
+button:focus:not(:focus-visible){outline:none}
+.nav button{min-width:44px;min-height:48px;position:relative}
+.nav button.active:before{position:absolute;inset:-4px auto auto 50%;content:"";width:25px;height:3px;background:currentColor;transform:translateX(-50%);border-radius:0 0 4px 4px}
+.nav button:enabled:active,.nav button.pressed16{background:#edf3ef}
+@media(prefers-reduced-motion:no-preference){
+ button,summary{transition:background-color .14s ease,color .14s ease,transform .14s ease}
+ button:active,summary:active,button.pressed16,summary.pressed16{transition-duration:0s}
+ .action:enabled:active,.secondary:enabled:active,.save:enabled:active,.action.pressed16,.secondary.pressed16,.save.pressed16{transform:scale(.977)}
+}
+@media(prefers-reduced-motion:reduce){button,summary,.slot15.urgent{transition:none;animation:none}}
+
+main .tabs{gap:6px;padding-bottom:5px;overflow:visible}
+main .tabs:not(.claim-chips){margin-top:13px}
+main .claim-chips{margin:1px 0 6px}
+main .tabs .chip{padding:6px 1px;border-radius:9px;background:#f1f5f2;color:#354d41;border-color:transparent;min-height:52px;font-size:13px}
+main .tabs .chip small{font-size:12px;margin-top:4px}
+main .tabs .chip.active{color:#fff;background:var(--green)}
+main .tabs .chip:active,main .tabs .chip.pressed16{background:#dae8de}
+main .tabs .chip.active:active,main .tabs .chip.active.pressed16{background:#0c3026}
+.order-bottom button.order-button{padding:0 12px;border-radius:9px;min-height:44px;font-size:14px;background:#f1f5f2;font-weight:550}
+.order-bottom button.order-button:active,.order-bottom button.order-button.pressed16,.stall.pressed16,main button.metric:active,main button.metric.pressed16{background:#dae9df}
+main button.hero-amount:active,main button.hero-amount.pressed16{color:#f0dec2;background:none}
+button.save{min-height:48px;border-radius:10px;font-size:16px;letter-spacing:.02em}
+button.save.saved16:disabled{background:#e2ede6;color:#194c3b}
+.result{scroll-margin-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+form .error.saved16{color:#1d5c44;font-size:13px}
+form .error:empty{min-height:0}
+input[aria-invalid=true]{border-color:#9b3b28;outline-color:#9b3b28}
+.nav button.active:before{top:0;left:50%}
+@media(max-width:355px){main .tabs .chip{font-size:12px}main .tabs{gap:4px}}
 </style></head><body><div class="app"><header class="head"><div class="brand"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M15 10c-2.4-5.8-6.4-5.4-9-5.4.9 4.8 4 6.6 9 6.5 1.3-5 4.7-7 9-7-.5 4.2-3.4 7-8.4 7.5l-.5 2c7.9 0 12.5 4.7 12.5 9.1 0 4.3-4 6.3-12.5 6.3S2.5 27 2.5 22.7c0-4.5 4.7-9.1 12.1-9.1z"/><path fill="white" d="M7.1 23.6c1.8-3.4 4.6-5 8-5s6.2 1.6 8 5h-2.8c-1.4-1.7-3-2.5-5.2-2.5s-3.8.8-5.2 2.5z"/></svg><span>路桥果市</span></div><small>平台工作台</small></header><main id="main"></main><nav class="nav" aria-label="平台导航" id="nav"></nav></div>
 <script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
 (function(){
@@ -308,6 +345,18 @@ function ordersPage(db){return `<h1>订单管理</h1><div class="sub">按状态�
 function orderDetail(db){const o=(db.orders||[]).find(x=>x.id===detailId);if(!o)return `<button class="back" data-page="orders">‹ 返回订单</button><div class="empty">订单不存在</div>`;return `<button class="back" data-back>‹ 返回${origin==='stall'?'档口':'订单'}</button><div class="eyebrow">订单详情</div><h1 class="detail-title">${E(labels[o.status]||o.status||'未知状态')}${o.issue?'<span class="issue-tag">缺货标记</span>':''}</h1><div class="sub mono">${E(o.id)}</div><div class="detail-card"><div class="summary-line"><span>所属档口</span><strong>${E((db.settings||{})[o.merchantId]?.name||'未知档口')}</strong></div><div class="summary-line"><span>下单时间</span><strong>${E(o.createdAt||'未记录')}</strong></div><div class="summary-line"><span>采购类型</span><strong>${gift15(o)?'走亲选礼':o.bulk?'整箱采购':'家庭零售'}</strong></div>${giftInfo15(o)}${slotLine15(o,E)}</div>${claimDetail(o)}<div class="detail-card"><h2>商品明细</h2>${(o.items||[]).map(i=>`<div class="summary-line"><span>${E(i.name)}<br><small>${E(i.unit)} × ${E(i.qty)}${itemSpec15(i,E)?'<br>'+itemSpec15(i,E):''}</small></span><strong>${money(num(i.price)*num(i.qty))}</strong></div>`).join('')}<div class="summary-line"><span>商品额</span><strong>${money(o.goodsTotal)}</strong></div><div class="summary-line"><span>${o.estimate?'预估运费 · 待确认':o.freightConfirmed?'运费 · 已确认':'示例运费'}</span><strong>${money(o.deliveryFee)}</strong></div><div class="summary-line"><span>${o.estimate?'预估合计 · 待确认':'订单合计'}</span><strong>${money(o.total)}</strong></div></div><div class="notice">未接入真实支付，金额仅为示例；本页不展示收货人和地址等信息。</div>`}
 function calc(db){const r=db.rates||{},st=stats(db.orders||[]),fee=num(r.fee),feeAmount=(db.orders||[]).filter(o=>o.status==='completed').reduce((sum,o)=>sum+Math.round(Math.round(num(o.goodsTotal)*100)*Math.round(fee*100)/10000),0)/100,subsidy=num(r.subsidy),support=num(r.support),channel=num(r.channel),balance=feeAmount-subsidy-support-channel;return `<div class="eyebrow">BUSINESS MODEL</div><h1>平台经营试算</h1><div class="sub">以已完成订单商品额为基础，测算服务费</div>${intro()}<div class="summary-line" id="calc-summary"><span>已完成商品额 · ${st.completed} 笔</span><strong>${money(st.goods)}</strong></div><p class="tip">不含运费；未完成和已取消订单不计服务费。缺货是标记，按订单实际状态计算。</p><div class="section-divider"></div><div class="blockhead"><h2>试算参数</h2><span class="tip">对全部档口统一生效</span></div><form id="rates" novalidate>${[['fee','平台服务费率','按商品额百分比计提','%'],['subsidy','平台补贴','全部已完成订单的合计支出','元'],['support','客服赔付','全部已完成订单的合计支出','元'],['channel','渠道成本','全部已完成订单的合计支出','元']].map(([k,title,hint,unit])=>`<div class="calc-row"><label for="${k}"><b>${title}</b><small>${hint}</small></label><div class="input-wrap"><input id="${k}" name="${k}" type="number" inputmode="decimal" min="0" ${k==='fee'?'max="100"':''} step="0.01" value="${E(r[k]??0)}"><span>${unit}</span></div></div>`).join('')}<div class="error" role="status">${E(error)}</div><div class="calc-message" role="status"></div><button class="save" type="submit">保存并计算</button></form><div class="result"><div class="summary-line"><span>服务费试算 · ${fee}%</span><strong>${money(feeAmount)}</strong></div><div class="summary-line"><span>减：平台补贴</span><strong>− ${money(subsidy)}</strong></div><div class="summary-line"><span>减：客服赔付</span><strong>− ${money(support)}</strong></div><div class="summary-line"><span>减：渠道成本</span><strong>− ${money(channel)}</strong></div><div class="summary-line total"><span>试算结余</span><strong>${balance<0?'− ':''}${money(Math.abs(balance))}</strong></div></div><p class="tip">每笔已完成订单的服务费分别四舍五入到分后汇总；试算结余 = 服务费汇总 − 补贴 − 赔付 − 渠道成本。以上参数为本机假设，未计其他成本和税费，不代表实际利润或收入。</p>`}
 const draft=new Map(),rateKeys=['fee','subsidy','support','channel'];
+
+// On touch screens, clear the press immediately when a drag starts.
+let pressed16=null;
+function release16(){if(pressed16)pressed16.classList.remove('pressed16');pressed16=null}
+document.addEventListener('pointerdown',e=>{
+ release16();
+ if(!e.isPrimary||e.button!==0)return
+ pressed16=e.target.closest('button:enabled,summary')
+ pressed16?.classList.add('pressed16')
+},{passive:true});
+for(const event of ['pointerup','pointercancel','scroll','contextmenu'])document.addEventListener(event,release16,{capture:true,passive:true})
+window.addEventListener('blur',release16)
 function draftHint(){
  const form=$('rates');
  if(!form)return;
@@ -319,7 +368,11 @@ document.addEventListener('input',event=>{
  if(field.form?.id!=='rates'||!rateKeys.includes(field.name))return;
  if(field.value===field.defaultValue&&!field.validity.badInput)draft.delete(field.name);
  else draft.set(field.name,{value:field.value,base:draft.get(field.name)?.base??field.defaultValue});
- error='';field.form.querySelector('.error').textContent='';draftHint()
+ error='';field.form.querySelector('.error').textContent=''
+ field.form.querySelector('.error').classList.remove('saved16')
+ const save=field.form.querySelector('.save')
+ save.disabled=false;save.textContent='保存并计算';save.classList.remove('saved16')
+ field.removeAttribute('aria-invalid');draftHint()
 });
 function refresh(){
  const form=$('rates');
@@ -335,6 +388,8 @@ function refresh(){
  for(const k of rateKeys){
   const field=form.elements[k],newValue=String(db.rates?.[k]??0);
   if(field.defaultValue===newValue)continue;
+   const save=form.querySelector('.save')
+   if(save.disabled){save.disabled=false;save.classList.remove('saved16');save.textContent='保存并计算';error='';form.querySelector('.error').textContent='其他页面已更新参数。'}
   field.defaultValue=newValue;
   if(!draft.has(k))field.value=newValue
  }
@@ -344,6 +399,16 @@ function render(){navigation();let db;try{db=read()}catch(e){db=null}if(!db){$('
  if(page==='calc'){for(const [k,x] of draft)$('rates').elements[k].value=x.value;draftHint()}
 }
 document.addEventListener('click',event=>{const b=event.target.closest('button');if(!b)return;if(b.dataset.page){page=b.dataset.page;filter='all';error='';render();window.scrollTo(0,0)}else if(b.dataset.stall!==undefined){const db=read(),ids=Object.keys(db.settings||{});merchant=ids[Number(b.dataset.stall)];page='stall';filter='all';render();window.scrollTo(0,0)}else if(b.dataset.filter){filter=b.dataset.filter;render()}else if(b.dataset.ownFilter){filter=b.dataset.ownFilter;render();goList15()}else if(b.dataset.goFilter){page='orders';filter=b.dataset.goFilter;render();window.scrollTo(0,0)}else if(b.dataset.order!==undefined){const db=read(),o=(db.orders||[])[Number(b.dataset.order)];if(o){detailId=o.id;origin=page;page='detail';render();window.scrollTo(0,0)}}else if(b.hasAttribute('data-back')){page=origin;render();goList15()}});
-document.addEventListener('submit',event=>{if(event.target.id!=='rates')return;event.preventDefault();const fields=['fee','subsidy','support','channel'],values={};for(const k of fields){const raw=event.target.elements[k].value.trim(),value=Number(raw);if(!raw||!Number.isFinite(value)||value<0||value>99999999||(k==='fee'&&value>100)||!/^(?:\d+)(?:\.\d{1,2})?$/.test(raw)){error=k==='fee'?'费率请填写 0–100 之间的数字，最多两位小数。':'支出请填写 0–99999999 之间的数字，最多两位小数。';const target=event.target.querySelector('.error');target.textContent=error;event.target.elements[k].focus();return}values[k]=value}try{const ok=LQ.update(db=>{db.rates={...values}});if(ok)draft.clear();error=ok?(LQ.durable?'参数已保存在当前浏览器。':'参数仅临时保存在当前页面。'):'保存失败，请检查浏览器存储设置。'}catch(e){error='保存失败，请检查浏览器存储设置。'}render()});if(window.LQ&&typeof LQ.on==='function')LQ.on(refresh);render();watchSlots15(()=>read()?.orders);
+document.addEventListener('submit',event=>{if(event.target.id!=='rates')return;event.preventDefault();
+ if(event.target.querySelector('.save').disabled)return
+ for(const field of event.target.querySelectorAll('[aria-invalid]'))field.removeAttribute('aria-invalid')
+ const fields=['fee','subsidy','support','channel'],values={};for(const k of fields){const raw=event.target.elements[k].value.trim(),value=Number(raw);if(!raw||!Number.isFinite(value)||value<0||value>99999999||(k==='fee'&&value>100)||!/^(?:\d+)(?:\.\d{1,2})?$/.test(raw)){error=k==='fee'?'费率请填写 0–100 之间的数字，最多两位小数。':'支出请填写 0–99999999 之间的数字，最多两位小数。';const target=event.target.querySelector('.error');target.textContent=error;event.target.elements[k].setAttribute('aria-invalid','true');event.target.elements[k].focus();return}values[k]=value}let didSave16=false;try{const ok=LQ.update(db=>{db.rates={...values}});didSave16=ok;if(ok)draft.clear();error=ok?(LQ.durable?'参数已保存在当前浏览器。':'参数仅临时保存在当前页面。'):'保存失败，请检查浏览器存储设置。'}catch(e){error='保存失败，请检查浏览器存储设置。'}render()
+ if(didSave16){
+  const form=$('rates'),save=form.querySelector('.save')
+  form.querySelector('.error').classList.add('saved16')
+  save.textContent='已保存';save.disabled=true;save.classList.add('saved16')
+  document.querySelector('.result').scrollIntoView({block:'nearest'})
+ }
+});if(window.LQ&&typeof LQ.on==='function')LQ.on(refresh);render();watchSlots15(()=>read()?.orders);
 })();
 </script></body></html>

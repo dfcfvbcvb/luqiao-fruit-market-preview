@@ -301,6 +301,75 @@ details{margin:0}
 @media(max-width:355px){.order-page .filters{padding-inline:9px;gap:3px}.order-page .filters button{font-size:12px}}
 
 
+
+/* Immediate touch feedback without moving rows under the finger. */
+button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:enabled:active,summary:active,button.pressed16,summary.pressed16{opacity:1;background-color:#e4ede7;color:#173e34}
+button.action:enabled:active,button.action.pressed16,button.save:enabled:active,button.save.pressed16,button.chip.active:active,.filters button.active:active{background:#0b2e25;color:#fff}
+button:disabled{cursor:default;opacity:1;background:#e2e8e3;color:#627168;border-color:transparent}
+button:focus-visible,summary:focus-visible,.nav button:focus-visible{outline:2px solid #a86b32;outline-offset:-3px}
+button:focus:not(:focus-visible){outline:none}
+.nav button{min-width:44px;min-height:48px;position:relative}
+.nav button.active:before{position:absolute;inset:-4px auto auto 50%;content:"";width:25px;height:3px;background:currentColor;transform:translateX(-50%);border-radius:0 0 4px 4px}
+.nav button:enabled:active,.nav button.pressed16{background:#edf3ef}
+@media(prefers-reduced-motion:no-preference){
+ button,summary{transition:background-color .14s ease,color .14s ease,transform .14s ease}
+ button:active,summary:active,button.pressed16,summary.pressed16{transition-duration:0s}
+ .action:enabled:active,.secondary:enabled:active,.save:enabled:active,.action.pressed16,.secondary.pressed16,.save.pressed16{transform:scale(.977)}
+}
+@media(prefers-reduced-motion:reduce){button,summary,.slot15.urgent{transition:none;animation:none}}
+
+.dashboard .metrics button:active,.dashboard .metrics button.pressed16{background:#285949;border-radius:8px}
+.alerts button,.detail-actions button,.section-card button.action,button.primary-wide{border-radius:10px}
+button.action{font-weight:620}
+.order .alerts>.secondary:first-child{font-weight:500;color:#485e52}
+.order .alerts>.secondary:first-child:after{content:" ›";color:#52675b}
+.order .alerts>.secondary:not(:first-child),.detail-actions .secondary{border-color:#ccd9d0;color:#234e40;background:#fff}
+.order .alerts .secondary:enabled:active,.order .alerts .secondary.pressed16,.detail-actions .secondary:enabled:active,.detail-actions .secondary.pressed16{background:#e5ede7}
+.order-page .filters{gap:6px;padding-inline:14px;margin:0 0 14px}
+.order-page .filters button{border-radius:9px;min-height:44px;font-size:13px;color:#3d5249;border:1px solid #e1e8e3}
+.order-page .filters button.active{font-weight:620;color:#fff;background:var(--green);border-color:var(--green)}
+.order-page .filters button.active:active,.order-page .filters button.active.pressed16{background:#0c2d24}
+.filters button:not(.active).pressed16{background:#deebe2}
+.product-controls button{min-width:44px;min-height:44px;border-radius:9px}
+.product-controls button[onclick^=save]{color:#194e3e;background:#edf4ef;border-color:#dbe9df;font-weight:600}
+.product-controls button[onclick^=save]:active,.product-controls button[onclick^=save].pressed16{background:#d5e8db;color:#163e30}
+.product-controls button.off16{color:#9a402a;border-color:#e8d8cf}
+.product-controls button.off16:active,.product-controls button.off16.pressed16{background:#f9ece7}
+.product-controls button.restore16{color:var(--green);font-weight:600}
+#open-toggle[aria-pressed=true]{color:#1c5041;border-color:#b7cdbf}
+#open-toggle[aria-pressed=false]{color:#904127;border-color:#e7d7c7}
+#shop-feedback.saved16{color:#17523f}
+#shop-feedback+.action{width:100%;min-height:46px}
+.merchant-tabs button.active:after{content:'✓';margin-left:9px}
+.alerts button:disabled,.detail-actions button:disabled{background:#e1e8e2;color:#56675c}
+.gift15 label{touch-action:manipulation}
+.gift15 label:active{background:#f3ded6}
+.screen{scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.toast{font-size:14px;line-height:1.45;text-align:center;animation-duration:1.85s}
+@media(max-width:355px){
+ .order-page .filters{padding-inline:9px;gap:4px}
+ .order-page .filters button{font-size:12px}
+ .order .alerts>.secondary:first-child{flex-basis:65px;padding-right:0;white-space:nowrap}
+ .order .alerts .action{min-width:0}
+ .order .alerts .secondary{padding-inline:4px}
+ .product-controls button{padding-inline:5px}
+}
+@media(max-height:630px){
+ .header{padding-block:calc(3px + env(safe-area-inset-top,0px)) 3px}
+ .dashboard .metrics{padding-block:5px 6px}
+ .metrics button{min-height:51px}
+ .dashboard .queue-heading,.order-page>.section-heading{padding-block:0}
+ .dashboard .queue-heading,.order-page>.section-heading{padding-inline:12px}
+ .dashboard .order,.order-page .order{padding-block:10px}
+ .order .item{margin-top:7px;padding-block:9px}
+ .order .address{padding:7px 10px;line-height:1.52}
+ .order .amount{padding-block:9px}
+ .order-page .filters{margin-bottom:9px}
+}
+button.cooldown16:disabled{opacity:1}
+button.action.cooldown16:disabled{color:#fff;background:#2a5345}
+button.secondary.cooldown16:disabled{color:#385648;background:#f0f5f1}
 </style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
@@ -606,15 +675,16 @@ function showFeedback(){const node=$('form-feedback');if(node)node.textContent=f
 function toggleOpen(){
  const opened=settings[merchant].open!==false;
  if(!write(db=>{if((db.settings[merchant].open!==false)!==opened)return false;db.settings[merchant].open=!opened}))return;
- feedback='营业状态已更新';
+ feedback=opened?'已切换为休息，暂停接单':'已切换为营业，可以接单';
  const button=$('open-toggle'),status=$('shop-feedback');
  if(button){
   button.textContent=opened?'已休息 · 切换营业':'营业中 · 切换休息';
-  if(status)status.textContent=feedback;
+  button.setAttribute('aria-pressed',String(!opened))
+  if(status){status.classList.add('saved16');status.textContent=feedback}
   const head=$('header-shop-status');if(head){head.textContent=opened?'休息中':'营业中';head.classList.toggle('closed',opened)}
  }else render()
 }
-function showShopError(){const status=$('shop-feedback');if(status)status.textContent=feedback;else render()}
+function showShopError(){const status=$('shop-feedback');if(status){status.classList.remove('saved16');status.textContent=feedback}else render()}
 function showProductError(id){const status=$('price-error-'+id);if(status){status.classList.remove('saved15');status.textContent=feedback}else render()}
 function saveShop(){
  const keys=['name','hours','notice','cutoff'],data={};
@@ -641,7 +711,7 @@ function saveShop(){
 }
 function storeSettings(v){
  const served=v.area.split('、');
- return `<main class="main"><div class="section-card"><div class="section-heading"><h2>店铺设置</h2><button id="open-toggle" class="secondary" onclick="toggleOpen()">${v.open===false?'已休息 · 切换营业':'营业中 · 切换休息'}</button></div>
+ return `<main class="main"><div class="section-card"><div class="section-heading"><h2>店铺设置</h2><button id="open-toggle" class="secondary" aria-pressed="${v.open!==false}" onclick="toggleOpen()">${v.open===false?'已休息 · 切换营业':'营业中 · 切换休息'}</button></div>
  <label class="field-label" for="field-name">档口名称</label><input class="input shop-input" id="field-name" maxlength="60" value="${esc(v.name)}">
  <div class="settings-pair"><label class="field-label">营业时间<input class="input" id="field-hours" maxlength="60" value="${esc(v.hours)}"></label>
  <label class="field-label">本批次接单截止<input class="input" id="field-cutoff" type="time" value="${esc(v.cutoff)}"></label></div>
@@ -840,14 +910,14 @@ function render(){
  <div class="filters">${[['all','全部'],['scheduled','预约'],...tiles,['claim','售后'],['completed','已完成'],['cancelled','已取消']].map(([id,name])=>`<button class="${filter===id?'active':''}" aria-pressed="${filter===id}" onclick="setFilter('${id}')">${name}${id==='issue'&&issueCount?' '+issueCount:''}</button>`).join('')}</div>
  ${visible.length?visible.map(orderCard).join(''):`<div class="empty"><b>没有符合条件的订单</b><button class="secondary" onclick="street='all';setFilter('all')">查看全部订单</button></div>`}
  </main>`}
- else if(page==='products'){const ownProducts=eligibleProducts();content=`<main class="main"><div class="section-card"><div class="section-heading"><div><h2>商品管理</h2><p>同种水果的零售价和箱价分开设置</p></div><button class="action" onclick="setPage('add-product')">新增商品</button></div></div><div class="section-card">${ownProducts.length?ownProducts.map(p=>`<div class="product-row"><div class="product-top"><div class="product-ident">${fruit15(p)}<div><div class="product-title">${esc(p.name)}</div><div class="product-meta">${esc(p.unit)}</div></div></div><span class="stock-tag ${p.on?'':'off'}">${p.on?'销售中':'已下架'}</span></div><div class="product-controls"><label for="price-${p.id}">¥</label><input class="input" id="price-${p.id}" inputmode="decimal" aria-label="${esc(p.name)} ${esc(p.unit)} 价格" value="${p.price.toFixed(2)}"><button class="secondary" onclick="savePrice('${p.id}')">保存价格</button><button class="secondary" onclick="toggleProduct('${p.id}')">${p.on?'下架':'上架'}</button></div><div class="product-controls"><label for="stock-${p.id}">库存</label><input class="input" id="stock-${p.id}" inputmode="numeric" aria-label="${esc(p.name)} ${esc(p.unit)} 库存" placeholder="未填写" value="${p.stock===undefined?'':p.stock}"><button class="secondary" onclick="saveStock('${p.id}')">保存库存</button></div>${tierEditor(p)}${specEditor15(p)}<p class="form-error" id="price-error-${p.id}" role="status"></p></div>`).join(''):'<div class="empty">当前档口暂无商品</div>'}</div><p class="hint">已生成的订单保留原价。</p></main>`}else{content=storeSettings(settings[merchant])}
+ else if(page==='products'){const ownProducts=eligibleProducts();content=`<main class="main"><div class="section-card"><div class="section-heading"><div><h2>商品管理</h2><p>同种水果的零售价和箱价分开设置</p></div><button class="action" onclick="setPage('add-product')">新增商品</button></div></div><div class="section-card">${ownProducts.length?ownProducts.map(p=>`<div class="product-row"><div class="product-top"><div class="product-ident">${fruit15(p)}<div><div class="product-title">${esc(p.name)}</div><div class="product-meta">${esc(p.unit)}</div></div></div><span class="stock-tag ${p.on?'':'off'}">${p.on?'销售中':'已下架'}</span></div><div class="product-controls"><label for="price-${p.id}">¥</label><input class="input" id="price-${p.id}" inputmode="decimal" aria-label="${esc(p.name)} ${esc(p.unit)} 价格" value="${p.price.toFixed(2)}"><button class="secondary" onclick="savePrice('${p.id}')">保存价格</button><button class="secondary ${p.on?'off16':'restore16'}" aria-label="${p.on?'下架':'上架'}${esc(p.name)} ${esc(p.unit)}" onclick="toggleProduct('${p.id}')">${p.on?'下架':'上架'}</button></div><div class="product-controls"><label for="stock-${p.id}">库存</label><input class="input" id="stock-${p.id}" inputmode="numeric" aria-label="${esc(p.name)} ${esc(p.unit)} 库存" placeholder="未填写" value="${p.stock===undefined?'':p.stock}"><button class="secondary" onclick="saveStock('${p.id}')">保存库存</button></div>${tierEditor(p)}${specEditor15(p)}<p class="form-error" id="price-error-${p.id}" role="status"></p></div>`).join(''):'<div class="empty">当前档口暂无商品</div>'}</div><p class="hint">已生成的订单保留原价。</p></main>`}else{content=storeSettings(settings[merchant])}
 $('screen').innerHTML=`
  ${LQ.durable===false?'<div class="alert">浏览器未开放本地存储。更改只在本页有效，无法与其他页面同步。</div>':''}
  <header class="header">
  <div class="header-top">
  <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><g id=logo stroke=none fill="#153e34"><path d="M4 11.8c1.7-3.5 6-4.3 8.1-3.2C16.6 6.8 22 9 22 14.7c0 4.6-3.7 8.2-9.7 8.2C6 22.9 2.1 19.2 2.1 15c0-1.3.5-2.7 1.9-3.2"/><path d="M11.8 7.2c-4.1.2-6-1.9-6.4-5.1 4.2 0 6.2 2.2 6.4 5.1M13.2 7.2c.6-4.6 4.2-6.5 8.4-6.2-1.2 4.5-4 6.1-8.4 6.2" /><path fill="none" stroke="#fff" stroke-width="2" d="M6.4 17a6.35 6.35 0 0 1 11.2 0"/></g></svg></div>
  <div class="header-identity"><details id="picker"><summary aria-label="切换档口，当前${esc(settings[merchant].name)}"><h1>${esc(settings[merchant].name)}</h1><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary>
- <div class="merchant-tabs"><b>切换档口</b>${merchants.map(s=>`<button class="${merchant===s.id?'active':''}" onclick="switchMerchant('${s.id}')">${esc(settings[s.id].name)}</button>`).join('')}</div></details></div>
+ <div class="merchant-tabs"><b>切换档口</b>${merchants.map(s=>`<button aria-pressed="${merchant===s.id}" class="${merchant===s.id?'active':''}" onclick="switchMerchant('${s.id}')">${esc(settings[s.id].name)}</button>`).join('')}</div></details></div>
  <button onclick="setPage('shop')" id="header-shop-status" class="shop-status ${settings[merchant].open===false?'closed':''}">${settings[merchant].open===false?'休息中':'营业中'}</button>
  <button class="header-chart" onclick="setPage('stats')">${icon('chart','inline-icon')}经营</button>
  </div>
@@ -856,9 +926,49 @@ $('screen').innerHTML=`
  ${content}
  <p class="disclosure">台州路桥水果批发市场 · 档口端<br>本机样例 · 未接入真实收款与配送</p>
  <nav class="nav" aria-label="商家导航">${[['home','工作台'],['orders','订单'],['products','商品'],['shop','店铺']].map(([id,name])=>`<button class="${(page==='order-detail'?'orders':page==='add-product'?'products':page)===id?'active':''}" onclick="setPage('${id}')">${icon(id)}<span>${name}</span></button>`).join('')}</nav>`
+ $('screen').querySelector('.nav .active')?.setAttribute('aria-current','page')
  const focusFilter=$('screen').querySelector?.('.filters .active');
  if(focusFilter)focusFilter.parentElement.scrollLeft=0;
 }
+
+// On touch screens, clear the press immediately when a drag starts.
+let pressed16=null;
+function release16(){if(pressed16)pressed16.classList.remove('pressed16');pressed16=null}
+document.addEventListener('pointerdown',e=>{
+ release16();
+ if(!e.isPrimary||e.button!==0)return
+ pressed16=e.target.closest('button:enabled,summary')
+ pressed16?.classList.add('pressed16')
+},{passive:true});
+for(const event of ['pointerup','pointercancel','scroll','contextmenu'])document.addEventListener(event,release16,{capture:true,passive:true})
+window.addEventListener('blur',release16)
+
+// A next step (or a different order after sorting) can replace the just-tapped
+// control at exactly the same coordinates. Block only those replacement targets.
+let tap16=null
+function protect16(){
+ if(!tap16||performance.now()>tap16.until)return
+ const {x,y,until}=tap16
+ const status=document.querySelector('.toast')
+ if(status&&status.getBoundingClientRect().top<y+58){
+  status.style.bottom='auto'
+  status.style.top='calc(8px + env(safe-area-inset-top,0px))'
+ }
+ for(const el of document.querySelectorAll('button:enabled,.gift-check15:enabled')){
+  const r=(el.closest('.gift15 label')||el).getBoundingClientRect()
+  if(!r.width||!r.height)continue
+  if(r.bottom<y-15||r.top>y+15||r.left>x+15||r.right<x-15)continue
+  el.disabled=true
+  el.classList.add('cooldown16')
+  setTimeout(()=>{if(el.isConnected){el.disabled=false;el.classList.remove('cooldown16')}},Math.max(0,until-performance.now()))
+ }
+}
+document.addEventListener('click',e=>{
+ const hit=e.target.closest('button:enabled,.gift-check15:enabled,.gift15 label')
+ if(!hit||!e.isTrusted||!e.detail||!hit.matches('.gift15 label,.gift-check15,button[onclick^="advance("],button[onclick^="processClaim("],button[onclick^="flagIssue("],button[onclick^="clearIssue("],button[onclick^="actOrder("],button[onclick^="save"],button[onclick^="toggle"],button[onclick^="addProduct("]'))return
+ tap16={x:e.clientX,y:e.clientY,until:performance.now()+335}
+ setTimeout(protect16,0)
+},true)
 document.addEventListener('click',e=>{const d=$('picker');if(d&&d.open&&!d.contains(e.target))d.open=false});
 if(!LQ){
  $('screen').innerHTML='<div class="empty"><b>数据暂未加载，请刷新重试</b><button class="action" onclick="location.reload()">刷新</button></div>'
