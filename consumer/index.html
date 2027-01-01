@@ -1433,6 +1433,188 @@ button:focus-visible,summary:focus-visible{outline:2px solid #9d6c37;outline-off
  #dialog .commit16 #cost{font-size:16px}
 }
 
+
+/* 路桥果市 · 鲜果与礼 */
+:root{--ink:#252921;--leaf:#3b4b37;--green:#293a2c;--paper:#fcfaf5;--price:#99401f;--line:#e8e3d8;--action16:#232e26;--wine16:#712835;--hint16:#f4f0e7;--line16:#d9d6ca;--muted:#716c60;--wash:#f8f6f1;--bg15:#f7f5ef;--bg14:#f8f6f1;--mint:#f1f1e9;--basket17:#803823;--num17:'Helvetica Neue',Arial,sans-serif}
+#screen button,#nav button,#bar button,#dialog button{touch-action:manipulation}
+#screen button:active:not(:disabled),#nav button:active:not(:disabled),#bar button:active:not(:disabled),#dialog button:active:not(:disabled){transform:none}
+#screen .tabs13 button,#screen .cartSwitcher button,#nav button{font-weight:450}
+#screen .tabs13 .modes button[aria-pressed=true],#screen .cartSwitcher button[aria-pressed=true]{font-weight:620}
+#screen .tabs13 .modes button[aria-pressed=true]:after{width:24px;height:2px;border-radius:0;left:50%;right:auto;transform:translateX(-50%);background:#984422}
+#screen .giftHome .tabs13 .modes button[aria-pressed=true]:after{background:var(--wine16)}
+#nav button svg,#bar .utility16 svg,#screen .saveFruit svg{stroke-width:1.55}
+#nav .badge{background:#9d4126}
+#screen .each13 .img13,#screen .each13 .img13 img,#screen .clean12 img.fruit,#screen .clean12,#screen .clean12 .picture,#screen .clean12 .picture img{border-radius:3px}
+#screen .gather13{background:#fcfaf5}
+#screen .each13 .open13 b{font-size:16px;font-weight:560;letter-spacing:.025em}
+#screen .each13 .open13>small{color:#726e63}
+#screen .price,#screen .price em,#bar .checkout strong,#dialog #cost,.cart-line .btw>b{font-family:var(--num17);font-variant-numeric:tabular-nums;letter-spacing:-.015em;font-style:normal}
+#screen .offer13 .price,#screen .each13 .price,#screen .price-row .price{font-weight:550;color:var(--price)}
+#screen .offer13 strong.price{font-size:29px}
+#screen .offer13 strong.price em{font-size:21px}
+#screen .offer13 strong.price small{font-weight:450;font-size:16px}
+#screen .offer13 .offerInfo b{font-weight:450;font-size:14px;color:#474437}
+#screen .feature15 .offer13{padding-block:15px 13px}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add,#bar .checkout .primary,#dialog .primary,.app #screen .primary{
+ background:var(--action16);border-radius:28px;font-size:15px;font-weight:550;letter-spacing:.045em;gap:8px;
+ color:#fffef9;line-height:1.3;box-shadow:none;min-height:46px;flex-shrink:0;white-space:nowrap
+}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add{width:146px;min-width:146px}
+#bar .checkout .primary svg,#dialog .primary svg,#screen .feature15 .offer13 .adjuster16:not(.chosen) .add svg{stroke-width:1.55;flex:none}
+#bar .checkout.giftFoot .primary,#dialog #chooser15 .primary{background:var(--wine16)}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add:not(:disabled):active,#bar .checkout .primary:not(:disabled):active,#dialog .primary:not(:disabled):active,.app #screen .primary:not(:disabled):active{filter:brightness(1.32);box-shadow:inset 0 0 0 2px #ffffff38}
+#bar .checkout .primary:disabled,#dialog .primary:disabled,.app #screen .primary:disabled{color:#77766d;background:#eceae4}
+#screen .stepper.adjuster16:not(.chosen):not(.chooseCases16) .add:before{content:none}
+#screen .eachCost13 .stepper.adjuster16:not(.chosen) .add,#screen .clean12 .stepper.adjuster16:not(.chosen):not(.chooseCases16) .add{background:transparent;color:var(--basket17);border:0;border-radius:0}
+#screen .stepper.adjuster16:not(.chosen) button.add svg{stroke-width:1.5}
+#screen .eachCost13 .stepper.adjuster16:not(.chosen) .add:active svg,#screen .clean12 .stepper.adjuster16:not(.chosen) .add:active svg{fill:#ecdccc}
+#screen .stepper.adjuster16.chooseCases16 .add{display:flex;justify-content:flex-end;align-items:center;gap:1px;font-weight:550;width:72px;color:var(--basket17);font-size:14px}
+#screen .stepper.adjuster16.chooseCases16 .add:before{content:none}
+#screen .stepper.adjuster16.chosen:before{background:transparent;border:0;inset:0}
+#screen .stepper.adjuster16.chosen .qty:before,#screen .price-row.expanded .stepper.adjuster16.chosen .qty:before,#screen .feature15 .stepper.adjuster16.chosen .qty:before{inset:5px 0;background:transparent;border-inline:0;border-bottom:1px solid #b6ad99}
+#screen .stepper.adjuster16.chosen .qty,#screen .stepper.adjuster16.chosen button:not(:disabled){border-radius:0;color:#2c2b21;background:transparent}
+#screen .stepper.adjuster16.chosen .qty{font-family:var(--num17);font-size:17px;font-weight:550}
+#screen .stepper.adjuster16.chosen button svg{width:20px;height:20px;stroke-width:1.75}
+#screen .stepper.adjuster16.chosen button:not(:disabled):active{background:#ede7db}
+#screen .stepper.adjuster16.chosen button:not(:disabled):active:before{border-color:transparent}
+#screen .feature15 .offer13 .adjuster16.chosen{width:146px;justify-content:space-between}
+#screen .feature15 .offer13 .adjuster16.chosen:before{border:1px solid #b4b1a0;inset:0;border-radius:25px}
+#screen .feature15 .offer13 .adjuster16.chosen .qty:before{border-bottom:none}
+#screen .feature15 .offer13 .adjuster16.chosen button{border-radius:22px}
+#bar .checkout.dock16,#bar .checkout.giftFoot,#bar .checkout.detailBar16{align-items:center;border-top:1px solid var(--line);box-shadow:none;gap:10px;padding:8px var(--gutter);min-height:64px;background:#fffefa}
+#bar .checkout.child{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#bar .checkout.dock16 .sum16,#bar .checkout.giftFoot>div{padding-block:1px;justify-content:center}
+#bar .checkout.dock16 .sum16 small,#bar .checkout.giftFoot small{font-size:12px;color:#68665d;font-weight:400}
+#bar .checkout.dock16 .sum16 b{font-weight:450;color:#454438;white-space:nowrap}
+#bar .checkout.dock16 .sum16 strong,#bar .checkout.giftFoot strong{font-size:21px;font-weight:600;color:#29281f}
+#bar .checkout.giftFoot strong{color:var(--wine16)}
+#bar .checkout.dock16 .primary,#bar .checkout.giftFoot .primary{padding:0 19px;min-width:41%;font-size:15px}
+#bar .checkout.giftFoot .primary{min-width:44%}
+#bar .checkout.dock16.several16 .primary{min-width:0;padding-inline:17px;gap:5px}
+#bar .checkout.dock16.several16 .sum16{margin-right:0}
+#bar .checkout.dock16.several16 .sum16 b{white-space:normal;line-height:1.2}
+#bar .checkout.dock16.several16 .sum16 strong{white-space:nowrap}
+#bar .allCheck16{padding-right:0}
+#bar .checkout.detailBar16{gap:4px;padding-left:9px}
+#bar .checkout.detailBar16 .primary{margin-left:6px;min-width:0;padding-inline:10px}
+#bar .checkout.detailBar16 .primary span{font-family:var(--num17);font-size:15px;letter-spacing:0}
+#bar .checkout.detailBar16 .utility16{width:56px;flex-shrink:0}
+#screen[data-page=cart] .explain,#screen[data-page=checkout] .explain{background:none;border:0;gap:8px;color:#706754;font-weight:450;padding:6px 0 12px;line-height:1.55}
+#screen[data-page=cart] .panel,#screen[data-page=product] .panel,#screen[data-page=checkout] .panel{border-radius:3px}
+#screen[data-page=cart] .panel .title{font-weight:550;letter-spacing:.01em}
+#screen[data-page=cart] .cart-line .btw>b,#screen[data-page=checkout] .cart-line .btw>b{font-weight:550}
+#screen[data-page=cart] .cartSwitcher button[aria-pressed=true]{border-color:#653d2a}
+#screen[data-page=cart] .cartSwitcher button[aria-pressed=true] em{font-family:var(--num17)}
+#screen .cart-line .order-thumb img,#screen .cart-line .order-thumb{border-radius:3px}
+
+
+#screen .feature15 .offer13{padding-block:12px 7px}
+#screen .feature15 .offer13 .adjuster16:not(.chosen) .add svg{width:21px;height:21px}
+#screen .panel .spec-choices{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);margin-top:9px}
+#screen .panel .spec-choices button{display:flex;align-items:center;gap:11px;flex-flow:row nowrap;justify-content:flex-start;width:100%;min-height:58px;padding:8px 0;color:#59594f;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;text-align:left}
+#screen .panel .spec-choices button:before{content:"";flex:0 0 18px;width:18px;height:18px;box-sizing:border-box;border:1px solid #aea99b;border-radius:50%;margin-left:2px}
+#screen .panel .spec-choices button[aria-pressed=true]{color:var(--action16)}
+#screen .panel .spec-choices button[aria-pressed=true]:before{border-color:var(--action16);background:var(--action16);box-shadow:inset 0 0 0 3px white}
+#screen .panel .spec-choices .choice17{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;row-gap:3px}
+#screen .panel .spec-choices .choice17 b{font-size:15px;line-height:1.4;font-weight:450;margin:0}
+#screen .panel .spec-choices [aria-pressed=true] .choice17 b{font-weight:650}
+#screen .panel .spec-choices .choice17 span{font-size:13px;font-weight:400;color:#736c61;white-space:nowrap}
+#screen .panel .spec-choices strong{margin:0 0 0 auto;text-align:right;line-height:1.35;display:block;white-space:nowrap;color:inherit;font-family:var(--num17);font-size:16px;font-weight:500}
+#screen .panel .spec-choices button[aria-pressed=true] strong{font-weight:600;color:var(--price)}
+#screen .panel .spec-choices strong small{display:block;color:#736c61;font-size:12px;font-weight:400}
+#screen .panel .spec-choices+.batch15{border-top:0;padding-top:0}
+#screen .panel .spec-choices button:active{background:#f9f6ef}
+#screen .giftHome .giftTabs{padding-inline:0;gap:0}
+#screen .giftHome .giftTabs button,#dialog .greetings15 button,.app #screen .greetings15 button,#dialog .preset16 button{
+ position:relative;border:0;background:none;box-shadow:none;border-radius:0;font-size:14px;color:#5d514c;font-weight:400;min-height:44px
+}
+#screen .giftHome .giftTabs button{font-size:clamp(13px,3.6vw,15px)}
+#screen .giftHome .giftTabs button:before,#dialog .greetings15 button:before,.app #screen .greetings15 button:before,#dialog .preset16 button:before{content:"";position:absolute;inset:50% auto auto 0;transform:translateY(-50%);width:1px;height:13px;background:#e1d7ce;border-radius:0;border:0}
+#screen .giftHome .giftTabs button:first-child:before,#dialog .greetings15 button:first-child:before,.app #screen .greetings15 button:first-child:before,#dialog .preset16 button:first-child:before{content:none}
+#screen .giftHome .giftTabs button[aria-pressed=true],#dialog .greetings15 button[aria-pressed=true],.app #screen .greetings15 button[aria-pressed=true],#dialog .preset16 button[aria-pressed=true]{color:var(--wine16);font-weight:650}
+#screen .giftHome .giftTabs button[aria-pressed=true]:after,#dialog .greetings15 button[aria-pressed=true]:after,.app #screen .greetings15 button[aria-pressed=true]:after,#dialog .preset16 button[aria-pressed=true]:after{content:"";position:absolute;inset:auto auto 4px 50%;transform:translateX(-50%);width:19px;height:2px;border-radius:0;background:currentColor}
+#screen .giftHome .giftTabs button:active,#dialog .greetings15 button:active,.app #screen .greetings15 button:active,#dialog .preset16 button:active{background:#efe7df}
+.app #screen label.giftCheck{display:flex;align-items:center;min-height:53px;border:0;border-radius:0;border-block:1px solid #e8dbd1;color:#67353c;background:none;font-size:14px;margin:0;gap:8px;padding:0}
+.app #screen label.giftCheck svg{color:#763342;stroke-width:1.6;flex:none}
+.app #screen label.giftCheck input{order:2;position:relative;appearance:none;-webkit-appearance:none;flex:0 0 42px;margin:0 0 0 auto;width:42px;height:25px;border:none;border-radius:16px;background:#c8c2ba;cursor:pointer;transition:background .15s ease}
+.app #screen label.giftCheck input:before{position:absolute;content:"";left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #23100620;transition:transform .15s ease}
+.app #screen label.giftCheck input:checked{background:var(--wine16)}
+.app #screen label.giftCheck input:checked:before{transform:translateX(17px)}
+.app #screen label.giftCheck input:disabled{opacity:.64;cursor:default}
+.app #screen label.giftCheck small{margin-left:auto}
+.app #screen label.giftCheck:has(small) input{margin-left:2px}
+#dialog:has(.countSheet16){border-radius:16px 16px 0 0;padding-top:16px;background:#fffefa}
+#dialog .dialog-h>button{background:none}
+#dialog .dialog-h>button svg{width:22px;height:22px;stroke-width:1.55}
+#dialog:has(.countSheet16) h2{font-family:var(--serif13)}
+#dialog .countSheet16 .sku16 img{border-radius:3px}
+#dialog .countSheet16 .sku16 small{color:#736e62}
+#dialog .countSheet16 .adjust16{margin:15px 0 9px}
+#dialog .adjust16 .tally16{background:none;border:1px solid #c9c1b4;border-radius:24px;box-shadow:none;overflow:hidden}
+#dialog .adjust16 .tally16 button{border:0;background:none;color:var(--action16);border-radius:24px}
+#dialog .adjust16 .tally16 button:active{background:#efeae2}
+#dialog .adjust16 .tally16 button:disabled{color:#a59f94;opacity:.75}
+#dialog .tally16 input#qty{border:0;border-radius:0;background:transparent;box-shadow:none;font-family:var(--num17);font-weight:550}
+#dialog .tally16 input#qty[aria-invalid=true]{color:#9f351c}
+#dialog .tally16 input#qty:focus{outline:0;box-shadow:inset 0 -2px 0 var(--green)}
+#dialog .countSheet16 .preset16{gap:0;padding:0;background:#f7f4ee;border-radius:3px;margin:13px 0 16px}
+#dialog .countSheet16 .preset16 button[aria-pressed=true]{border:none;box-shadow:none;background:transparent;color:#82391f}
+#dialog .countSheet16 .quote16,#dialog .countSheet16 .tierLine16{font-size:14px;color:#48443c}
+#dialog .countSheet16 .tierLine16{color:#604229;font-size:13px}
+#dialog .countSheet16 .commit16{background:#fffefa;gap:3px}
+#dialog .countSheet16 #saveqty{font-size:15px;min-width:44%;padding-inline:16px;gap:6px}
+#dialog .countSheet16 #cost{font-weight:550;color:var(--price);font-size:18px}
+@media(max-width:370px){
+ #screen .feature15 .offer13 .adjuster16:not(.chosen) .add,#screen .feature15 .offer13 .adjuster16.chosen{width:132px;min-width:132px;font-size:14px}
+ #screen .feature15 .offer13 .offerInfo strong.price{font-size:25px}
+ #screen .feature15 .offer13 .offerInfo strong.price em{font-size:18px}
+ #screen .feature15 .offer13 .offerInfo b{font-size:13px}
+ #screen .clean12 .stepper.adjuster16.chooseCases16 .add{width:60px;font-size:13px}
+ #screen .panel .spec-choices button{gap:8px}
+ #screen .panel .spec-choices .choice17{gap:5px}
+ #bar .checkout.dock16,#bar .checkout.giftFoot,#bar .checkout.detailBar16{padding-inline:12px;gap:6px}
+ #bar .checkout.dock16 .primary,#bar .checkout.giftFoot .primary,#bar .checkout.detailBar16 .primary{font-size:14px;padding-inline:13px;gap:5px}
+ #bar .checkout.detailBar16 .primary{margin-left:0;padding-inline:8px}
+ #bar .checkout.detailBar16 .utility16{width:48px}
+ #bar .checkout.detailBar16 .primary span{font-size:14px}
+ #bar .checkout.dock16 .sum16 strong,#bar .checkout.giftFoot strong{font-size:19px}
+ #bar .checkout.dock16.several16 .primary{padding-inline:13px;font-size:14px}
+ #bar .checkout.dock16.several16 .primary svg{display:none}
+ #bar .checkout.dock16.several16 .sum16 strong{font-size:17px}
+ #bar .checkout.dock16 .sum16 b{white-space:normal}
+ #bar .checkout.dock16 .sum16 strong{white-space:nowrap}
+ #dialog .countSheet16 #cost{font-size:16px}
+ #dialog .countSheet16 #saveqty{padding-inline:11px;font-size:14px}
+ .app #screen label.giftCheck{font-size:13px;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){.app #screen label.giftCheck input,.app #screen label.giftCheck input:before{transition:none}}
+
+
+#bar .dock16.long17 .sum16 b{white-space:normal}
+#bar .dock16.long17 .sum16 strong{white-space:nowrap;font-size:clamp(16px,4.85vw,20px)}
+#bar .checkout.dock16.long17 .primary{min-width:0;padding-inline:16px}
+#bar .checkout.dock16.long17 .primary svg{display:none}
+#bar .checkout.dock16.several16 .primary{min-width:27%}
+#bar .checkout.dock16 .sum16 small{line-height:1.4}
+#screen[data-page=categories] .front>.chips button[aria-pressed=true]:before,#screen .chips:not(.orderfilters) button[aria-pressed=true]:before{background:#f3eee5;border-radius:3px}
+#screen .chips:not(.orderfilters) button[aria-pressed=true]{color:#78331d}
+#screen .front .search-field{background:#f8f6f1;border:1px solid var(--line);border-radius:4px}
+#screen .front .search-field svg,#screen .front .search-field span{color:#797267}
+#screen .mode-line .modes button[aria-pressed=true]:after,#screen .orderfilters button[aria-pressed=true]:after{border-radius:0;height:2px;background:#944322}
+#screen .actions button:not(:disabled){border-radius:24px;border-color:#d0cec2;font-weight:450;color:#433c31}
+#screen .actions button[onclick^=askCancel]{border:0;color:#706c62}
+#screen .actions button.outline:not(:disabled){border:1px solid #928f7f;font-weight:550;color:#28291f}
+#screen .actions button:active{background:#f2eee6}
+#screen[data-page=orders] .panel{border-radius:3px}
+@media(max-width:370px){
+ #bar .checkout.dock16.long17 .primary{padding-inline:12px;min-width:27%}
+ #bar .checkout.dock16.long17.several16 .sum16 strong{font-size:16px}
+ #screen .panel .giftPanel15 .giftCheck small{font-size:11px}
+ #screen .giftPanel15 label.giftCheck svg{display:none}
+ #screen .panel .spec-choices .choice17 b{font-size:14px}
+ #screen .panel .spec-choices .choice17 span{font-size:12px}
+}
+
 </style></head>
 <body><div class="app"><main id="screen"></main><aside id="bar" aria-live="polite"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
 <script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
@@ -1558,7 +1740,7 @@ function restorePrefs(){
 function reset12(){
  if(!LQ.reset())return tip('未能重置，请检查浏览器存储')
  try{localStorage.removeItem('lq12zone');sessionStorage.removeItem('lq12mode')}catch{}
- location.href=location.pathname+'?v=luqiao16'
+ location.href=location.pathname+'?v=luqiao17'
 }
 function pickMode12(m){mode=m;render();$('screen').scrollTop=0}
 function cartSwitcher(){
@@ -1665,12 +1847,12 @@ function editQty(id,m){
  const set=`quantityCost('${id}','${m}')`
  showDialog(g.name,`<form class="countSheet16" onsubmit="event.preventDefault();saveQty('${id}','${m}')">
  <div class="sku16">${photo(g)}<div><b>${p.unit} · ${m==='bulk'?'整箱采购':'家庭装'}</b><small>${shop(g.seller).name} · 最多 ${cap} ${unit}</small></div></div>
- <div class="adjust16"><label for="qty">${cur?'修改':'选择'}数量 <small>（${unit}）</small></label>
+ <div class="adjust16"><label for="qty">${cur?'修改':'选择'}${unit==='箱'?'箱数':'数量'}</label>
  <div class="tally16"><button type="button" id="dec16" aria-label="减少一${unit}" onclick="adjust16(-1);${set}">${icon('minus',18)}</button>
  <input autocomplete="off" inputmode="numeric" maxlength="3" value="${Math.min(cap,cur||1)}" aria-label="购买数量" id="qty" onfocus="this.select()" oninput="${set}" enterkeyhint="done">
  <button type="button" id="inc16" aria-label="增加一${unit}" onclick="adjust16(1);${set}">${icon('plus',18)}</button></div></div>
  ${quick.length>=2?`<div class="preset16" role="group" aria-label="常用数量">${quick.map(q=>`<button type="button" data-qty16="${q}" onclick="$('qty').value=${q};${set}">${q} ${unit}</button>`).join('')}</div>`:''}
- <div id="qtycalc"></div><div class="commit16"><strong id="cost" role="status"></strong><button id="saveqty" type="submit" class="primary">${cur?'确认修改':'加入购物车'}</button></div></form>`)
+ <div id="qtycalc"></div><div class="commit16"><strong id="cost" role="status"></strong><button id="saveqty" type="submit" class="primary">${cur?'确认修改':icon('fillBasket',21)+'加入购物车'}</button></div></form>`)
  quantityCost(id,m)
 }
 function adjust16(n){
@@ -1698,7 +1880,7 @@ function stepper(g,m=mode,edit=false,hero=false){
  if(!n&&!enabled(g,m))return '<small>已售罄</small>'
  return `<div class="stepper adjuster16 ${n?'chosen':m==='bulk'&&!edit?'chooseCases16':''}" data-step16="${g.id}-${m}" role="group" aria-label="${g.name}购买数量">
  ${n?`<button class="take16" aria-label="减少${label}数量" onclick="change('${g.id}','${m}',-1)">${icon('minus',17)}</button><button class="qty" aria-label="修改${g.name}数量，当前${n}" onclick="editQty('${g.id}','${m}')"><span>${n}</span></button>`:''}
- ${can?`<button class="add" ${full?'disabled':''} aria-label="${full?'已达购买上限，':n?'增加':m==='bulk'?'选择采购数量，':'加入购物车，'}${label}" onclick="${!n&&m==='bulk'?`editQty('${g.id}','${m}')`:`change('${g.id}','${m}',1)`}">${hero&&!n?'加入购物车':m==='bulk'&&!n&&!edit?'选箱数':icon('plus',19)}</button>`:''}</div>`
+ ${can?`<button class="add" ${full?'disabled':''} aria-label="${full?'已达购买上限，':n?'增加':m==='bulk'?'选择采购数量，':'加入购物车，'}${label}" onclick="${!n&&m==='bulk'?`editQty('${g.id}','${m}')`:`change('${g.id}','${m}',1)`}">${hero&&!n?icon('fillBasket',22)+'加入购物车':m==='bulk'&&!n&&!edit?'选箱数'+arrow:!n?icon('fillBasket',25):icon('plus',20)}</button>`:''}</div>`
 }
 function inlinePrice16(g,m){
  return `<span class="pickedPrice16">${currency(rate(g,m))}<span> / ${g[m].unit.replaceAll(' ','').split('/')[0]}</span></span>`
@@ -1713,8 +1895,10 @@ function saveQty(id,m){
 }
 
 const portions={p7:[2,10,'斤'],p8:[2,10,'斤'],p1:[1,4,'斤'],p2:[4,8,'个','斤'],p3:[2,10,'斤'],p4:[2,8,'个'],p5:[1,6,'盒'],p6:[1,4,'盒']}
-const navPaths={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/>',categories:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',cart:'<path d="M3 4h2l2.1 10.5h10.8l2-7.5H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/>',orders:'<path d="M6 3h12v18l-3-1.5L12 21l-3-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/>',mine:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.4-4.4 3-6.4 7.5-6.4s7.1 2 7.5 6.4"/>'}
+const navPaths={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/>',categories:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',cart:'<path d="M2.5 9h19M3.6 9l1.8 10.2c.18 1 1 1.55 2 1.55h9.2c1 0 1.82-.55 2-1.55L20.4 9M6.4 9 10 3m7.6 6L14 3M9.7 13l.4 4m4.2-4-.4 4"/>',orders:'<path d="M6 3h12v18l-3-1.5L12 21l-3-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/>',mine:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.4-4.4 3-6.4 7.5-6.4s7.1 2 7.5 6.4"/>'}
 const paths={...navPaths,
+ fillBasket:'<path d="M2 9.2h20M3.4 9.2l1.7 10.1c.14.9.82 1.6 1.87 1.6h10.06c1.05 0 1.73-.7 1.87-1.6l1.7-10.1M6.2 9 10 3m7.8 6L14 3M9.45 15h5.1M12 12.45v5.1"/>',
+ onward:'<path d="M2.5 12h18M14 5.5l6.5 6.5-6.5 6.5"/>',
  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
  down:'<path d="m6 9 6 6 6-6"/>',next:'<path d="m9 5 7 7-7 7"/>',back:'<path d="m15 5-7 7 7 7"/>',
  search:'<circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/>',
@@ -1788,7 +1972,7 @@ function cardLine15(id){
  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
  <span>随礼贺卡</span><b>${idx?giftCards15[idx][0]+' · 已选':'挑一句祝福'}</b>${arrow}</button>
  ${idx?cardView15(giftCards15[idx][1]):''}
- <label class="giftCheck"><input type="checkbox" id="giftWish" ${idx?'disabled checked':(wish14[id]??coveredGifts[id])?'checked':''} onchange="wish14['${id}']=this.checked">随箱不放价格单${idx?'<small>选卡后默认勾选</small>':''}</label>`
+ <label class="giftCheck">${icon('box',19)}<input type="checkbox" role="switch" aria-label="随箱不放价格单" id="giftWish" ${idx?'disabled checked':(wish14[id]??coveredGifts[id])?'checked':''} onchange="wish14['${id}']=this.checked">随箱不放价格单${idx?'<small>附卡时自动开启</small>':''}</label>`
 }
 function chooseGift15(id,idx){
  const buttons=giftCards15.map(([name],n)=>`<button type="button" aria-pressed="${idx===n}" onclick="previewCard15('${id}',${n})">${name}</button>`).join('')
@@ -1833,7 +2017,7 @@ function giftFooter14(){
  const count=chosen.length,combined=q.prev||count>1
  const label=q.next.problem?'当前组合 · 未达结算条件':combined?`加选后 · ${count} 家含运费`:'本组合计 · 含运费'
  const value=q.next.problem?money(q.base.total):total(chosen)
- return `<div class="checkout giftFoot"><div><small>${label}</small><strong>${needsEstimate(chosen)?'约 ':''}¥${value}</strong></div><button class="primary toBag16" onclick="addGift13()" ${q.next.problem?'disabled':''}>加入购物车</button></div>`
+ return `<div class="checkout giftFoot"><div><small>${label}</small><strong>${needsEstimate(chosen)?'约 ':''}¥${value}</strong></div><button class="primary toBag16" onclick="addGift13()" ${q.next.problem?'disabled':''}>${icon('fillBasket',22)}加入购物车</button></div>`
 }
 function story15(g,local){
  const s=shop(g.seller),p=g.retail,orange=g.id==='p7',pomelo=g.id==='p8'
@@ -2120,7 +2304,7 @@ function detail(){
  <div class="inner"><div class="panel"><div class="btw"><h2>${p.name}</h2>${currency(rate(p))}</div>
  <p>${p.desc.split(' · ')[0]}${p.origin?'　·　'+p.origin:''}</p>
  <h3 class="gap">选择规格</h3><div class="spec-choices">
- ${['retail','bulk'].filter(m=>p[m]?.on||m===mode).map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><b>${m==='retail'?'家庭买果':'整箱采购'}</b>${p[m].unit}<strong>¥${rate(p,m).toFixed(2)} <small>${average(p,m)}</small></strong></button>`).join('')}</div>
+ ${['retail','bulk'].filter(m=>p[m]?.on||m===mode).map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><span class="choice17"><b>${m==='retail'?'家庭买果':'整箱采购'}</b><span>${p[m].unit}</span></span><strong>¥${rate(p,m).toFixed(2)}<small>${average(p,m)}</small></strong></button>`).join('')}</div>
  ${grade15(p,mode)}<p class="muted">库存 ${p[mode].stock} ${p[mode].unit.split('/').pop()} · ${s.cutoff} 截单${s.min?' · ¥'+s.min+' 起送':''}</p>
  ${mode==='bulk'?tier(p,added)+'<p class="muted">采购前请与档口核对果径、等级、净重和包装费。</p>':''}${p.tip?`<div class="advice">${p.tip}</div>`:''}
  ${added?`<div class="btw"><span>这款规格已选 ${added} 件</span>${stepper(p)}</div>`:''}</div>
@@ -2503,7 +2687,7 @@ function giftPanel15(id){
  return `<div class="cardTop15"><b>随单贺卡</b><span>${text?'预览 · 待档口确认':'可选'}</span></div>
  <div class="greetings15">${giftCards15.map(([who],i)=>`<button type="button" onclick="pickCard15('${id}',${i})" aria-pressed="${i===idx}">${who}</button>`).join('')}</div>
  <div aria-live="polite">${text?cardView15(text):''}</div>
- <label class="giftCheck"><input type="checkbox" ${checked?'checked':''} ${text?'disabled':''} onchange="omit15('${id}',this.checked)">随箱不放价格单${text?'<small>附卡时默认勾选</small>':''}</label>`
+ <label class="giftCheck">${icon('box',19)}<input type="checkbox" role="switch" aria-label="随箱不放价格单" ${checked?'checked':''} ${text?'disabled':''} onchange="omit15('${id}',this.checked)">随箱不放价格单${text?'<small>附卡时自动开启</small>':''}</label>`
 }
 function pickCard15(id,i){
  const el=$('giftPanel15-'+id)
@@ -2541,7 +2725,7 @@ function groupHtml(g,editable=true){
  ${g.problem?`<div class="alert">${g.problem}，保留在购物车</div>`:''}
  ${g.items.map(i=>line(i,editable)).join('')}
  ${unknownFreight(g)||g.items.some(i=>i.mode==='bulk')?`<p class="muted">${g.items.every(weight)?'约 '+g.jin+' 斤 · ':''}${unknownFreight(g)?'部分规格未标重量，运费待确认。':''}满 50 斤重货运费 ¥${g.heavy} / 单 · ${g.cutoff} 截单</p>`:''}
- ${!editable?`<section class="giftPanel15" id="giftPanel15-${g.id}">${giftPanel15(g.id)}</section>`:mode==='bulk'&&attached15[g.id]?selectedCard15(g.id):mode==='bulk'&&coveredGifts[g.id]?`<label class="giftCheck"><input type="checkbox" ${coveredGifts[g.id]?'checked':''} onchange="noPrice13('${g.id}',this.checked)">随箱不放价格单</label><small>适用于该档口整笔订单，需档口确认。</small>`:''}
+ ${!editable?`<section class="giftPanel15" id="giftPanel15-${g.id}">${giftPanel15(g.id)}</section>`:mode==='bulk'&&attached15[g.id]?selectedCard15(g.id):mode==='bulk'&&coveredGifts[g.id]?`<label class="giftCheck">${icon('box',19)}<input type="checkbox" role="switch" aria-label="随箱不放价格单" ${coveredGifts[g.id]?'checked':''} onchange="noPrice13('${g.id}',this.checked)">随箱不放价格单</label><small>适用于该档口整笔订单，需档口确认。</small>`:''}
  ${!editable?`<label class="picknote">给${g.name}的备注<textarea class="side-note" aria-label="给${g.name}的备注" maxlength="120" placeholder="选果偏好，仅当前页可见" oninput="storeNotes['${g.id}'+mode]=this.value">${esc(storeNotes[g.id+mode]||'')}</textarea></label>`:''}
  <div class="sum"><span>${unknownFreight(g)?'预估':g.jin>=50?'重货':''}配送费</span><span>${covered(g)?'¥'+money(g.feeCents):'不可配送'}</span></div>
  <div class="sum"><small>商品 ¥${money(g.goodsTotal)}</small><strong>${g.problem?'暂不结算':(unknownFreight(g)?'预估小计 ¥':'小计 ¥')+money(g.total)}</strong></div></div>`
@@ -2611,20 +2795,20 @@ function bottom(gs,n){
   const saved=fav13.includes(p.id)
   return `<div class="checkout child detailBar16"><button class="utility16" data-save16="${p.id}" aria-pressed="${saved}" aria-label="${saved?'取消收藏':'收藏'}${p.name}" onclick="saveFruit13('${p.id}')">${heart13(saved)}<span>${saved?'已收藏':'收藏'}</span></button>
    <button class="goto-cart utility16" onclick="go('cart')">${icon('cart',22)}<span>购物车</span>${allCount()?`<b class="badge">${allCount()>99?'99+':allCount()}</b>`:''}</button>
-   <button class="primary" ${!avail||ok&&full?'disabled':''} onclick="${handler}">${action}${avail&&ok&&!full&&mode==='retail'?`<span>¥${rate(p,mode,already+1).toFixed(2)}</span>`:''}</button></div>`
+   <button class="primary" ${!avail||ok&&full?'disabled':''} onclick="${handler}">${avail&&ok&&!full&&mode==='retail'?icon('fillBasket',21):''}${action}${avail&&ok&&!full&&mode==='retail'?`<span>¥${rate(p,mode,already+1).toFixed(2)}</span>`:''}</button></div>`
  }
  if(!n||!['home','categories','store','guide','search','cart','checkout'].includes(page))return ''
  const cartPage=page==='cart',check=page==='checkout',sel=gs.filter(g=>g.checked),qty=sel.flatMap(g=>g.items).reduce((a,i)=>a+i.qty,0)
  const act=check?'submit()':cartPage?'checkout()':"go('cart')"
  const eligible=gs.filter(g=>!g.problem).length
- const label=check?'提交订单':cartPage?('去结算'+(qty?' ('+qty+')':'')):mode==='bulk'?'核对采购单':'查看购物车'
+ const label=check?'提交订单':cartPage?('去结算'+(qty&&qty<100?' ('+qty+')':'')):mode==='bulk'?'核对采购单':'查看购物车'
  const boxes=sel.every(g=>g.items.every(i=>i.mode==='bulk'&&i.unit.endsWith('箱')))
  const all=cartPage&&eligible>1
  const hint=needsEstimate(sel)?'运费待确认':'含运费 ¥'+total(sel,'feeCents')
- return `${check?'<div class="receipt-disclaimer">仅本机联动 · 不付款、不配送</div>':''}<div class="checkout dock16 ${['home','categories','cart'].includes(page)?'':'child'} ${all?'several16':''}">
+ return `${check?'<div class="receipt-disclaimer">仅本机联动 · 不付款、不配送</div>':''}<div class="checkout dock16 ${total(sel).length>=8?'long17':''} ${['home','categories','cart'].includes(page)?'':'child'} ${all?'several16':''}">
  ${all?`<label class="allCheck16"><input id="checkAll16" type="checkbox" aria-label="全选可配送档口" ${sel.length===eligible?'checked':''} onchange="toggleAll16(this.checked)"><span>${icon('check',15)}</span>全选</label>`:''}
  <div class="sum16">${sel.length?`<b>${needsEstimate(sel)?'预估合计':'到手合计'} <strong>¥${total(sel)}</strong></b><small>${all?sel.length+'家 · ':qty+(boxes?'箱':'件')+' · '}${hint}</small>`:`<b>${eligible?'请勾选商品':'暂无可结算商品'}</b><small>${eligible?'可按档口选择':'请核对配送范围和库存'}</small>`}</div>
- <button class="primary forward16" ${!sel.length&&(cartPage||check)?'disabled':''} onclick="${act}">${!sel.length&&!cartPage&&!check?'查看购物车':label}</button></div>`
+ <button class="primary forward16" ${!sel.length&&(cartPage||check)?'disabled':''} onclick="${act}">${!sel.length&&!cartPage&&!check?'查看购物车':label}${check||cartPage?'':icon('onward',18)}</button></div>`
 }
 function tierNote16(g,q){
  const p=g.bulk
