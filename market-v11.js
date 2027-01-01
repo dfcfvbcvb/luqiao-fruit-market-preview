@@ -80,6 +80,71 @@ function upgrade19(d){
 }
 
 
+
+// The example lots only exist in a fresh sample store. Existing shop data is left untouched.
+function sampleLots20(db){
+ const examples={
+  p7:['临海市涌泉镇','一级果','65–70 mm','网袋','原箱','A01-01'],
+  p101:['临海市涌泉镇','大果','70–75 mm','手提袋','分层装箱','A03-03'],
+  p102:['临海市涌泉镇','中果','60–65 mm','网袋','原箱','A05-02'],
+  p8:['玉环市','一级果','约 1 kg / 个','单果网套','原箱','A02-06'],
+  p103:['玉环市','中果','约 1 kg / 个','单果网套','原箱','A05-07'],
+  p1:['台州市路桥区','大果','25–30 g / 颗','透气盒','分盒装箱','A01-04'],
+  p2:['山东烟台','一级果','80–85 mm','单果网套','分层装箱','A01-02'],
+  p5:['云南红河','大果','16–18 mm','小盒','6 盒装','C01-03']
+ }
+ const day=new Date(Date.now()+8*3600000-86400000).toISOString().slice(0,10)
+ for(const p of db.products){
+  const a=examples[p.id.replace(/-bulk$/,'')]
+  if(!a||p.grade||p.pack||p.lot20)continue
+  const [origin20,grade,size20,pack,box,lot]=a
+  Object.assign(p,{origin20,grade,size20,pack:p.bulk?box:pack,lot20:'LQ-'+lot,arrived20:day,sample20:true})
+ }
+ return db
+}
+function pictureIO20(mode,key,file){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('luqiao-photos-20',1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('pictures')
+  request.onerror=request.onblocked=()=>reject(Error('照片存储不可用'))
+  request.onsuccess=()=>{
+   const db=request.result
+   const tx=db.transaction('pictures',mode==='get'?'readonly':'readwrite')
+   const store=tx.objectStore('pictures')
+   const result=mode==='get'?store.get(key):mode==='put'?store.put(file,key):mode==='clear'?store.clear():store.delete(key)
+   tx.oncomplete=()=>{db.close();resolve(result.result)}
+   tx.onabort=tx.onerror=()=>{db.close();reject(Error('照片无法保存'))}
+  }
+ })
+}
+async function evidence20(id){
+ const c=read().orders.find(o=>o.id===id)?.claim
+ if(c?.photoKey20&&c.hasPhoto20)return pictureIO20('get',c.photoKey20)
+}
+async function openPhoto20(id){
+ const dlg=document.createElement('dialog')
+ dlg.style.cssText='position:fixed;inset:0;margin:auto;padding:15px;max-width:min(94vw,460px);width:92vw;height:fit-content;background:white;color:#22372c;border:0;border-radius:10px'
+ dlg.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between"><b>问题照片</b><button style="font-size:15px;min-height:44px;width:60px">关闭</button></div><div role="status">正在读取本机照片…</div>'
+ document.body.append(dlg)
+ const label=dlg.lastElementChild
+ let url
+ dlg.querySelector('button').onclick=()=>dlg.close()
+ dlg.onclose=()=>{if(url)URL.revokeObjectURL(url);dlg.remove()}
+ dlg.showModal()
+ try{
+  const file=await evidence20(id)
+  if(!file)throw Error()
+  if(!dlg.open)return
+  const img=new Image()
+  img.alt='该笔售后保存的问题照片'
+  img.style.cssText='width:100%;max-height:62dvh;object-fit:contain;display:block'
+  img.src=url=URL.createObjectURL(file)
+  await img.decode()
+  label.replaceChildren(img)
+ }catch{label.textContent='本机未找到照片，请核对浏览器与存储设置。'}
+}
+
+
 function initial(){
 const settings={
  s1:{name:'阿明果行',area:'路桥街道、路北街道、路南街道',fee:6,hours:'08:00–18:00',notice:'按下单顺序拣货，出发前联系收货人'},
@@ -117,7 +182,7 @@ for (let i=0;i<3;i++){
  const base=orders[[0,3,4][i]]
  orders.push({...base,id:'DEMO-'+'ABC'[i]+'003',issue:false,status:'completed',createdAt:'08:1'+i})
 }
-return upgrade19({settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0})
+return sampleLots20(upgrade19({settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0}))
 }
 let fallback=JSON.stringify(initial())
 let durable=false
@@ -141,7 +206,7 @@ function update(change){
  }catch{return false}
 }
 function reset(){
- try{if(durable)localStorage.removeItem(KEY);fallback=JSON.stringify(initial());return true}catch{return false}
+ try{if(durable)localStorage.removeItem(KEY);fallback=JSON.stringify(initial());pictureIO20("clear").catch(()=>{});return true}catch{return false}
 }
 function on(fn){
  const cb=e=>{if(e.key===KEY||e.key===null){if(!e.newValue)fallback=JSON.stringify(initial());fn()}}
@@ -154,5 +219,5 @@ function unitPrice(p,qty){
  return price
 }
 function freight(s,weight){return Number(weight>=50?s.heavy??s.fee:s.fee)}
-window.LQ={read,on,update,unitPrice,freight,reset,durable}
+window.LQ={read,on,update,unitPrice,freight,reset,durable,evidence20,openPhoto20,pictureIO20}
 })()
