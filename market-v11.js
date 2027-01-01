@@ -2,6 +2,84 @@
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
+// The kind identifies a fruit. Each seller listing gets a permanent ID and its own two SKUs.
+const streets19=['路桥街道','路北街道','路南街道','桐屿街道','螺洋街道','峰江街道','新桥镇','横街镇','蓬街镇','金清镇']
+const stalls19=[
+ ['s1','A01','阿明果行','蜜橘、苹果、草莓',6,12,'16:00',[0,1,2]],
+ ['s2','A02','海岛鲜果','文旦、鲜橙、牛油果',8,15,'16:30',[0,1,3]],
+ ['s3','C01','四季果坊','蓝莓、鲜切水果',10,18,'15:00',[0,2,4]],
+ ['s4','A03','小林柑橘行','蜜橘、葡萄柚、鲜橙',5,13,'16:30',[0,1,3,4,5]],
+ ['s5','A05','江畔柚行','文旦、柠檬、蜜橘',7,14,'16:00',[0,2,4,5,9]],
+ ['s6','B01','和丰果行','苹果、梨、桃',6,11,'17:00',[0,1,2,4,6]],
+ ['s7','B02','双喜果业','樱桃、葡萄、草莓',8,15,'15:30',[0,1,3,5,7]],
+ ['s8','B03','青禾果品','蓝莓、葡萄、猕猴桃',7,13,'16:00',[0,2,3,4,8]],
+ ['s9','B05','南山果铺','红李、桃、荔枝',9,18,'15:30',[0,1,2,6,8]],
+ ['s10','C02','南洋果行','芒果、香蕉、火龙果',6,12,'17:00',[0,1,2,3,9]],
+ ['s11','C03','海风果业','椰子、菠萝、荔枝',8,16,'16:30',[0,1,4,5,6,7]],
+ ['s12','C05','老陈瓜行','西瓜、网纹瓜、鲜切',7,14,'16:30',[0,2,3,7,8,9]]
+]
+// index, name, family, flavour, aliases, pack, gross price, jin, carton, gross price, jin
+const kinds19=[
+ [1,'奶油草莓','莓果樱桃','香甜多汁','草莓 莓果 士多啤梨','约500g / 份',29.9,1,'约2kg / 箱',108,4],
+ [2,'红富士苹果','苹果梨桃','脆甜爽口','富士 苹果','4个 / 份',19.9,0,'约4kg / 箱',49.9,8],
+ [3,'阳光鲜橙','柑橘柚','饱满多汁','橙子 柑橘','约1kg / 份',16.8,2,'约5kg / 箱',69,10],
+ [4,'精选牛油果','热带水果','绵密口感','鳄梨','2个 / 份',22.8,0,'8个 / 箱',79,0],
+ [5,'新鲜蓝莓','莓果樱桃','小盒包装','莓果','125g / 盒',18.8,.25,'6盒 / 箱',98,1.5],
+ [6,'鲜切菠萝','鲜切水果','开盒即食','果切 凤梨 果盘','1盒 / 份',15.8,0,'4盒 / 组',58,0],
+ [7,'临海涌泉蜜橘','柑橘柚','薄皮易剥，清甜多汁','橘子 桔子 蜜桔 柑橘 本地 台州','2斤 / 袋',13.8,2,'10斤 / 箱',58,10],
+ [8,'玉环文旦','柑橘柚','果肉脆嫩，酸甜有柚香','柚子 柚 文旦柚 本地 台州','约2斤 / 个',12.8,2,'约10斤 / 箱',56,10],
+ [9,'香蕉','热带水果','软糯香甜','芭蕉','约2斤 / 把',11.8,2,'10斤 / 箱',48,10],
+ [10,'芒果','热带水果','果肉细滑','芒果 热带','约2斤 / 份',22.8,2,'8斤 / 箱',78,8],
+ [11,'火龙果','热带水果','清甜多汁','火龍果','约2斤 / 份',16.8,2,'10斤 / 箱',69,10],
+ [12,'猕猴桃','热带水果','酸甜多汁','奇异果 弥猴桃','6个 / 份',25.8,0,'24个 / 箱',89,0],
+ [13,'青提','葡萄提子','清脆爽口','青葡萄 提子 绿葡萄','约1斤 / 份',28.8,1,'5斤 / 箱',119,5],
+ [14,'樱桃','莓果樱桃','饱满多汁','车厘子 大樱桃','约1斤 / 份',45.8,1,'5斤 / 箱',198,5],
+ [15,'白桃','苹果梨桃','清甜桃香','桃子 毛桃 鲜桃','约2斤 / 份',18.8,2,'8斤 / 箱',62,8],
+ [16,'鲜梨','苹果梨桃','清甜脆嫩','梨子','约2斤 / 份',15.8,2,'10斤 / 箱',59,10],
+ [17,'西瓜','瓜类','清甜多汁','瓜果 西瓜','约6斤 / 个',29.8,6,'约18斤 / 箱',78,18],
+ [18,'橙肉网纹瓜','瓜类','清甜瓜香','甜瓜 蜜瓜 哈密瓜','约3斤 / 个',24.8,3,'约12斤 / 箱',85,12],
+ [19,'黄柠檬','柑橘柚','清香酸爽','柠檬 柠檬水','约1斤 / 份',9.8,1,'8斤 / 箱',61,8],
+ [20,'红李','时令鲜果','酸甜多汁','李子 红李 鲜李','约2斤 / 份',22.8,2,'10斤 / 箱',92,10],
+ [21,'荔枝','时令鲜果','香甜多汁','荔枝 热带','约1斤 / 份',26.8,1,'5斤 / 箱',115,5],
+ [22,'鲜菠萝','热带水果','酸甜果香','菠萝 凤梨 整果','约2斤 / 个',13.8,2,'约12斤 / 箱',63,12],
+ [23,'椰子','热带水果','椰香清甜','椰子','1个 / 份',15.8,0,'9个 / 箱',118,0],
+ [24,'红肉葡萄柚','柑橘柚','酸甜微苦','西柚 红柚 柚子 柑橘','约2斤 / 袋',17.8,2,'10斤 / 箱',72,10]
+]
+const owner19=[1,1,2,2,3,3,1,2,10,10,10,8,7,7,9,6,12,12,5,9,9,11,11,4]
+const quotes19=[
+ [101,7,4,14.5,56],[102,7,5,13.5,57],[103,8,5,13.5,54],[104,3,4,15.9,66],[105,24,5,16.9,69],
+ [106,1,7,28.8,105],[107,2,6,18.8,48],[108,5,8,19.8,96],[109,6,12,16.8,59],
+ [110,13,8,27.8,122],[111,14,8,46.8,195],[112,15,6,17.8,65],[113,16,9,14.9,61],
+ [114,12,6,24.8,92],[115,20,6,23.8,88],[116,21,11,25.8,112],[117,9,11,12.8,46],
+ [118,10,11,21.8,79],[119,4,10,21.8,75],[120,17,10,28.8,79],[121,18,11,23.8,82],
+ [122,19,4,10.8,60],[123,22,10,14.8,67],[124,23,12,15.8,116],[125,11,12,17.8,68],
+ [126,13,3,29.8,118],[127,16,1,16.8,58],[128,15,1,18.9,64],[129,24,2,16.8,73],
+ [130,9,3,12.5,49],[132,1,3,31.8,110]
+]
+const priceList19=kinds19.map(([i,,,,,,price,,,bulk])=>[i,i,owner19[i-1],price,bulk]).concat(quotes19)
+const assets19={"p9": "art/f19-p9.jpg", "p10": "art/f19-p10.jpg", "p11": "art/f19-p11.jpg", "p12": "art/f19-p12.jpg", "p13": "art/f19-p13.jpg", "p14": "art/f19-p14.png", "p15": "art/f19-p15.jpg", "p16": "art/f19-p16.jpg", "p17": "art/f19-p17.jpg", "p18": "art/f19-p18.jpg", "p19": "art/f19-p19.jpg", "p20": "art/f19-p20.jpg", "p21": "art/f19-p21.jpg", "p22": "art/f19-p22.jpg", "p23": "art/f19-p23.jpg", "p24": "art/f19-p24.jpg"}
+function upgrade19(d){
+ if(d.catalogVersion>=19)return d
+ for(const [id,code,name,focus,fee,heavy,cutoff,zones] of stalls19){
+  d.settings[id]={name,focus,code,hall:code[0]+'区',fee,heavy,cutoff,min:0,open:true,area:zones.map(i=>streets19[i]).join('、'),hours:'08:00–18:00',notice:'按下单顺序拣货，出发前联系收货人',...d.settings[id]}
+ }
+ const previous=new Map(d.products.map(p=>[p.id,p]))
+ for(const [n,k,s,retailPrice,bulkPrice] of priceList19){
+  const [i,name,family,desc,tags,pack,,weight,box,,weightBox]=kinds19[k-1]
+  for(const bulk of [false,true]){
+   const id='p'+n+(bulk?'-bulk':''),price=bulk?bulkPrice:retailPrice
+   const product={id,name,merchantId:'s'+s,unit:bulk?box:pack,price,stock:bulk?26:32,on:true,
+    ...(bulk?{bulk:true}:{}),tiers:bulk&&n>8?[{min:5,price:Math.floor(price*96)/100},{min:10,price:Math.floor(price*92)/100}]:[]}
+   const p=previous.get(id)||product
+   if(!previous.has(id))d.products.push(p)
+   Object.assign(p,{kind:'p'+k,family,desc,tags,jin:bulk?weightBox:weight,image:k<=8?'art/p'+k+'-15.webp':assets19['p'+k]||'art/p'+k+'.jpg'})
+  }
+ }
+ d.catalogVersion=19
+ return d
+}
+
+
 function initial(){
 const settings={
  s1:{name:'阿明果行',area:'路桥街道、路北街道、路南街道',fee:6,hours:'08:00–18:00',notice:'按下单顺序拣货，出发前联系收货人'},
@@ -39,7 +117,7 @@ for (let i=0;i<3;i++){
  const base=orders[[0,3,4][i]]
  orders.push({...base,id:'DEMO-'+'ABC'[i]+'003',issue:false,status:'completed',createdAt:'08:1'+i})
 }
-return {settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0}
+return upgrade19({settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0})
 }
 let fallback=JSON.stringify(initial())
 let durable=false
@@ -47,7 +125,7 @@ try{localStorage.getItem(KEY);durable=true}catch{}
 function read(){
  try{
  const d=JSON.parse(durable?localStorage.getItem(KEY)||fallback:fallback)
- if(d&&d.settings&&d.products&&d.orders&&d.rates)return d
+ if(d&&d.settings&&d.products&&d.orders&&d.rates)return upgrade19(d)
  }catch{}
  return JSON.parse(fallback)
 }

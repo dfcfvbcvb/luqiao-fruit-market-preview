@@ -23,7 +23,7 @@ summary::-webkit-details-marker{display:none}
 summary h1{font-family:"Songti SC","STSong","SimSun",serif;font-size:23px;line-height:1.2;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 summary svg{width:16px;flex:none}
 details[open] summary svg{transform:rotate(180deg)}
-.merchant-tabs{position:absolute;left:0;top:calc(100% + 6px);width:100%;padding:16px;color:var(--ink);background:#fff;border-radius:14px;box-shadow:0 6px 26px #14312929;z-index:7}
+.merchant-drawer19{position:absolute;left:0;top:calc(100% + 6px);width:100%;padding:16px;color:var(--ink);background:#fff;border-radius:14px;box-shadow:0 6px 26px #14312929;z-index:7}
 .merchant-tabs b{display:block;padding:0 10px 6px;font-size:12px;color:var(--muted)}
 .merchant-tabs button{display:block;text-align:left;padding:9px 10px;width:100%;font-size:15px;overflow-wrap:anywhere}
 .merchant-tabs button.active{background:#edf5f0;border-radius:7px;color:var(--green);font-weight:700}
@@ -391,7 +391,7 @@ button:focus-visible,summary:focus-visible,.nav button:focus-visible{outline-col
 .header .mark{width:25px;height:25px}
 .header h1{font-weight:700;letter-spacing:.02em;font-size:20px}
 .header summary{gap:6px}
-.merchant-tabs{border-radius:5px;border:1px solid #ccc7b8;background:#fffef9;box-shadow:0 4px 14px #312a1617}
+.merchant-drawer19{border-radius:5px;border:1px solid #ccc7b8;background:#fffef9;box-shadow:0 4px 14px #312a1617}
 .merchant-tabs button{border-bottom:1px solid var(--line)}
 .merchant-tabs button.active{background:#ebeadd;border-radius:1px}
 .dashboard .metrics{background:#fffef9;color:var(--ink);padding-inline:6px}
@@ -473,10 +473,110 @@ button.action,.order .alerts button,.section-card button.action,.detail-actions 
  .order .address{padding-bottom:6px;line-height:1.45}
  .order .amount{padding-block:8px}
 }
-</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
+
+.find19{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;margin:12px 0 6px}
+.find19 input,.find19 select{display:block;width:100%;min-width:0;height:44px;padding:0 9px;color:var(--ink);font:inherit;font-size:15px;background:#fffef9;border:1px solid #cecbbf;border-radius:4px}
+.find19 input:focus,.find19 select:focus{outline:2px solid var(--green);outline-offset:-2px}
+.find19 input::placeholder{font-size:14px;color:#716e62}
+.matches19{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--muted);font-size:13px;min-height:32px}
+.matches19 button{color:var(--green);background:transparent;min-width:48px;min-height:44px;margin-block:-6px;padding:0;border:0;font-size:14px}
+[data-find19][hidden],.matches19 button[hidden]{display:none!important}
+.code19{font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.02em;color:#945120;font-variant-numeric:tabular-nums}
+@media(max-width:350px){.find19{grid-template-columns:minmax(0,1fr) 88px;gap:6px}.find19 input,.find19 select{padding:0 6px;font-size:14px}.find19 input::placeholder{font-size:13px}}
+
+.merchant-drawer19{padding:10px 12px;max-height:calc(100vh - 94px);max-height:calc(100dvh - 94px);display:flex;flex-direction:column}
+.merchant-drawer19 .find19{margin:0;flex:none}
+.merchant-drawer19 .matches19{flex:none}
+.merchant-drawer19 .matches19 button{width:auto;min-width:48px;border:0;text-align:right;padding:0}
+.stall-list19{min-height:0;max-height:min(48vh,390px);overflow-y:auto;overscroll-behavior:contain}
+.merchant-drawer19 .stall-list19 button{display:flex;align-items:center;gap:12px;border-radius:2px;padding:9px 8px;line-height:1.45;min-height:48px}
+.stall-list19 .code19{width:32px}
+.stall-list19 button small{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:1px}
+.merchant-drawer19 .stall-list19 button.active:after{margin-left:auto}
+.section-card:has(.find19){padding-bottom:6px}
+
+</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v19">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
+// The kind identifies a fruit. Each seller listing gets a permanent ID and its own two SKUs.
+const streets19=['路桥街道','路北街道','路南街道','桐屿街道','螺洋街道','峰江街道','新桥镇','横街镇','蓬街镇','金清镇']
+const stalls19=[
+ ['s1','A01','阿明果行','蜜橘、苹果、草莓',6,12,'16:00',[0,1,2]],
+ ['s2','A02','海岛鲜果','文旦、鲜橙、牛油果',8,15,'16:30',[0,1,3]],
+ ['s3','C01','四季果坊','蓝莓、鲜切水果',10,18,'15:00',[0,2,4]],
+ ['s4','A03','小林柑橘行','蜜橘、葡萄柚、鲜橙',5,13,'16:30',[0,1,3,4,5]],
+ ['s5','A05','江畔柚行','文旦、柠檬、蜜橘',7,14,'16:00',[0,2,4,5,9]],
+ ['s6','B01','和丰果行','苹果、梨、桃',6,11,'17:00',[0,1,2,4,6]],
+ ['s7','B02','双喜果业','樱桃、葡萄、草莓',8,15,'15:30',[0,1,3,5,7]],
+ ['s8','B03','青禾果品','蓝莓、葡萄、猕猴桃',7,13,'16:00',[0,2,3,4,8]],
+ ['s9','B05','南山果铺','红李、桃、荔枝',9,18,'15:30',[0,1,2,6,8]],
+ ['s10','C02','南洋果行','芒果、香蕉、火龙果',6,12,'17:00',[0,1,2,3,9]],
+ ['s11','C03','海风果业','椰子、菠萝、荔枝',8,16,'16:30',[0,1,4,5,6,7]],
+ ['s12','C05','老陈瓜行','西瓜、网纹瓜、鲜切',7,14,'16:30',[0,2,3,7,8,9]]
+]
+// index, name, family, flavour, aliases, pack, gross price, jin, carton, gross price, jin
+const kinds19=[
+ [1,'奶油草莓','莓果樱桃','香甜多汁','草莓 莓果 士多啤梨','约500g / 份',29.9,1,'约2kg / 箱',108,4],
+ [2,'红富士苹果','苹果梨桃','脆甜爽口','富士 苹果','4个 / 份',19.9,0,'约4kg / 箱',49.9,8],
+ [3,'阳光鲜橙','柑橘柚','饱满多汁','橙子 柑橘','约1kg / 份',16.8,2,'约5kg / 箱',69,10],
+ [4,'精选牛油果','热带水果','绵密口感','鳄梨','2个 / 份',22.8,0,'8个 / 箱',79,0],
+ [5,'新鲜蓝莓','莓果樱桃','小盒包装','莓果','125g / 盒',18.8,.25,'6盒 / 箱',98,1.5],
+ [6,'鲜切菠萝','鲜切水果','开盒即食','果切 凤梨 果盘','1盒 / 份',15.8,0,'4盒 / 组',58,0],
+ [7,'临海涌泉蜜橘','柑橘柚','薄皮易剥，清甜多汁','橘子 桔子 蜜桔 柑橘 本地 台州','2斤 / 袋',13.8,2,'10斤 / 箱',58,10],
+ [8,'玉环文旦','柑橘柚','果肉脆嫩，酸甜有柚香','柚子 柚 文旦柚 本地 台州','约2斤 / 个',12.8,2,'约10斤 / 箱',56,10],
+ [9,'香蕉','热带水果','软糯香甜','芭蕉','约2斤 / 把',11.8,2,'10斤 / 箱',48,10],
+ [10,'芒果','热带水果','果肉细滑','芒果 热带','约2斤 / 份',22.8,2,'8斤 / 箱',78,8],
+ [11,'火龙果','热带水果','清甜多汁','火龍果','约2斤 / 份',16.8,2,'10斤 / 箱',69,10],
+ [12,'猕猴桃','热带水果','酸甜多汁','奇异果 弥猴桃','6个 / 份',25.8,0,'24个 / 箱',89,0],
+ [13,'青提','葡萄提子','清脆爽口','青葡萄 提子 绿葡萄','约1斤 / 份',28.8,1,'5斤 / 箱',119,5],
+ [14,'樱桃','莓果樱桃','饱满多汁','车厘子 大樱桃','约1斤 / 份',45.8,1,'5斤 / 箱',198,5],
+ [15,'白桃','苹果梨桃','清甜桃香','桃子 毛桃 鲜桃','约2斤 / 份',18.8,2,'8斤 / 箱',62,8],
+ [16,'鲜梨','苹果梨桃','清甜脆嫩','梨子','约2斤 / 份',15.8,2,'10斤 / 箱',59,10],
+ [17,'西瓜','瓜类','清甜多汁','瓜果 西瓜','约6斤 / 个',29.8,6,'约18斤 / 箱',78,18],
+ [18,'橙肉网纹瓜','瓜类','清甜瓜香','甜瓜 蜜瓜 哈密瓜','约3斤 / 个',24.8,3,'约12斤 / 箱',85,12],
+ [19,'黄柠檬','柑橘柚','清香酸爽','柠檬 柠檬水','约1斤 / 份',9.8,1,'8斤 / 箱',61,8],
+ [20,'红李','时令鲜果','酸甜多汁','李子 红李 鲜李','约2斤 / 份',22.8,2,'10斤 / 箱',92,10],
+ [21,'荔枝','时令鲜果','香甜多汁','荔枝 热带','约1斤 / 份',26.8,1,'5斤 / 箱',115,5],
+ [22,'鲜菠萝','热带水果','酸甜果香','菠萝 凤梨 整果','约2斤 / 个',13.8,2,'约12斤 / 箱',63,12],
+ [23,'椰子','热带水果','椰香清甜','椰子','1个 / 份',15.8,0,'9个 / 箱',118,0],
+ [24,'红肉葡萄柚','柑橘柚','酸甜微苦','西柚 红柚 柚子 柑橘','约2斤 / 袋',17.8,2,'10斤 / 箱',72,10]
+]
+const owner19=[1,1,2,2,3,3,1,2,10,10,10,8,7,7,9,6,12,12,5,9,9,11,11,4]
+const quotes19=[
+ [101,7,4,14.5,56],[102,7,5,13.5,57],[103,8,5,13.5,54],[104,3,4,15.9,66],[105,24,5,16.9,69],
+ [106,1,7,28.8,105],[107,2,6,18.8,48],[108,5,8,19.8,96],[109,6,12,16.8,59],
+ [110,13,8,27.8,122],[111,14,8,46.8,195],[112,15,6,17.8,65],[113,16,9,14.9,61],
+ [114,12,6,24.8,92],[115,20,6,23.8,88],[116,21,11,25.8,112],[117,9,11,12.8,46],
+ [118,10,11,21.8,79],[119,4,10,21.8,75],[120,17,10,28.8,79],[121,18,11,23.8,82],
+ [122,19,4,10.8,60],[123,22,10,14.8,67],[124,23,12,15.8,116],[125,11,12,17.8,68],
+ [126,13,3,29.8,118],[127,16,1,16.8,58],[128,15,1,18.9,64],[129,24,2,16.8,73],
+ [130,9,3,12.5,49],[132,1,3,31.8,110]
+]
+const priceList19=kinds19.map(([i,,,,,,price,,,bulk])=>[i,i,owner19[i-1],price,bulk]).concat(quotes19)
+const assets19={"p9": "art/f19-p9.jpg", "p10": "art/f19-p10.jpg", "p11": "art/f19-p11.jpg", "p12": "art/f19-p12.jpg", "p13": "art/f19-p13.jpg", "p14": "art/f19-p14.png", "p15": "art/f19-p15.jpg", "p16": "art/f19-p16.jpg", "p17": "art/f19-p17.jpg", "p18": "art/f19-p18.jpg", "p19": "art/f19-p19.jpg", "p20": "art/f19-p20.jpg", "p21": "art/f19-p21.jpg", "p22": "art/f19-p22.jpg", "p23": "art/f19-p23.jpg", "p24": "art/f19-p24.jpg"}
+function upgrade19(d){
+ if(d.catalogVersion>=19)return d
+ for(const [id,code,name,focus,fee,heavy,cutoff,zones] of stalls19){
+  d.settings[id]={name,focus,code,hall:code[0]+'区',fee,heavy,cutoff,min:0,open:true,area:zones.map(i=>streets19[i]).join('、'),hours:'08:00–18:00',notice:'按下单顺序拣货，出发前联系收货人',...d.settings[id]}
+ }
+ const previous=new Map(d.products.map(p=>[p.id,p]))
+ for(const [n,k,s,retailPrice,bulkPrice] of priceList19){
+  const [i,name,family,desc,tags,pack,,weight,box,,weightBox]=kinds19[k-1]
+  for(const bulk of [false,true]){
+   const id='p'+n+(bulk?'-bulk':''),price=bulk?bulkPrice:retailPrice
+   const product={id,name,merchantId:'s'+s,unit:bulk?box:pack,price,stock:bulk?26:32,on:true,
+    ...(bulk?{bulk:true}:{}),tiers:bulk&&n>8?[{min:5,price:Math.floor(price*96)/100},{min:10,price:Math.floor(price*92)/100}]:[]}
+   const p=previous.get(id)||product
+   if(!previous.has(id))d.products.push(p)
+   Object.assign(p,{kind:'p'+k,family,desc,tags,jin:bulk?weightBox:weight,image:k<=8?'art/p'+k+'-15.webp':assets19['p'+k]||'art/p'+k+'.jpg'})
+  }
+ }
+ d.catalogVersion=19
+ return d
+}
+
+
 function initial(){
 const settings={
  s1:{name:'阿明果行',area:'路桥街道、路北街道、路南街道',fee:6,hours:'08:00–18:00',notice:'按下单顺序拣货，出发前联系收货人'},
@@ -514,7 +614,7 @@ for (let i=0;i<3;i++){
  const base=orders[[0,3,4][i]]
  orders.push({...base,id:'DEMO-'+'ABC'[i]+'003',issue:false,status:'completed',createdAt:'08:1'+i})
 }
-return {settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0}
+return upgrade19({settings,products,orders,rates:{fee:3,subsidy:0,support:0,channel:0},cart:{},off:[],rev:0})
 }
 let fallback=JSON.stringify(initial())
 let durable=false
@@ -522,7 +622,7 @@ try{localStorage.getItem(KEY);durable=true}catch{}
 function read(){
  try{
  const d=JSON.parse(durable?localStorage.getItem(KEY)||fallback:fallback)
- if(d&&d.settings&&d.products&&d.orders&&d.rates)return d
+ if(d&&d.settings&&d.products&&d.orders&&d.rates)return upgrade19(d)
  }catch{}
  return JSON.parse(fallback)
 }
@@ -650,16 +750,71 @@ function rank15(o){
 }
 
 
-function fruit15(p,stall=merchant){
- const key=String(p.id||products.find(v=>v.name===p.name&&v.merchantId===stall)?.id||'').replace(/-bulk$/,'')
- return /^p[1-8]$/.test(key)?`<img class="fruit15" loading="lazy" alt="" width="56" height="56" src="../consumer/art/${key}-15.webp" onerror="this.hidden=true">`:''
+
+// Filter existing rows in place so price, stock and packing edits survive a search.
+const findState19={stall:{q:'',group:''},product:{q:'',group:''}}
+const norm19=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[\s-]/g,'')
+const unique19=items=>[...new Set(items.filter(Boolean))]
+function catalog19(items,id){
+ return JSON.stringify(items.filter(p=>p.merchantId===id).map(p=>[p.name,p.family,p.tags]))
 }
+function search19(key,groups){
+ const stall=key==='stall',query=stall?'档口名、摊位号或水果':'商品名或销售规格',title=stall?'分区':'分类'
+ const state=findState19[key]
+ if(!groups.includes(state.group))state.group=''
+ return `<div class="find19" data-key19="${key}"><input id="${key}Query19" type="search" autocomplete="off" enterkeyhint="search" maxlength="40" aria-label="搜索${query}" placeholder="${query}" value="${esc(state.q)}"><select id="${key}Group19" aria-label="按${title}筛选"><option value="">全部${title}</option>${groups.map(v=>`<option value="${esc(v)}" ${state.group===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div><div class="matches19"><span role="status" id="${key}Count19"></span><button hidden data-reset19="${key}" type="button">重置</button></div>`
+}
+function apply19(key){
+ const input=$(key+'Query19'),select=$(key+'Group19')
+ if(!input||!select)return
+ const state=findState19[key],count=$(key+'Count19')
+ state.q=input.value;state.group=select.value
+ const term=norm19(state.q),rows=document.querySelectorAll('[data-find19="'+key+'"]')
+ let shown=0
+ for(const row of rows){
+  let match=norm19(row.dataset.text19).includes(term)
+  if(key==='stall'){
+   const focus=row.querySelector('[data-focus19]')
+   const names=term?unique19(JSON.parse(row.dataset.catalog19).filter(p=>p.some(value=>norm19(value).includes(term))).map(p=>p[0])):[]
+   if(focus)focus.textContent=names.length?names.join('、'):focus.dataset.focus19
+   match=match||names.length>0
+  }
+  row.hidden=!!((state.group&&row.dataset.group19!==state.group)||(term&&!match))
+  if(!row.hidden)shown++
+ }
+ const active=!!(term||state.group)
+ count.textContent=shown?shown+(key==='stall'?' 家档口':' 个规格'):(active?'未找到匹配的'+(key==='stall'?'档口':'商品'):'')
+ count.nextElementSibling.hidden=!active
+}
+document.addEventListener('input',e=>{const key=e.target.closest('.find19')?.dataset.key19;if(key)apply19(key)})
+document.addEventListener('change',e=>{const key=e.target.closest('.find19')?.dataset.key19;if(key)apply19(key)})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('.find19 input'))e.target.blur()})
+document.addEventListener('click',e=>{
+ const key=e.target.closest('[data-reset19]')?.dataset.reset19
+ if(!key)return
+ $(key+'Query19').value=$(key+'Group19').value=''
+ apply19(key)
+})
 
-
+const family19=p=>p.family||'其他鲜果'
+function picker19(){
+ const stalls=merchants.map(({id})=>settings[id])
+ return `<div class="merchant-drawer19">${search19('stall',unique19(stalls.map(s=>s.hall)).sort())}<div class="merchant-tabs stall-list19">${merchants.map(({id})=>{
+  const s=settings[id],text=[s.name,s.code,s.hall,s.focus].join(' ')
+  return `<button data-find19="stall" data-group19="${esc(s.hall)}" data-text19="${esc(text)}" data-catalog19="${esc(catalog19(products,id))}" aria-pressed="${merchant===id}" class="${merchant===id?'active':''}" onclick="switchMerchant('${id}')">${s.code?`<span class="code19">${esc(s.code)}</span>`:''}<span>${esc(s.name)}${s.focus?`<small data-focus19="${esc(s.focus)}">${esc(s.focus)}</small>`:''}</span></button>`
+ }).join('')}</div></div>`
+}
+function fruit15(p,stall=merchant){
+ const sku=p.image?p:products.find(v=>v.merchantId===stall&&(p.id?v.id===p.id:v.name===p.name))
+ const key=String(sku?.kind||sku?.id||p.id||'').replace(/-bulk$/,'')
+ const image=sku?.image||(/^p\d+$/.test(key)?'art/'+key+'-15.webp':'')
+ return /^art\/[A-Za-z0-9_.-]+\.(?:webp|jpe?g|png)$/i.test(image)?`<img class="fruit15" loading="lazy" alt="" width="56" height="56" src="../consumer/${image}" onerror="this.hidden=true">`:''
+}
 function pull(){
  const db=LQ.read();
  settings=db.settings;rates=db.rates;
  merchants=Object.keys(settings).filter(safeKey).map(id=>({id}));
+ if(merchants.length&&!merchants.some(s=>s.id===merchant))merchant=merchants[0].id;
  products=db.products.filter(p=>safeKey(p.id));
  orders=db.orders.filter(o=>safeKey(o.id)&&Object.prototype.hasOwnProperty.call(states,o.status))
 }
@@ -679,7 +834,7 @@ function patchProduct(p,patch){
 function switchMerchant(id){
  if(!merchants.some(s=>s.id===id))return;
  if(id===merchant){const picker=$('picker');if(picker)picker.open=false;return}
- merchant=id;filter=street='all';selectedOrder='';setPage(page==='order-detail'?'orders':page==='add-product'?'products':page)
+ findState19.product={q:'',group:''};findState19.stall={q:'',group:''};merchant=id;filter=street='all';selectedOrder='';setPage(page==='order-detail'?'orders':page==='add-product'?'products':page)
 }
 function setPage(p){if(!['home','orders','products','shop','order-detail','add-product','stats'].includes(p))return;page=p;feedback='';pull();render();$('screen').scrollTop=0}
 function setFilter(s){filter=s;if(page!=='orders')street='all';setPage('orders')}
@@ -750,12 +905,78 @@ function saveStock(id){
  if(!patchProduct(p,{stock:Number(raw)}))return;
  feedback=p.name+' 库存已保存';refreshProducts('stock-'+id)
 }
+
+function marketChoice19(){
+ const own=new Set(eligibleProducts().map(p=>p.kind))
+ const rows=products.filter(p=>p.id===p.kind&&!p.bulk&&!own.has(p.kind))
+ return `<label class="field-label" for="new-market">从市场选品</label>
+ <select id="new-market" class="input shop-input" onchange="marketFields19(true)"><option value="">自行填写商品</option>${rows.map(p=>`<option value="${esc(p.kind)}">${esc(p.name)} · ${esc(p.family)}</option>`).join('')}</select>
+ <div hidden id="market-options"><label class="field-label" for="new-mode">销售方式</label>
+ <select id="new-mode" class="input shop-input" onchange="marketFields19(true)"><option value="retail">零售</option><option value="bulk">整箱</option></select>
+ <div class="product-ident" id="market-preview" style="margin-top:14px"></div></div>`
+}
+function sibling19(p){
+ if(!p.kind||!/^local\d+(?:-bulk)?$/.test(p.id)||products.some(x=>x.merchantId===merchant&&x.kind===p.kind&&!!x.bulk!==!!p.bulk))return ''
+ return `<button class="secondary add-sibling" onclick="appendMode19('${p.id}')">添加${p.bulk?'零售':'整箱'}规格</button>`
+}
+function appendMode19(id){
+ setPage('add-product')
+ const p=products.find(x=>x.merchantId===merchant&&x.id===id)
+ if(p)restoreChoice19(p.kind,p.bulk?'retail':'bulk')
+}
+function restoreChoice19(kind,mode){
+ if(!kind)return
+ const select=$('new-market'),own=eligibleProducts().filter(p=>p.kind===kind)
+ if(own.length===1&&!own.some(p=>!!p.bulk===(mode==='bulk'))){
+  select.add(new Option(own[0].name+' · 补充规格',kind))
+ }
+ select.value=kind
+ if(!select.value){
+  for(const id of ['new-name','new-unit','new-price','new-stock'])$(id).value=''
+  feedback='本档口已有此规格，请在商品管理中查看。';showFeedback();return
+ }
+ $('new-mode').value=mode
+ marketFields19(false)
+}
+function marketFields19(reset){
+ const kind=$('new-market').value,mode=$('new-mode')
+ const own=eligibleProducts().find(p=>p.kind===kind)
+ if(own)mode.value=own.bulk?'retail':'bulk'
+ mode.disabled=!!own
+ const product=kind&&products.find(p=>p.id===kind+(mode.value==='bulk'?'-bulk':'')&&p.kind===kind)
+ $('market-options').hidden=!product
+ $('manual-product').hidden=!!product
+ $('new-name').value=product?.name||''
+ $('new-family').value=product?.family||'其他鲜果'
+ $('new-unit').value=product?.unit||''
+ $('market-preview').innerHTML=product?`${fruit15(product)}<div><div class="product-title">${esc(product.name)}</div><div class="product-meta">${esc(product.family)} · ${esc(product.unit)}</div></div>`:''
+ if(reset){
+  $('new-price').value=$('new-stock').value=''
+  feedback='';showFeedback()
+ }
+}
+
 function addProduct(){
  const name=$('new-name'),unit=$('new-unit'),price=$('new-price'),stock=$('new-stock');if(!name||!unit||!price||!stock)return;
  const n=name.value.trim(),u=unit.value.trim(),v=price.value.trim(),q=stock.value.trim();
  if(!n||n.length>30||!u||u.length>30||!cleanCost(v)||Number(v)<=0||Number(v)>999999||!/^(0|[1-9]\d{0,4})$/.test(q)){feedback='请填写商品名称、规格、有效价格和0至99999的整数库存。';return showFeedback()}
- if(!write(db=>{db.products.push({id:'local'+Date.now(),merchantId:merchant,name:n,unit:u,price:Number(v),stock:Number(q),on:false,tiers:[]})}))return;
- page='products';feedback='商品已添加，默认下架';render();$('screen').scrollTop=0
+ const kind=$('new-market').value,bulk=!!kind&&$('new-mode').value==='bulk',family=$('new-family').value
+ if(!write(db=>{
+  const patch={merchantId:merchant,price:Number(v),stock:Number(q),on:false,tiers:[]}
+  const suffix=bulk?'-bulk':''
+  let base='local'+Date.now()
+  if(kind){
+   const standard=db.products.find(p=>p.id===kind+suffix&&p.kind===kind&&!!p.bulk===bulk)
+   const own=db.products.filter(p=>p.merchantId===merchant&&p.kind===kind)
+   if(!standard||own.some(p=>!!p.bulk===bulk)||own.length>1)return false
+   if(own.length)base=own[0].id.replace(/-bulk$/,'')
+   const {name,unit,family,image,jin,tags,desc}=standard
+   Object.assign(patch,{kind,name,unit,family,image,jin,tags,desc,bulk})
+  }else Object.assign(patch,{name:n,unit:u,family})
+  if(!/^local\d+$/.test(base)||db.products.some(p=>p.id===base+suffix||p.id.replace(/-bulk$/,'')===base&&(p.merchantId!==merchant||!kind||p.kind!==kind)))return false
+  db.products.push({...patch,id:base+suffix})
+ }))return;
+ findState19.product={q:'',group:''};page='products';feedback='商品已添加，默认下架';render();$('screen').scrollTop=0
 }
 function captureInputs(){
  const screen=$('screen'),nodes=screen.querySelectorAll('input[id],select[id],details[id]');
@@ -898,7 +1119,8 @@ function commission(goods){
  return Math.round(goods*Math.round(Number(rates.fee)*100)/10000)
 }
 function chargeFor(p,q){
- const weight={p1:1,'p1-bulk':4,'p2-bulk':8,p3:2,'p3-bulk':10,p5:.25,'p5-bulk':1.5,p7:2,'p7-bulk':10,p8:2,'p8-bulk':10}[p.id]||0;
+ const unit=String(p.unit||'').match(/([0-9]+(?:\.[0-9]+)?)\s*(斤|公斤|kg|g|克)/i)
+ const weight=p.jin??(unit?Number(unit[1])*({'斤':1,'公斤':2,kg:2,g:.002,'克':.002}[unit[2].toLowerCase()]):0);
  return cents(LQ.freight(settings[merchant],weight*q))
 }
 function salesFor(own){
@@ -910,7 +1132,7 @@ function salesFor(own){
 }
 function draft(){
  const id=merchant+'-'+calcMode;
- return costDrafts[id]??=({sku:eligibleProducts().find(x=>x.on&&x.bulk)?.id||eligibleProducts()[0].id,qty:'1',cost:'',driver:'',other:'0'})
+ return costDrafts[id]??=({sku:eligibleProducts().find(x=>x.on&&x.bulk)?.id||eligibleProducts()[0]?.id,qty:'1',cost:'',driver:'',other:'0'})
 }
 function cashField(key,label,numeric=false){
  const v=draft()[key];
@@ -990,7 +1212,7 @@ function render(){
  const visible=own.filter(o=>(filter==='all'||(filter==='issue'?o.issue&&['new','accepted','picking'].includes(o.status):filter==='claim'?hasClaim(o):filter==='scheduled'?timed15(o):o.status===filter))&&(street==='all'||o.street===street));
  if(filter==='scheduled')visible.sort((a,b)=>slot15(a).time-slot15(b).time);
  let content='';
- if(page==='stats'){content=accounting(own)}else if(page==='order-detail'){const order=orders.find(o=>o.id===selectedOrder&&o.merchantId===merchant);content=order?detailOrder(order):`<main class="main"><div class="empty">订单不存在或不属于当前档口</div><button class="secondary" onclick="setPage('orders')">返回订单</button></main>`}else if(page==='add-product'){content=`<main class="main"><button class="back-btn" onclick="setPage('products')">‹ 返回商品</button><div class="section-card"><h2>新增商品</h2><p>新商品按散装零售添加，保存后默认下架。</p><label class="field-label" for="new-name">商品名称</label><input class="input shop-input" id="new-name" maxlength="30" placeholder="例如 临海涌泉蜜橘"><label class="field-label" for="new-unit">销售规格</label><input class="input shop-input" id="new-unit" maxlength="30" placeholder="例如 2斤 / 袋"><label class="field-label" for="new-price">销售价格（元）</label><input class="input shop-input" id="new-price" inputmode="decimal" placeholder="0.00"><label class="field-label" for="new-stock">库存数量</label><input class="input shop-input" id="new-stock" inputmode="numeric" placeholder="请输入整数"><p id="form-feedback" class="form-error" role="status"></p><button class="action primary-wide" onclick="addProduct()">保存商品</button></div></main>`}else if(page==='home'||page==='orders'){const needs=own.filter(o=>hasClaim(o)||!['completed','cancelled'].includes(o.status)),claims=own.filter(hasClaim).length;
+ if(page==='stats'){content=accounting(own)}else if(page==='order-detail'){const order=orders.find(o=>o.id===selectedOrder&&o.merchantId===merchant);content=order?detailOrder(order):`<main class="main"><div class="empty">订单不存在或不属于当前档口</div><button class="secondary" onclick="setPage('orders')">返回订单</button></main>`}else if(page==='add-product'){content=`<main class="main"><button class="back-btn" onclick="setPage('products')">‹ 返回商品</button><div class="section-card"><h2>新增商品</h2><p>保存后默认下架，核对价格和库存再上架。</p>${marketChoice19()}<div id="manual-product"><label class="field-label" for="new-name">商品名称</label><input class="input shop-input" id="new-name" maxlength="30" placeholder="例如 临海涌泉蜜橘"><label class="field-label" for="new-family">商品分类</label><select class="input shop-input" id="new-family">${unique19(['其他鲜果',...products.map(family19)]).map(v=>`<option>${esc(v)}</option>`).join('')}</select><label class="field-label" for="new-unit">销售规格</label><input class="input shop-input" id="new-unit" maxlength="30" placeholder="例如 2斤 / 袋"></div><label class="field-label" for="new-price">销售价格（元）</label><input class="input shop-input" id="new-price" inputmode="decimal" placeholder="0.00"><label class="field-label" for="new-stock">库存数量</label><input class="input shop-input" id="new-stock" inputmode="numeric" placeholder="请输入整数"><p id="form-feedback" class="form-error" role="status"></p><button class="action primary-wide" onclick="addProduct()">保存商品</button></div></main>`}else if(page==='home'||page==='orders'){const needs=own.filter(o=>hasClaim(o)||!['completed','cancelled'].includes(o.status)),claims=own.filter(hasClaim).length;
  const tiles=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['issue','缺货']];
  const issueCount=own.filter(o=>o.issue&&['new','accepted','picking'].includes(o.status)).length;
  content=page==='home'?`<main class="main dashboard">
@@ -1013,14 +1235,14 @@ function render(){
  <div class="filters">${[['all','全部'],['scheduled','预约'],...tiles,['claim','售后'],['completed','已完成'],['cancelled','已取消']].map(([id,name])=>`<button class="${filter===id?'active':''}" aria-pressed="${filter===id}" onclick="setFilter('${id}')">${name}${id==='issue'&&issueCount?' '+issueCount:''}</button>`).join('')}</div>
  ${visible.length?visible.map(orderCard).join(''):`<div class="empty"><b>没有符合条件的订单</b><button class="secondary" onclick="street='all';setFilter('all')">查看全部订单</button></div>`}
  </main>`}
- else if(page==='products'){const ownProducts=eligibleProducts();content=`<main class="main"><div class="section-card"><div class="section-heading"><div><h2>商品管理</h2><p>同种水果的零售价和箱价分开设置</p></div><button class="action" onclick="setPage('add-product')">新增商品</button></div></div><div class="section-card">${ownProducts.length?ownProducts.map(p=>`<div class="product-row"><div class="product-top"><div class="product-ident">${fruit15(p)}<div><div class="product-title">${esc(p.name)}</div><div class="product-meta">${esc(p.unit)}</div></div></div><span class="stock-tag ${p.on?'':'off'}">${p.on?'销售中':'已下架'}</span></div><div class="product-controls"><label for="price-${p.id}">¥</label><input class="input" id="price-${p.id}" inputmode="decimal" aria-label="${esc(p.name)} ${esc(p.unit)} 价格" value="${p.price.toFixed(2)}"><button class="secondary" onclick="savePrice('${p.id}')">保存价格</button><button class="secondary ${p.on?'off16':'restore16'}" aria-label="${p.on?'下架':'上架'}${esc(p.name)} ${esc(p.unit)}" onclick="toggleProduct('${p.id}')">${p.on?'下架':'上架'}</button></div><div class="product-controls"><label for="stock-${p.id}">库存</label><input class="input" id="stock-${p.id}" inputmode="numeric" aria-label="${esc(p.name)} ${esc(p.unit)} 库存" placeholder="未填写" value="${p.stock===undefined?'':p.stock}"><button class="secondary" onclick="saveStock('${p.id}')">保存库存</button></div>${tierEditor(p)}${specEditor15(p)}<p class="form-error" id="price-error-${p.id}" role="status"></p></div>`).join(''):'<div class="empty">当前档口暂无商品</div>'}</div><p class="hint">已生成的订单保留原价。</p></main>`}else{content=storeSettings(settings[merchant])}
+ else if(page==='products'){const ownProducts=eligibleProducts();content=`<main class="main"><div class="section-card"><div class="section-heading"><div><h2>商品管理</h2><p>同种水果的零售价和箱价分开设置</p></div><button class="action" onclick="setPage('add-product')">新增商品</button></div>${ownProducts.length?search19("product",unique19(ownProducts.map(family19))):""}</div><div class="section-card">${ownProducts.length?ownProducts.map(p=>`<div class="product-row" data-find19="product" data-text19="${esc([p.name,p.unit,family19(p),p.tags,p.bulk?'整箱':'零售'].join(' '))}" data-group19="${esc(family19(p))}"><div class="product-top"><div class="product-ident">${fruit15(p)}<div><div class="product-title">${esc(p.name)}</div><div class="product-meta">${esc(p.unit)} · ${esc(family19(p))}</div></div></div><span class="stock-tag ${p.on?'':'off'}">${p.on?'销售中':'已下架'}</span></div><div class="product-controls"><label for="price-${p.id}">¥</label><input class="input" id="price-${p.id}" inputmode="decimal" aria-label="${esc(p.name)} ${esc(p.unit)} 价格" value="${p.price.toFixed(2)}"><button class="secondary" onclick="savePrice('${p.id}')">保存价格</button><button class="secondary ${p.on?'off16':'restore16'}" aria-label="${p.on?'下架':'上架'}${esc(p.name)} ${esc(p.unit)}" onclick="toggleProduct('${p.id}')">${p.on?'下架':'上架'}</button></div><div class="product-controls"><label for="stock-${p.id}">库存</label><input class="input" id="stock-${p.id}" inputmode="numeric" aria-label="${esc(p.name)} ${esc(p.unit)} 库存" placeholder="未填写" value="${p.stock===undefined?'':p.stock}"><button class="secondary" onclick="saveStock('${p.id}')">保存库存</button></div>${tierEditor(p)}${specEditor15(p)}${sibling19(p)}<p class="form-error" id="price-error-${p.id}" role="status"></p></div>`).join(''):'<div class="empty">当前档口暂无商品</div>'}</div><p class="hint">已生成的订单保留原价。</p></main>`}else{content=storeSettings(settings[merchant])}
 $('screen').innerHTML=`
  ${LQ.durable===false?'<div class="alert">浏览器未开放本地存储。更改只在本页有效，无法与其他页面同步。</div>':''}
  <header class="header">
  <div class="header-top">
  <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><g id=logo stroke=none fill="#153e34"><path d="M4 11.8c1.7-3.5 6-4.3 8.1-3.2C16.6 6.8 22 9 22 14.7c0 4.6-3.7 8.2-9.7 8.2C6 22.9 2.1 19.2 2.1 15c0-1.3.5-2.7 1.9-3.2"/><path d="M11.8 7.2c-4.1.2-6-1.9-6.4-5.1 4.2 0 6.2 2.2 6.4 5.1M13.2 7.2c.6-4.6 4.2-6.5 8.4-6.2-1.2 4.5-4 6.1-8.4 6.2" /><path fill="none" stroke="#fff" stroke-width="2" d="M6.4 17a6.35 6.35 0 0 1 11.2 0"/></g></svg></div>
  <div class="header-identity"><details id="picker"><summary aria-label="切换档口，当前${esc(settings[merchant].name)}"><h1>${esc(settings[merchant].name)}</h1><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary>
- <div class="merchant-tabs"><b>切换档口</b>${merchants.map(s=>`<button aria-pressed="${merchant===s.id}" class="${merchant===s.id?'active':''}" onclick="switchMerchant('${s.id}')">${esc(settings[s.id].name)}</button>`).join('')}</div></details></div>
+ ${picker19()}</details></div>
  <button onclick="setPage('shop')" id="header-shop-status" class="shop-status ${settings[merchant].open===false?'closed':''}">${settings[merchant].open===false?'休息中':'营业中'}</button>
  <button class="header-chart" onclick="setPage('stats')">${icon('chart','inline-icon')}经营</button>
  </div>
@@ -1030,6 +1252,7 @@ $('screen').innerHTML=`
  <p class="disclosure">台州路桥水果批发市场 · 档口端<br>本机样例 · 未接入真实收款与配送</p>
  <nav class="nav" aria-label="商家导航">${[['home','工作台'],['orders','订单'],['products','商品'],['shop','店铺']].map(([id,name])=>`<button class="${(page==='order-detail'?'orders':page==='add-product'?'products':page)===id?'active':''}" onclick="setPage('${id}')">${icon(id)}<span>${name}</span></button>`).join('')}</nav>`
  $('screen').querySelector('.nav .active')?.setAttribute('aria-current','page')
+ apply19('stall');apply19('product');
  const focusFilter=$('screen').querySelector?.('.filters .active');
  if(focusFilter)focusFilter.parentElement.scrollLeft=0;
 }
@@ -1091,7 +1314,9 @@ if(!LQ){
    if(!keep)changed=true;return keep
   });
   feedback=changed?'该商品数据有更新，请按最新值重新填写。':'';
-  render();restoreInputs(values);$('screen').scrollTop=scroll;
+  render();restoreInputs(values)
+  if(page==='add-product')restoreChoice19(values.find(v=>v.id==='new-market')?.value,values.find(v=>v.id==='new-mode')?.value||'retail')
+  $('screen').scrollTop=scroll;
   if(active)$(active)?.focus({preventScroll:true});
  })
 }
