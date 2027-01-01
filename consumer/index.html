@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fffaf0">
+<meta name="theme-color" content="#ffffff">
 <meta name="format-detection" content="telephone=no">
 <title>路桥果市 · 台州路桥水果批发市场</title>
-<link rel="preload" as="image" href="art/nanguan-119d53f.webp">
-<link rel="preload" as="image" href="art/market-03f6edc.webp">
-<link rel="preload" as="image" href="art/miju-6d4120a.webp">
+<link rel="preload" as="image" href="art/market-citrus-v11.webp">
+<link rel="preload" as="image" href="art/berries-v11.webp">
+
 <link rel="preload" as="image" href="art/wendan-376fbb5.webp">
 <style>
 :root{--river:url("art/nanguan-119d53f.webp");--ink:#192D27;--green:#104c3b;--leaf:#1d7050;--peel:#f55b22;--price:#df4216;--muted:#5b7067;--wash:#f6f6f1;--line:#e8eae3;--paper:#faf8f2;--mint:#e9f3ec;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
@@ -249,26 +249,267 @@ a{color:var(--green)}
  .zones button{padding:7px 4px}
 }
 
+
+
+:root{--ink:#172520;--green:#087c50;--leaf:#08754b;--price:#d9411d;--wash:#f4f7f5;--mint:#e5f4ec;--line:#e5ebe7;--muted:#5d6e64}
+body,button,input,select,textarea{font-variant-numeric:tabular-nums}
+.app{max-width:480px}
+.app:has(.newhome),.front,.newhome,.sub,.head,.mode-line{background:#fff}
+.newhome{min-height:100%}
+.apptop,.shopmode,.leadprice,.leadshop,.rh,.otherflex,.caseinfo,.compare,.otherprice,.supply,.saved,.miniGood>button:first-child,.casename,.othername,.apptop>.brand,.shoplink,.mag,.rh button,.selectShop,.region,.rates small,.switcher,.supply>button{display:flex;align-items:center}
+.apptop{height:55px;padding:0 10px 0 17px;gap:4px}
+.apptop .locate{margin-left:auto;font-size:14px;color:var(--ink);max-width:47%}
+.apptop .locate span{display:none}
+.apptop .brand,.brand{gap:6px;color:var(--ink)}
+.mark{width:31px;height:31px;margin:0}
+h1{font-size:21px;letter-spacing:-.5px}
+.mag{width:44px;height:44px;justify-content:center;position:relative}
+.mag:before{content:"";position:absolute;height:15px;border-left:1px solid #d8dfdb;left:0}
+.shopmode,.rh,.otherprice,.supply{justify-content:space-between}
+.shopmode{position:sticky;top:0;background:white;z-index:4;padding:0 18px;min-height:48px}
+.shopmode .modes{gap:23px}
+.shopmode .modes button{font-size:16px;min-height:47px}
+.modes [aria-pressed=true]{color:var(--ink)}
+.shopmode .modes [aria-pressed=true]{font-size:20px;letter-spacing:-.55px}
+.modes [aria-pressed=true]:after{bottom:1px;background:var(--green);height:4px;border-radius:10px;transform:none;left:26%;right:26%}
+.shoplink,.rh button,.caseinfo button,.quotelist .rates button,.supply>button,.switcher,.leadshop,.selectShop,.otherby,.othername,.sub>button:first-child,.chips button,.store-btn,.dialog-h button,.order-grid button,.light,.outline,.actions button,.mode-line button,.search-field{min-height:44px}
+.shoplink,.rh button{gap:5px;font-size:13px;color:#344f40;font-weight:550}
+.lead,.samepick,.quotelist{margin:0 17px}
+.orchard{isolation:isolate;position:relative;width:100%;aspect-ratio:1.96;border-radius:15px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;color:white;padding:16px 17px;text-align:left;margin-top:13px;background:#285f48}
+.orchard .fruit,.orchard:after{position:absolute;inset:0;z-index:-2}
+.orchard:after{content:"";background:linear-gradient(12deg,#161409bc,transparent 70%);z-index:-1}
+.orchard .where{position:absolute;top:12px;right:13px;background:#18271182;border:1px solid #ffffff99;border-radius:5px;font-size:12px;padding:3px 8px}
+.orchard strong{font-size:29px;letter-spacing:.45px;line-height:1.45}
+.orchard span{font-size:13px;letter-spacing:.45px}
+.leadprice{min-height:53px;gap:9px;padding:4px 0 0 1px}
+.leadprice small{font-size:13px}
+.leadprice .price{font-size:28px}
+.leadprice .stepper{margin-left:auto;margin-right:-5px}
+.leadshop{width:100%;gap:5px;justify-content:flex-start;color:#284135}
+.leadshop span{margin-left:auto;color:var(--muted);font-size:13px}
+.leadshop b,.othername,.casename,.otherby,.miniGood b{overflow-wrap:anywhere;min-width:0;text-align:left}
+.leadshop b{max-width:40%}
+.leadshop>span{flex:none}
+.samepick{padding-bottom:14px;border-top:1px solid var(--line)}
+.rh{min-height:50px}
+.rh h3{font-size:18px;letter-spacing:-.4px}
+.samepick .rh button,.saved{color:var(--leaf);font-size:12px}
+.minilist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.miniGood{min-width:0;position:relative;height:78px}
+.miniGood>button:first-child{width:100%;text-align:left;gap:8px;position:relative;height:100%;align-items:center}
+.miniGood>button:first-child>div{width:39%;height:73px;flex:none;overflow:hidden;border-radius:10px}
+.miniGood>button:first-child>span{flex:1;min-width:0}
+.miniGood b,.miniGood small,.miniGood strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniGood strong,.otherprice>strong:not(.price){font:700 16px/1.35 "Bahnschrift","Microsoft YaHei",sans-serif;color:var(--price);letter-spacing:-.4px}
+.miniGood small{margin:3px 0 4px}
+#product-p1 .fruit,.fruit[alt^="奶油草莓"]{object-position:42% center}
+.miniAdd{width:44px;height:44px;position:absolute;right:-6px;bottom:-5px;display:grid;place-items:center}
+.miniAdd b,.miniAdd svg{background:#e5f3eb;color:var(--green);padding:4px;border-radius:50%;width:27px;height:27px;text-align:center;font-size:12px;stroke-width:2.4}
+.others{padding:0 18px;border-top:8px solid var(--wash)}
+.otherrow{padding:7px 0 12px;border-bottom:1px solid var(--line)}
+.others .rh+.otherrow{padding-top:0}
+.caseinfo,.otherflex{gap:12px}
+.otherphoto{display:block;width:80px;height:80px;min-width:80px;overflow:hidden;border-radius:11px}
+.otherinfo{min-width:0;flex:1;position:relative}
+.othername,.casename{width:100%;font-size:16px;font-weight:700;line-height:1.38;flex-wrap:wrap}
+.othername{min-height:30px}
+.otherby{font-size:12px;color:var(--muted);display:block;min-height:31px}
+.otherby span{font-weight:570;color:#ae4118}
+.otherprice{min-height:36px;gap:5px}
+.otherprice .stepper{margin-right:-5px}
+.compare,.quotehint{font-size:12px;color:#435d4e;background:#f2f7f3;padding:8px 10px;border-radius:8px;gap:5px;margin:7px 0 0}
+.compare span{margin-left:auto}
+.compare b{color:var(--ink)}
+.region{gap:5px;justify-content:space-between;padding:15px 0;width:100%;font-size:13px;color:var(--leaf)}
+.quotehint{margin:6px 0 13px}
+.supply{margin-top:11px;flex-wrap:wrap;background:#f2f7f4;padding:6px 17px 12px}
+.supply>button{font-size:21px;max-width:67%;overflow-wrap:anywhere;font-weight:740;gap:3px;text-align:left}
+.supply small{display:block;width:100%;font-size:13px}
+.switcher{color:var(--leaf);position:relative;font-size:13px;gap:3px}
+.switcher select{position:absolute;inset:0;opacity:0;width:100%}
+.quotelist .rh{margin-top:6px}
+.quotelist h3{font-size:17px}
+.case{padding:12px 0;border-bottom:1px solid var(--line)}
+.quotelist .rh+.case{padding-top:1px}
+.casename{flex-direction:column;align-items:start;justify-content:center;font-size:17px}
+.casename small{display:block;margin:3px 0 1px}
+.case .price{font-size:23px}
+.case .price:after{content:" / 箱";font-size:12px;color:var(--muted);font-weight:450}
+#product-p6.case .price:after{content:" / 组"}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 4px;background:#f5f7f5;border-radius:10px;overflow:hidden}
+.rates button{padding:8px 10px;text-align:left;border:1px solid transparent;border-radius:10px}
+.rates .used{background:#ebf7f0;color:var(--green);border-color:currentColor}
+.rates small{justify-content:space-between}
+.rates .used small{color:var(--leaf)}
+.rates b{display:block;font-size:16px}
+.rates em{font-weight:400;font-size:12px;font-style:normal}
+.saved{padding-top:5px;gap:5px;font-weight:550}
+.stepper button,.stepper .qty,.price-row.expanded .stepper button,.price-row.expanded .stepper .qty{min-width:44px;width:44px;height:44px;font-weight:700;font-size:15px}
+.stepper .add:before,.stepper.chosen .add:before{background:var(--green);width:31px;height:31px}
+.stepper button:before{width:31px;height:31px}
+.otherprice .stepper:not(.chosen) .add:before{background:#e5f3eb}
+.otherprice .stepper:not(.chosen) .add{color:var(--green)}
+.price-row.expanded{flex-wrap:wrap}
+.price-row.expanded .stepper{margin-left:auto}
+.cart-line .btw{gap:3px;flex-wrap:wrap}
+.cart-line .stepper{margin-left:auto}
+.checkout{min-height:68px;padding:9px 16px;gap:6px}
+.checkout .primary{background:var(--green);min-width:35%;font-size:16px;min-height:47px}
+.checkout b{font-size:13px}
+.checkout strong{font:700 23px/1.3 "Bahnschrift","Microsoft YaHei",sans-serif}
+.selectShop{justify-content:center;min-width:44px;margin-left:-11px;margin-right:-9px}
+.selectShop span{display:grid;place-items:center;background:#fff;border-radius:50%;color:white;border:1px solid #8aa796;width:20px;height:20px}
+.selectShop[aria-checked=true] span{background:var(--green);border-color:var(--green)}
+.picknote{display:block;margin-top:12px}
+.feedback label{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
+.feedback select,.feedback input{font-size:15px;max-width:70%;padding:9px 4px;text-align:right}
+.feedback p{margin:10px 0}
+.no-image{display:grid;height:100%;align-content:center;justify-items:center;font-size:12px;color:#516958;background:#edf5ef}
+.front>.orderfilters{overflow:auto;justify-content:flex-start}
+#toast{pointer-events:none;bottom:145px}
+.newhome .disclaimer{margin:0;padding:0 10px 5px}
+.chips button,.mode-line .modes button,.actions button,.searching button{min-height:44px}
+.actions{flex-wrap:wrap;gap:9px}
+.app:has(.newhome) #screen{padding-bottom:0}
+.by{white-space:normal;overflow-wrap:anywhere;min-height:40px}
+.spec{white-space:normal}
+@media(max-width:370px){
+ .shopmode,.others{padding-inline:12px}.apptop{padding-left:12px;padding-right:5px}.lead,.samepick,.quotelist{margin-inline:12px}
+ .shopmode .modes{gap:16px}.shopmode .modes button{font-size:15px}.shopmode .modes [aria-pressed=true]{font-size:18px}.leadprice{gap:6px}
+ .leadprice .price{font-size:24px}.leadprice small,.leadshop span{font-size:12px}
+ .miniGood>button:first-child{gap:6px}.miniGood>button:first-child>div{width:34%;height:61px}
+ .miniGood strong{font-size:14px}.miniGood b{font-size:13px}
+ .miniAdd{right:-5px}.miniAdd b,.miniAdd svg{width:25px;height:25px}
+ .otherphoto{width:65px;height:70px;min-width:65px}.caseinfo,.otherflex{gap:8px}.case .price{font-size:20px}.case .price:after{display:none}
+ .rates button{padding:8px 6px}.checkout{padding:7px 11px}.checkout .primary{font-size:14px}
+ .compare{font-size:11px}.checkout strong{font-size:20px}
+ .casename{font-size:16px}.supply small{font-size:12px}
+ .shopmode .modes button{min-height:45px}
+}
+@media(max-height:682px){.orchard{aspect-ratio:2.65;padding:10px 13px;margin-top:6px}.orchard strong{font-size:23px}.apptop,.shopmode{height:45px;min-height:45px}.leadprice{min-height:44px}.rh{min-height:44px}.leadshop span{font-size:12px}.supply{margin-top:4px}}
+
+
+.projection{color:#08663f;background:#e8f5ee;font-weight:550;padding:3px 7px;border-radius:5px;white-space:nowrap;font-size:12px}
+.otherprice:has(.projection){flex-wrap:wrap;gap:3px}
+.otherprice:has(.projection) .stepper{margin-left:auto}
+@media(max-width:360px){.projection{font-size:11px;padding:2px 3px}.otherprice:has(.projection)>strong{font-size:15px}}
+.newhome .orchard strong,.otherprice,.leadshop,.miniGood strong{overflow-wrap:anywhere}
+.sub>button:first-child,.searching>button:first-child,.dialog-h button{min-width:44px}
+
 </style></head>
 <body><div class="app"><main id="screen"></main><aside id="bar"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
-<script>
-const realFruitImages={"p2": "art/p2-3019292.webp", "p3": "art/p3-a0eab28.webp", "p4": "art/p4-b2f7ed2.webp", "p5": "art/p5-138e320.webp", "p7": "art/miju-6d4120a.webp", "p8": "art/wendan-376fbb5.webp"},photoCredits=[{"file": "apple.jpg", "title": "File:Red Apple.jpg", "author": "Abhijit Tembhekar from Mumbai, India", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/960px-Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p2"}, {"file": "orange.jpg", "title": "File:Orange-Fruit-Pieces.jpg", "author": "Evan-Amos", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/960px-Orange-Fruit-Pieces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p3"}, {"file": "avocado.jpg", "title": "File:Avocado Hass - single and halved.jpg", "author": "Ivar Leidus", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Avocado_Hass_-_single_and_halved.jpg/960px-Avocado_Hass_-_single_and_halved.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p4"}, {"file": "blueberry.jpg", "title": "File:Blueberries-In-Pack.jpg", "author": "Evan-Amos", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Blueberries-In-Pack.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Blueberries-In-Pack.jpg/960px-Blueberries-In-Pack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p5"}, {"file": "mandarin-studio.jpg", "title": "Mandarins - whole and halved.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mandarins_-_whole_and_halved.jpg", "original": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Mandarins_-_whole_and_halved.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "author": "Ivar Leidus", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "description": "Mandarins – whole, halved and peeled segment", "credit": "Own work"}, {"file": "pomelo-studio.jpg", "title": "Pomelo fruit.jpg", "page": "https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg", "original": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Pomelo_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "author": "Ivar Leidus", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "description": "Pomelo fruit with segments; focus stacked photograph", "credit": "Own work"}]
-const mark='<div class="mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 15C7 11 2 24 7 34c3 7 12 9 17 8 9 2 19-4 19-15 0-10-9-15-19-12Z" fill="#ff7526"/><path d="M25 14Q24 0 7 4q2 12 18 10Z" fill="#17543d"/><path d="M26 15q8 0 12-10-10 0-12 10Z" fill="#76a446"/><path d="M12 30Q23 16 36 30M11 33h26M17 33q6-12 14 0" fill="none" stroke="#fff9df" stroke-width="2.3" stroke-linecap="round"/></svg></div>'
+<div id="networkfail" hidden style="position:fixed;inset:0;z-index:9999;background:white;color:#182820;text-align:center;padding:30vh 18px 0"><b>路桥果市</b><p>页面加载失败，请检查网络后重试。</p><button style="display:inline-block;margin:14px auto;padding:12px 22px;background:#087c50;color:white;border-radius:22px" onclick="location.reload()">重新加载</button></div><script src="../market-v11.js" onerror="document.getElementById('networkfail').hidden=false"></script><script>
+const realFruitImages={"p2": "art/p2-3019292.webp", "p3": "art/p3-a0eab28.webp", "p4": "art/p4-b2f7ed2.webp", "p5": "art/p5-138e320.webp", "p7": "art/market-citrus-v11.webp", "p8": "art/wendan-376fbb5.webp", "p1": "art/berries-v11.webp"},photoCredits=[{"file": "apple.jpg", "title": "File:Red Apple.jpg", "author": "Abhijit Tembhekar from Mumbai, India", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0", "page": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/960px-Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p2"}, {"file": "orange.jpg", "title": "File:Orange-Fruit-Pieces.jpg", "author": "Evan-Amos", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Orange-Fruit-Pieces.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/960px-Orange-Fruit-Pieces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p3"}, {"file": "avocado.jpg", "title": "File:Avocado Hass - single and halved.jpg", "author": "Ivar Leidus", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Avocado_Hass_-_single_and_halved.jpg/960px-Avocado_Hass_-_single_and_halved.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p4"}, {"file": "blueberry.jpg", "title": "File:Blueberries-In-Pack.jpg", "author": "Evan-Amos", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Blueberries-In-Pack.jpg", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Blueberries-In-Pack.jpg/960px-Blueberries-In-Pack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "id": "p5"}, {"file": "pomelo-studio.jpg", "title": "Pomelo fruit.jpg", "page": "https://commons.wikimedia.org/wiki/File:Pomelo_fruit.jpg", "original": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Pomelo_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "author": "Ivar Leidus", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "description": "Pomelo fruit with segments; focus stacked photograph", "credit": "Own work"}, {"file": "strawberry.jpg", "title": "File:Strawberry-fruit.JPG", "author": "Porwaldeepak", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Strawberry-fruit.JPG", "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Strawberry-fruit.JPG/960px-Strawberry-fruit.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}, {"title": "Tangerines with leaves & stems", "author": "© BrokenSphere / Wikimedia Commons", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:Tangerines_with_leaves_%26_stems.JPG"}]
+const mark=`<div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><g id=logo stroke=none fill="#087C50"><path d="M4 11.8c1.7-3.5 6-4.3 8.1-3.2C16.6 6.8 22 9 22 14.7c0 4.6-3.7 8.2-9.7 8.2C6 22.9 2.1 19.2 2.1 15c0-1.3.5-2.7 1.9-3.2"/><path d="M11.8 7.2c-4.1.2-6-1.9-6.4-5.1 4.2 0 6.2 2.2 6.4 5.1M13.2 7.2c.6-4.6 4.2-6.5 8.4-6.2-1.2 4.5-4 6.1-8.4 6.2" /><path fill="none" stroke="#fff" stroke-width="2" d="M6.4 17a6.35 6.35 0 0 1 11.2 0"/></g></svg></div>`
 const streets=['路桥街道','路北街道','路南街道','桐屿街道','螺洋街道','峰江街道','新桥镇','横街镇','蓬街镇','金清镇']
-const sellers=[
- {id:'s1',name:'阿明果行',fee:6,zones:[0,1,2],focus:'蜜橘、草莓和苹果'},
- {id:'s2',name:'海岛鲜果',fee:8,zones:[0,1,3],focus:'文旦、鲜橙和牛油果'},
- {id:'s3',name:'四季果坊',fee:10,zones:[0,2,4],focus:'蓝莓和鲜切果盒'}
-]
-const goods=[
+const baseGoods=[
  {id:'p7',seller:'s1',name:'临海涌泉蜜橘',desc:'薄皮易剥，清甜多汁',category:'台州本地',retail:{unit:'2斤 / 袋',price:13.8},bulk:{unit:'10斤 / 箱',price:58},origin:'临海 · 涌泉镇',tags:'橘子 蜜桔 橘 桔子 柑橘 本地 台州',tip:'喜欢直接剥着吃，选蜜橘。果皮薄，出门带上一两颗也方便。'},
  {id:'p8',seller:'s2',name:'玉环文旦',desc:'果肉脆嫩，酸甜有柚香',category:'台州本地',retail:{unit:'约2斤 / 个',price:12.8},bulk:{unit:'约10斤 / 箱',price:56},origin:'台州 · 玉环市',tags:'柚子 柚 文旦柚 本地 台州',tip:'想和家人一起分着吃，选文旦。剥掉白瓤和外膜，果肉更爽口。'},
  ...[{id:'p1',seller:'s1',name:'奶油草莓',desc:'香甜多汁 · 图片示意',category:'应季水果',pos:'0% 0%',retail:{unit:'约500g / 份',price:29.9},bulk:{unit:'约2kg / 箱',price:108}},{id:'p2',seller:'s1',name:'红富士苹果',desc:'脆甜爽口 · 图片示意',category:'人气水果',pos:'50% 0%',retail:{unit:'4个 / 份',price:19.9},bulk:{unit:'约4kg / 箱',price:49.9}},{id:'p3',seller:'s2',name:'阳光鲜橙',desc:'饱满多汁 · 图片示意',category:'人气水果',pos:'100% 0%',retail:{unit:'约1kg / 份',price:16.8},bulk:{unit:'约5kg / 箱',price:69}},{id:'p4',seller:'s2',name:'精选牛油果',desc:'绵密口感 · 图片示意',category:'人气水果',pos:'0% 100%',retail:{unit:'2个 / 份',price:22.8},bulk:{unit:'8个 / 箱',price:79}},{id:'p5',seller:'s3',name:'新鲜蓝莓',desc:'小盒包装 · 图片示意',category:'应季水果',pos:'50% 100%',retail:{unit:'125g / 盒',price:18.8},bulk:{unit:'6盒 / 箱',price:98}},{id:'p6',seller:'s3',name:'鲜切菠萝',desc:'开盒即食 · 图片示意',category:'鲜切水果',pos:'100% 100%',retail:{unit:'1盒 / 份',price:15.8},bulk:{unit:'4盒 / 组',price:58}}]
 ]
-const portions={p7:[2,10,'斤'],p8:[2,10,'斤'],p1:[1,4,'斤'],p2:[4,8,'个','斤'],p3:[2,10,'斤'],p4:[2,8,'个'],p5:[1,6,'盒'],p6:[1,4,'盒']}
+const size={p1:1,'p1-bulk':4,'p2-bulk':8,p3:2,'p3-bulk':10,p5:.25,'p5-bulk':1.5,p7:2,'p7-bulk':10,p8:2,'p8-bulk':10}
+let goods=[],sellers=[],orders=[],cart={},off=[],snapshot='',bulkShop='s1',privateInfo={},stale=false
 const states={new:['待接单'],accepted:['已接单'],picking:['拣货中'],delivering:['配送中'],completed:['已完成'],cancelled:['已取消']}
-let page='home',selectedProduct='',selectedSeller='',selectedOrder='',orderFilter='全部',stockChoice='联系我确认',navigationStack=[],mode='retail',category='全部',seller='all',query='',cart={},orders=[],recipient='',phone='',address='',note='',error='',zone=0,toastTimer,restorePoint=null,storeNotes={}
+let page='home',selectedProduct='',selectedSeller='',selectedOrder='',orderFilter='全部',stockChoice='联系我确认',navigationStack=[],mode='retail',category='全部',seller='all',query='',recipient='',phone='',address='',note='',error='',zone=0,toastTimer,restorePoint=null,storeNotes={}
 const $=id=>document.getElementById(id),shop=id=>sellers.find(x=>x.id===id),item=id=>goods.find(x=>x.id===id)
+const sku=(id,m)=>id+(m==='bulk'?'-bulk':''), safeId=x=>/^[a-zA-Z0-9-]+$/.test(x)
+function data(db=LQ.read()){
+ sellers=Object.entries(db.settings).filter(([id])=>/^s[123]$/.test(id)).map(([id,s])=>({...s,id,name:esc(s.name),hours:esc(s.hours),cutoff:esc(s.cutoff),focus:['蜜橘、苹果、草莓','文旦、鲜橙、牛油果','蓝莓、鲜切水果'][Number(id[1])-1],zones:streets.map((z,i)=>s.area.includes(z)?i:-1).filter(x=>x>=0)}))
+ goods=baseGoods.map(g=>({...g}))
+ for(const p of db.products){
+  if(!safeId(p.id)||!shop(p.merchantId))continue
+  const id=p.id.replace(/-bulk$/,'')
+  let g=item(id)
+  if(!g){g={id,name:esc(p.name),seller:p.merchantId,category:'人气水果',desc:'档口上新',retail:null,bulk:null};goods.push(g)}
+  g[p.bulk?'bulk':'retail']={...p,unit:esc(p.unit)}
+ }
+ orders=db.orders.filter(o=>safeId(o.id)&&o.id.startsWith('LQ')&&shop(o.merchantId)&&states[o.status]).map(o=>({...o,...privateInfo[o.id],merchantName:esc(o.merchantName),items:o.items.map(i=>({...i,unit:esc(i.unit),name:esc(i.name)}))}))
+ cart=db.cart||{};off=db.off||[]
+}
+const clean=t=>{let n=document.createElement('textarea');n.innerHTML=t;return n.value}
+function weight(i){return size[sku(i.id,i.mode)]||0}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function covered(s){return s.open!==false&&s.zones.includes(zone)}
+const enabled=(g,m)=>!!g?.[m]?.on&&g[m].stock>0
+const selected=(g,m=mode)=>cart[g.id+'_'+m]||0
+function rate(g,m=mode,q=selected(g,m)){return LQ.unitPrice(g[m],q||1)}
+function groups(c=cart){
+ return sellers.map(s=>{
+  const items=[]
+  for(const g of goods.filter(x=>x.seller===s.id))for(const m of ['retail','bulk']){
+   const qty=c[g.id+'_'+m]||0,p=g[m]
+   if(!qty||!p)continue
+   items.push({id:g.id,name:g.name,mode:m,unit:p.unit,price:rate(g,m,qty),qty,invalid:!p.on?'已下架':p.stock<qty?'库存剩 '+p.stock+' 件':''})
+  }
+  const goodsTotal=items.reduce((v,i)=>v+Math.round(i.price*100)*i.qty,0)
+  const jin=items.reduce((v,i)=>v+i.qty*weight(i),0),feeCents=Math.round(LQ.freight(s,jin)*100)
+  const gap=Math.round(s.min*100)-goodsTotal,problem=s.open===false?'档口休息中':!covered(s)?'暂不送至'+streets[zone]:items.some(i=>i.invalid)?'请调整缺货商品':gap>0?'还差 ¥'+money(gap)+' 起送':''
+  return {...s,items,goodsTotal,jin,feeCents,total:goodsTotal+feeCents,problem,checked:!problem&&!off.includes(s.id)}
+ }).filter(s=>s.items.length)
+}
+function payable(){return groups().filter(x=>x.checked)}
+const signature=gs=>JSON.stringify([zone,gs.map(g=>[g.id,g.name,g.items,g.total])])
+function total(gs,field='total'){return money(gs.reduce((a,g)=>a+g[field],0))}
+function persist(){
+ const ok=LQ.update(d=>{d.cart={...cart};d.off=[...off]})
+ if(!ok){data();tip('未能保存，请检查浏览器空间')}
+ return ok
+}
+function toggleGroup(id){
+ off=off.includes(id)?off.filter(i=>i!==id):[...off,id]
+ persist();render()
+}
+function removeGroup(id){
+ delete storeNotes[id];off=off.filter(i=>i!==id)
+ for(const g of goods.filter(g=>g.seller===id))for(const m of ['retail','bulk'])delete cart[g.id+'_'+m]
+ persist();render()
+}
+function change(id,m,n){
+ const g=item(id),s=shop(g.seller),k=id+'_'+m,p=g[m],next=Math.max(0,selected(g,m)+n)
+ if(n>0&&!covered(s))return pickArea()
+ if(n>0&&(!p.on||next>Math.min(999,p.stock)))return tip(!p.on?'已下架':'当前最多选 '+Math.min(999,p.stock)+' 件')
+ const isNew=!!count()&&!groups().some(x=>x.id===s.id)
+ if(next)cart[k]=next;else delete cart[k]
+ if(!groups().some(x=>x.id===s.id))delete storeNotes[s.id]
+ if(n>0)off=off.filter(x=>x!==s.id)
+ if(!persist())return
+ render()
+ if(n>0&&page!=='cart'){
+  const current=groups().find(x=>x.id===s.id)
+  if(current.problem||page!=='home')tip(current.problem||(isNew?`分开配送 · 另计运费 ¥${money(current.feeCents)}`:`${clean(g.name)} · 已选 ${next} ${clean(p.unit.split('/').pop().trim())}`))
+ }
+}
+function editQty(id,m){
+ const g=item(id),cur=selected(g,m),p=g[m]
+ if(!covered(shop(g.seller)))return pickArea()
+ if(!p.on||!p.stock)return tip('这款规格暂无库存')
+ const unit=p.unit.split('/').pop().trim(),cap=Math.min(p.stock,999)
+ showDialog(g.name,`<p>${p.unit}　可选 ${cap} ${unit}</p>
+ <form onsubmit="event.preventDefault();saveQty('${id}','${m}')">
+ <div class="qty-edit"><input autocomplete="off" inputmode="numeric" maxlength="3" value="${Math.min(cap,cur||1)}" aria-label="购买数量" id="qty" oninput="quantityCost('${id}','${m}')">${unit}<strong id="cost"></strong></div>
+ <div class="chips">${(m==='bulk'?[1,5,10,20]:[1,2,3,5]).filter(x=>x<=cap).map(x=>`<button type="button" onclick="$('qty').value=${x};quantityCost('${id}','${m}')">${x}${unit}</button>`).join('')}</div>
+ <div id="qtycalc"></div><button id="saveqty" type="submit" class="primary wide">确认数量</button></form>`)
+ quantityCost(id,m);$('qty').select()
+}
+function quantityCost(id,m){
+ const g=item(id),t=$('qty').value.trim(),q=Number(t),cap=Math.min(g[m].stock,999)
+ const valid=/^[1-9]\d{0,2}$/.test(t)&&q<=cap
+ $('saveqty').disabled=!valid
+ $('cost').textContent=valid?'货款 ¥'+money(Math.round(rate(g,m,q)*100)*q):'请输入 1 至 '+cap
+ if(valid){
+  const a=groups({...cart,[id+'_'+m]:q}).find(x=>x.id===g.seller)
+  $('qtycalc').innerHTML=`${m==='bulk'?tier(g,q):''}<div class="quotehint">单价 ¥${rate(g,m,q).toFixed(2)}　${a.name}运费 ¥${money(a.feeCents)}${a.jin>=50?'（重货）':''}${a.problem?' · '+a.problem:''}</div>`
+ }else $('qtycalc').innerHTML=''
+ return valid
+}
+function saveQty(id,m){
+ if(!quantityCost(id,m))return
+ const d=Number($('qty').value)-selected(item(id),m)
+ closeDialog()
+ if(d)change(id,m,d)
+}
+
+const portions={p7:[2,10,'斤'],p8:[2,10,'斤'],p1:[1,4,'斤'],p2:[4,8,'个','斤'],p3:[2,10,'斤'],p4:[2,8,'个'],p5:[1,6,'盒'],p6:[1,4,'盒']}
 const navPaths={home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/>',categories:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',cart:'<path d="M3 4h2l2.1 10.5h10.8l2-7.5H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/>',orders:'<path d="M6 3h12v18l-3-1.5L12 21l-3-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/>',mine:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21c.4-4.4 3-6.4 7.5-6.4s7.1 2 7.5 6.4"/>'}
 const paths={...navPaths,
  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/>',
@@ -282,76 +523,30 @@ function icon(id,size=20){return `<svg width="${size}" height="${size}" viewBox=
 const arrow=icon('next',15)
 function esc(v){return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function money(c){return (c/100).toFixed(2)}
-function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
-function groups(){return sellers.map(s=>{
- const items=[]
- goods.filter(g=>g.seller===s.id).forEach(g=>['retail','bulk'].forEach(m=>{
-  const qty=cart[g.id+'_'+m]||0
-  if(qty)items.push({id:g.id,name:g.name,unit:g[m].unit,qty,price:g[m].price,mode:m})
- }))
- const goodsTotal=items.reduce((n,i)=>n+Math.round(i.price*100)*i.qty,0)
- return {...s,items,goodsTotal,feeCents:s.fee*100,total:goodsTotal+s.fee*100}
-}).filter(s=>s.items.length)}
-function total(gs,field='total'){return money(gs.reduce((a,g)=>a+g[field],0))}
-function covered(s){return s.zones.includes(zone)}
-function cantShip(gs){return gs.some(g=>!covered(g))}
 function tip(t){const a=$('toast');if(!a)return;clearTimeout(toastTimer);a.textContent=t;a.classList.add('up');toastTimer=setTimeout(()=>a.classList.remove('up'),1850)}
 function go(p,keepHistory=false){
  if(!keepHistory){navigationStack=[];query='';category='全部';seller='all';if(p==='orders')orderFilter='全部'}
- page=p;error='';render();$('screen').scrollTop=0
+ clearTimeout(toastTimer);$('toast').classList.remove('up');page=p;error='';render();$('screen').scrollTop=0
 }
-function pushScreen(){navigationStack.push({page,selectedProduct,selectedSeller,category,seller,query,scroll:$('screen').scrollTop})}
+function pushScreen(){navigationStack.push({page,selectedProduct,selectedSeller,category,seller,query,mode,scroll:$('screen').scrollTop})}
 function visit(p){if(p==='address')restorePoint={recipient,phone,address,zone};pushScreen();go(p,true)}
 function backScreen(){
  if(page==='address'&&restorePoint){({recipient,phone,address,zone}=restorePoint);restorePoint=null}
  const last=navigationStack.pop()
  if(!last)return go('home')
- ;({page,selectedProduct,selectedSeller,category,seller,query}=last)
+ ;({page,selectedProduct,selectedSeller,category,seller,query,mode}=last)
  if(seller!=='all'&&!covered(shop(seller)))seller='all';error='';render();$('screen').scrollTop=last.scroll
 }
 function backProduct(){backScreen()}
 function backStore(){backScreen()}
-function openProduct(id){pushScreen();selectedProduct=id;go('product',true)}
+function openProduct(id,want=mode){pushScreen();mode=want;if(!item(id)?.[mode])mode='retail';selectedProduct=id;go('product',true)}
 function openSeller(id){pushScreen();selectedSeller=id;go('store',true)}
 function openOrder(id){selectedOrder=id;visit('orderDetail')}
 function setOrderFilter(f){orderFilter=f;render();$('screen').scrollTop=0}
 function showOrders(f){go('orders');setOrderFilter(f)}
-function chooseMode(m){
- mode=m
- render()
- if(['home','categories','search'].includes(page)){
-   const line=$('screen').querySelector?.('.mode-line')
-   if(line&&line.offsetTop<$('screen').scrollTop+1)$('screen').scrollTop=line.offsetTop
- }
-}
 function chooseSeller(s){seller=s;render()}
 function gotoCategory(c){query='';seller='all';category=c;navigationStack=[];go('categories',true)}
 function chooseCat(c){gotoCategory(c)}
-function change(id,m,n){
- const g=item(id),k=id+'_'+m,s=shop(g.seller)
- if(n>0&&!covered(s))return pickArea()
- if((cart[k]||0)+n>999)return tip('每种规格最多选 999 件')
- const before=groups()
- cart[k]=Math.max(0,(cart[k]||0)+n)
- if(!cart[k])delete cart[k]
- if(!groups().some(x=>x.id===s.id))delete storeNotes[s.id]
- if(page==='checkout'&&!count())return go('cart')
- render()
- if(n>0&&page!=='cart'&&page!=='checkout'){
- const card=$('product-'+id)
- if(card&&card.getBoundingClientRect){
-  const delta=card.getBoundingClientRect().bottom-$('screen').getBoundingClientRect().bottom+5
-  if(delta>0&&delta<140)$('screen').scrollTop+=delta
- }
- const newStore=!before.some(x=>x.id===s.id)
- tip(newStore&&before.length?`分开配送，另计 ${s.name} 运费 ¥${s.fee}`:`${g.name} · 已选 ${cart[k]} 件`)
- }
-}
-function removeGroup(id){
- delete storeNotes[id]
- for(const g of goods.filter(g=>g.seller===id))for(const m of ['retail','bulk'])delete cart[g.id+'_'+m]
- render()
-}
 function showDialog(title,body){
  const d=$('dialog')
  d.innerHTML=`<div class="dialog-h"><h2>${title}</h2><button aria-label="关闭" onclick="closeDialog()">${icon('close')}</button></div>${body}`
@@ -361,51 +556,21 @@ function showDialog(title,body){
 function closeDialog(){$('dialog').close()}
 function pickArea(){
  showDialog('配送到哪里？',`<p class="muted">台州市 · 路桥区　按街道查看档口参考配送范围</p><div class="zones">${streets.map((t,i)=>{
- const number=sellers.filter(s=>s.zones.includes(i)).length
+ const number=sellers.filter(s=>s.open!==false&&s.zones.includes(i)).length
  return `<button aria-pressed="${i===zone}" onclick="chooseZone(${i})">${t}<small>${number?number+' 家档口':'暂无配送'}</small></button>`
  }).join('')}</div><p class="muted">当前按示例范围筛选，实际配送以商家确认为准。切换街道会保留购物车，需重新填写门牌。</p>`)
 }
-function chooseZone(i){
- closeDialog()
- if(i===zone)return
- zone=i;address='';seller='all';error=''
- if(page==='checkout'&&cantShip(groups()))go('cart')
- else render()
- tip(streets[i]+' · '+(sellers.filter(covered).length?sellers.filter(covered).length+' 家档口在范围内':'暂无配送'))
-}
 function locate(){return `<button class="locate" onclick="pickArea()" aria-label="选择配送街道，当前${streets[zone]}">${icon('pin',17)}<span>送至</span>${streets[zone]}${icon('down',15)}</button>`}
 function subhead(title,right='',act='backScreen()'){return `<header class="sub"><button aria-label="返回" onclick="${act}">${icon('back',22)}</button><h2>${title}</h2>${right}</header>`}
-function photo(g){
- return realFruitImages[g.id]?`<img class="fruit" loading="${g.origin||page!=='home'?'eager':'lazy'}" decoding="async" src="${realFruitImages[g.id]}" alt="${g.name}参考图">`:`<span class="fruit sheet" style="background-position:${g.pos}" role="img" aria-label="${g.name}参考图"></span>`
-}
-function average(g,m){
- const a=portions[g.id],n=a[m==='bulk'?1:0],unit=(m==='bulk'&&a[3])||a[2]
- return n>1||unit==='斤'?`约¥${(Math.round(g[m].price*100/n)/100).toFixed(2)}/${unit}`:''
-}
 function spec(g,m){return [g[m].unit.replaceAll(' ',''),average(g,m)].filter(Boolean).join(' · ')}
 function currency(x){const parts=Number(x).toFixed(2).split('.');return `<strong class="price" aria-label="¥${Number(x).toFixed(2)}"><small>¥</small>${parts[0]}<em>.${parts[1]}</em></strong>`}
-function stepper(g,m=mode,edit=false){
- const n=cart[g.id+'_'+m]||0,label=g.name+' '+g[m].unit,can=covered(shop(g.seller))
- return `<div class="stepper ${n?'chosen':''}">
- ${n?`<button aria-label="减少${label}数量" onclick="change('${g.id}','${m}',-1)">${icon('minus',16)}</button><button class="qty ${n>99?'many':''}" aria-label="修改${label}数量，当前${n}" onclick="editQty('${g.id}','${m}')"><span>${n}</span></button>`:''}
- ${can?`<button class="add" aria-label="${n?'增加':m==='bulk'?'选择采购数量，':'加入购物车，'}${label}${n?'数量':''}" onclick="${!n&&m==='bulk'?`editQty('${g.id}','${m}')`:`change('${g.id}','${m}',1)`}" >${icon('plus',19)}</button>`:''}</div>`
-}
-function product(g){
- const s=shop(g.seller),picked=cart[g.id+'_'+mode]||0
- return `<article class="product" id="product-${g.id}">
- <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}${g.origin?`<span class="local">${g.id==='p7'?'临海 · 涌泉':'台州 · 玉环'}</span>`:''}</button>
- <div class="copy"><button class="title" onclick="openProduct('${g.id}')">${g.name}</button>
- <p class="spec">${spec(g,mode)}</p>
- <button class="by" onclick="openSeller('${s.id}')">${icon('store',14)}${s.name}<i></i>运费¥${s.fee}${icon('next',12)}</button>
- <div class="price-row ${picked?'expanded':''}">${currency(g[mode].price)}${stepper(g)}</div></div></article>`
-}
 const categories=['全部','台州本地','草莓蓝莓','鲜切水果','其他鲜果']
 function matches(g,q){
  let hay=[g.name,g.tags,shop(g.seller).name,g.category,g.desc,g.origin].join(' ')
  return q.trim().split(/\s+/).every(t=>hay.includes(t))
 }
 function productList(chosen=seller,storeOnly=false){
- const rows=goods.filter(g=>(chosen==='all'||g.seller===chosen)&&covered(shop(g.seller))&&
+ const rows=goods.filter(g=>g[mode]?.on&&(chosen==='all'||g.seller===chosen)&&covered(shop(g.seller))&&
   (storeOnly||category==='全部'||g.category===category||(category==='其他鲜果'&&g.category==='人气水果')||(category==='草莓蓝莓'&&g.name.includes('莓'))||(category==='应季水果'&&g.origin))&&
   (storeOnly||matches(g,query)))
  const any=sellers.some(covered)
@@ -413,7 +578,7 @@ function productList(chosen=seller,storeOnly=false){
  return rows.length?rows.map(product).join(''):empty(miss?'没找到这款水果':any?'这个街道暂无匹配商品':'这个街道暂无档口配送',miss?'试试搜“蜜桔”或“柚子”':'可更换街道查看其他档口',miss?'重新搜索':'切换街道',miss?'startSearch()':'pickArea()')
 }
 function empty(title,desc,action,handler){return `<div class="empty"><span class="art a4"></span><h3>${title}</h3><p>${desc}</p><button class="outline" onclick="${handler}">${action}</button></div>`}
-function modes(){return `<div class="modes">${['retail','bulk'].map((m,i)=>`<button onclick="chooseMode('${m}')" aria-pressed="${mode===m}">${['家庭零售','整箱采购'][i]}</button>`).join('')}</div>`}
+function modes(){return `<div class="modes">${['retail','bulk'].map((m,i)=>`<button onclick="chooseMode('${m}')" aria-pressed="${mode===m}">${['家庭买果','整箱采购'][i]}</button>`).join('')}</div>`}
 function picker(){return `<label class="filter"><select aria-label="筛选档口" onchange="chooseSeller(this.value)"><option value="all">全部档口</option>${sellers.filter(covered).map(s=>`<option value="${s.id}" ${seller===s.id?'selected':''}>${s.name}</option>`).join('')}</select>${icon('down',14)}</label>`}
 function startSearch(){
  if(page!=='search')pushScreen()
@@ -423,13 +588,7 @@ function startSearch(){
 function search(q){query=q;$('list').innerHTML=productList();if($('suggest'))$('suggest').hidden=!!q.trim()}
 function fillSearch(t){$('searchbox').value=t;search(t);$('searchbox').blur()}
 function searchField(){return `<button class="search-field" aria-label="搜索水果或档口" onclick="startSearch()">${icon('search',19)}<span>搜涌泉蜜橘、文旦、档口</span><b>搜索</b></button>`}
-function banner(){return `<button class="poster" onclick="visit('guide')" aria-label="台州橘柚，查看蜜橘和文旦挑选指南"><small>路桥水果批发市场</small><strong>台州橘柚</strong><span>怎么挑好吃 ${icon('next',12)}</span></button>`}
 function disclaimer(){return `<p class="disclaimer">商品、价格与配送范围仅供参考 · <button onclick="visit('credits')">图片来源</button></p>`}
-function homepage(){return `<div class="front"><div class="mast"><div class="brand">${mark}<h1>路桥果市</h1><span class="stamp">台州</span></div>${locate()}</div>
- ${searchField()}${banner()}
- <div class="quick-links">${[['台州本地',"gotoCategory('台州本地')"],['草莓蓝莓',"gotoCategory('草莓蓝莓')"],['鲜切果盒',"gotoCategory('鲜切水果')"],['逛档口',"visit('market')"],['再买一次',"visit('again')"]].map(([t,fn],i)=>`<button onclick="${fn}"><span class="art a${i}"></span>${t}</button>`).join('')}</div></div>
- <div class="mode-line">${modes()}${picker()}</div>
- <section class="grid" id="list">${productList()}</section>${disclaimer()}`}
 function categoryPage(){return `<div class="front"><div class="mast"><h2>水果分类</h2>${locate()}</div>${searchField()}
  <div class="chips">${categories.map(c=>`<button aria-pressed="${category===c}" onclick="gotoCategory('${c}')">${c}</button>`).join('')}</div></div><div class="mode-line">${modes()}${picker()}</div><section class="grid" id="category-list">${productList()}</section>${disclaimer()}`}
 function searchPage(){return `<div class="front"><div class="searching"><button aria-label="返回" onclick="backScreen()">${icon('back',21)}</button><form onsubmit="event.preventDefault();$('searchbox').blur()"><label>${icon('search',18)}<input type="search" id="searchbox" aria-label="搜索水果或档口" placeholder="搜索水果、产地或档口" value="${esc(query)}" oninput="search(this.value)" enterkeyhint="search"></label></form><button onclick="backScreen()">取消</button></div><div class="chips" id="suggest" ${query?'hidden':''}>${['涌泉蜜橘','文旦','草莓','阿明果行'].map(t=>`<button onclick="fillSearch('${t}')">${t}</button>`).join('')}</div></div><div class="mode-line">${modes()}${locate()}</div><section class="grid" id="list">${productList()}</section>`}
@@ -438,7 +597,7 @@ function searchPage(){return `<div class="front"><div class="searching"><button 
 function render(){
  const n=count(),gs=groups(),main=['home','categories','cart','orders','mine'].includes(page)
  $('nav').style.display=main?'flex':'none'
- $('nav').innerHTML=main?[['home','首页'],['categories','分类'],['cart','购物车'],['orders','订单'],['mine','我的']].map(([p,t])=>`<button class="nav-item ${page===p?'active':''}" ${page===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p,23)}${t}${p==='cart'&&n?`<span class="badge">${n>99?'99+':n}</span>`:''}</button>`).join(''):''
+ $('nav').innerHTML=main?[['home','果市'],['categories','分类'],['cart','购物车'],['orders','订单'],['mine','我的']].map(([p,t])=>`<button class="nav-item ${page===p?'active':''}" ${page===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p,23)}${t}${p==='cart'&&n?`<span class="badge">${n>99?'99+':n}</span>`:''}</button>`).join(''):''
  const pages={home:homepage,categories:categoryPage,search:searchPage,guide:()=>guide(),market:()=>market(),store:()=>store(),product:()=>detail(),cart:()=>basket(gs),checkout:()=>basket(gs),mine:()=>mine(),service:()=>service(),credits:()=>credits(),address:()=>addressPage(),orders:()=>orderPage(),again:()=>againPage(),orderDetail:()=>orderDetail()}
  const view=$('screen'),scroll=view.scrollTop
  view.innerHTML=pages[page]()
@@ -451,45 +610,38 @@ function render(){
 function guide(){
  return `${subhead('台州橘柚怎么挑',locate())}<div class="inner"><div class="river"><b>路桥果市</b><h2>两味台州</h2></div>
  <div class="panel"><h2>爱清甜，还是爱酸甜？</h2><p class="muted">涌泉的蜜橘、玉环的文旦，按口味挑。</p>
- ${goods.filter(g=>g.origin).map(g=>`<button class="guide-row" onclick="openProduct('${g.id}')"><span class="mini">${photo(g)}</span><span><b>${g.name}</b><small>${g.tip}</small>${covered(shop(g.seller))?`<strong>¥${g[mode].price.toFixed(2)} · ${g[mode].unit}</strong>`:`<strong class="unavailable">暂不送到${streets[zone]}</strong>`}</span>${arrow}</button>`).join('')}</div>
+ ${goods.filter(g=>g.origin).map(g=>`<button class="guide-row" onclick="openProduct('${g.id}')"><span class="mini">${photo(g)}</span><span><b>${g.name}</b><small>${g.tip}</small>${covered(shop(g.seller))?`<strong>¥${rate(g).toFixed(2)} · ${g[mode].unit}</strong>`:`<strong class="unavailable">暂不送到${streets[zone]}</strong>`}</span>${arrow}</button>`).join('')}</div>
  <div class="panel"><h3>南官河畔的路桥</h3><p>沿着十里长街走，石桥连着河两岸，临水的木楼曾是商铺。果市把这段老街画进了招牌，挑担过桥的，正是赶早市的人。</p>
  <small>插画取意于路桥老街。果品产地、口味为选购参考，具体批次以档口确认为准。</small></div></div>`
 }
 function market(){
- return `${subhead('逛档口',locate())}<div class="inner"><div class="river"><b>路桥水果批发市场</b><h2>按档口挑</h2></div><p class="muted">同一家档口买多件，配送费只算一次。</p>
- ${[...sellers].sort((a,b)=>Number(covered(b))-Number(covered(a))).map(s=>`<button class="panel store-link" onclick="openSeller('${s.id}')"><div class="mini">${photo(goods.find(g=>g.seller===s.id))}</div><div><h3>${s.name}</h3><p>${s.focus}</p><strong class="${covered(s)?'':'warning'}">${covered(s)?streets[zone]+' · 运费 ¥'+s.fee:streets[zone]+' · 不在配送范围'}</strong></div>${arrow}</button>`).join('')}<p class="muted">档口资料与服务范围为示例，实际配送需由档口确认。</p></div>`
+ return `${subhead('逛档口',locate())}<div class="inner"><div class="river"><b>路桥水果批发市场</b><h2>按档口挑</h2></div><p class="muted">同档口合送。已知总重满 50 斤时，按该档口的重货费计价。</p>
+ ${[...sellers].sort((a,b)=>Number(covered(b))-Number(covered(a))).map(s=>`<button class="panel store-link" onclick="openSeller('${s.id}')"><div class="mini">${photo(goods.find(g=>g.seller===s.id))}</div><div><h3>${s.name}</h3><p>${s.focus}</p><strong class="${covered(s)?'':'warning'}">${s.open===false?'档口休息中':covered(s)?streets[zone]+' · 运费 ¥'+s.fee+'起':streets[zone]+' · 不在配送范围'}</strong></div>${arrow}</button>`).join('')}<p class="muted">档口资料与服务范围为示例，实际配送需由档口确认。</p></div>`
 }
 function store(){
  const s=shop(selectedSeller)
  return `${subhead('档口商品',locate())}<div class="inner"><section class="panel store-intro"><div class="row"><span class="art a3"></span><div><h2>${s.name}</h2><small>路桥水果批发市场 · ${s.focus}</small></div></div>
- <div class="btw"><b>配送费 ¥${s.fee} / 单</b><span>营业时间 08:00–18:00</span></div><p>配送至${s.zones.map(i=>streets[i]).join('、')}</p><small>以上为参考信息，到达时间需与档口确认。</small></section></div>
- ${covered(s)?`<div class="mode-line">${modes()}</div><section class="grid">${productList(s.id,true)}</section>`:empty('这个档口暂不送到'+streets[zone],'看看配送范围内的其他档口','切换街道','pickArea()')}`
+ <div class="btw"><b>配送费 ¥${s.fee} / 单</b><span>营业时间 ${s.hours}</span></div><p>¥${s.min} 起送　·　满50斤运费 ¥${s.heavy}　·　${s.cutoff} 截单</p><p>${esc(s.notice)}</p><p>配送至${s.zones.map(i=>streets[i]).join('、')}</p><small>以上为参考信息，到达时间需与档口确认。</small></section></div>
+ ${covered(s)?`<div class="mode-line">${modes()}</div><section class="grid">${productList(s.id,true)}</section>`:empty(s.open===false?'档口休息中':'这个档口暂不送到'+streets[zone],'看看配送范围内的其他档口','切换街道','pickArea()')}`
 }
 function detail(){
  const p=item(selectedProduct),s=shop(p.seller),ok=covered(s),added=cart[p.id+'_'+mode]||0
  return `${subhead('商品详情',locate())}
  <div class="focus-img">${photo(p)}</div>
- <div class="inner"><div class="panel"><div class="btw"><h2>${p.name}</h2>${currency(p[mode].price)}</div>
+ <div class="inner"><div class="panel"><div class="btw"><h2>${p.name}</h2>${currency(rate(p))}</div>
  <p>${p.desc.split(' · ')[0]}${p.origin?'　·　'+p.origin:''}</p>
  <h3 class="gap">选择规格</h3><div class="spec-choices">
- ${['retail','bulk'].map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><b>${m==='retail'?'家庭零售':'整箱采购'}</b>${p[m].unit}<strong>¥${p[m].price.toFixed(2)} <small>${average(p,m)}</small></strong></button>`).join('')}</div>
- ${p.tip?`<div class="advice">${p.tip}</div>`:''}
+ ${['retail','bulk'].filter(m=>p[m]?.on||m===mode).map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><b>${m==='retail'?'家庭零售':'整箱采购'}</b>${p[m].unit}<strong>¥${rate(p,m).toFixed(2)} <small>${average(p,m)}</small></strong></button>`).join('')}</div>
+ <p class="muted">库存 ${p[mode].stock} ${p[mode].unit.split('/').pop()} · ${s.cutoff} 截单 · ¥${s.min} 起送</p>
+ ${mode==='bulk'?tier(p,added)+'<p class="muted">采购前请与档口核对果径、等级、净重和包装费。</p>':''}${p.tip?`<div class="advice">${p.tip}</div>`:''}
  ${added?`<div class="btw"><span>这款规格已选 ${added} 件</span>${stepper(p)}</div>`:''}</div>
  <section class="panel"><button class="store-btn" onclick="openSeller('${s.id}')">${icon('store',18)}<b>${s.name}</b><span>进店再挑</span>${arrow}</button>
- <p class="${ok?'':'warning'}">${ok?`档口自行配送至${streets[zone]} · 参考运费 ¥${s.fee}`:`当前档口不配送至${streets[zone]}`}</p><p class="muted">同档口只收一次配送费，跨档口分别配送。具体送达时间、库存及售后规则需由档口确认。</p></section>
+ <p class="${ok?'':'warning'}">${ok?`档口自行配送至${streets[zone]} · 参考运费 ¥${s.fee}`:`当前档口不配送至${streets[zone]}`}</p><p class="muted">同档口只收一次配送费，跨档口分别配送。满 50 斤运费 ¥${s.heavy}。送达时间需档口确认。</p></section>
  ${disclaimer()}</div>`
 }
-function groupHtml(g,editable=true){
- return `<div class="panel"><div class="btw"><button class="row store-btn" onclick="openSeller('${g.id}')">${icon('store',18)}<h3>${g.name}</h3>${arrow}</button><small>${covered(g)?(editable?`<button class="light" onclick="openSeller('${g.id}')">同店再挑 ${arrow}</button>`:'独立配送'):'不在配送范围'}</small></div>
- ${!covered(g)?`<div class="alert btw"><b>暂不送至${streets[zone]}</b><button class="warn" onclick="removeGroup('${g.id}')">移除该档口</button></div>`:''}
- ${g.items.map(i=>line(i,editable)).join('')}
- ${!editable&&groups().length>1?`<textarea class="side-note" aria-label="给${g.name}的备注" maxlength="120" placeholder="给${g.name}留句话，例如挑熟一点" oninput="storeNotes['${g.id}']=this.value">${esc(storeNotes[g.id]||'')}</textarea>`:''}
- <div class="sum"><span>档口配送费</span><span>¥${money(g.feeCents)}</span></div>
- <div class="sum"><small>商品 ¥${money(g.goodsTotal)}</small><strong>小计 ¥${money(g.total)}</strong></div></div>`
-}
 function line(i,editable=false){
- return `<div class="cart-line"><button class="order-thumb" aria-label="查看${i.name}" onclick="openProduct('${i.id}')">${photo(item(i.id))}</button>
- <div><button class="title" onclick="openProduct('${i.id}')">${i.name}</button><small>${i.mode==='bulk'?'整箱':'零售'} · ${i.unit}</small>
+ return `<div class="cart-line"><button class="order-thumb" aria-label="查看${i.name}" onclick="openProduct('${i.id}','${i.mode}')">${photo(item(i.id))}</button>
+ <div><button class="title" onclick="openProduct('${i.id}','${i.mode}')">${i.name}</button><small>${i.mode==='bulk'?'整箱':'零售'} · ${i.unit}${i.invalid?" · "+i.invalid:""}</small>
  <div class="btw"><b>¥${i.price.toFixed(2)}</b>${editable?stepper(item(i.id),i.mode,true):`<small>× ${i.qty}</small><b>¥${money(Math.round(i.price*100)*i.qty)}</b>`}</div></div></div>`
 }
 function summary(gs){
@@ -503,7 +655,7 @@ function fillExample(){
 }
 function addressForm(){
  return `<section class="panel" id="fields"><div class="btw"><h3>收货信息</h3><button class="light" onclick="fillExample()">填入示例信息</button></div>
- <small>信息仅保存在本页，请勿填写真实姓名、手机或门牌。</small>
+ <small>请用示例信息，勿填写真实姓名、手机或门牌。</small>
  <div class="btw zone-row"><b>台州市 · 路桥区</b>${locate()}</div>
  <label class="field"><span>门牌</span><input autocomplete="off" placeholder="小区、楼栋或门店地址" aria-label="详细收货地址" maxlength="80" value="${esc(address)}" oninput="address=this.value"></label>
  <label class="field"><span>收货人</span><input autocomplete="off" placeholder="姓名或称呼" aria-label="收货人姓名" maxlength="25" value="${esc(recipient)}" oninput="recipient=this.value"></label>
@@ -517,121 +669,301 @@ function validate(){
 }
 function addressPage(){return `${subhead('收货信息')}<div class="inner">${addressForm()}<button class="primary wide" onclick="saveAddress()">保存收货信息</button></div>`}
 function saveAddress(){if(validate()){restorePoint=null;go('mine');tip('本页已保存收货信息')}}
-function basket(gs){
- const check=page==='checkout',warn=cantShip(gs)
- return `${check?subhead('确认订单','',"go('cart')"):`<header class="head btw"><h2>购物车</h2>${locate()}</header>`}
- <div class="inner">${gs.length?`${check?addressForm():''}
- ${warn?`<div class="alert">部分档口不配送到${streets[zone]}。请切换街道或移除对应商品。</div>`:
- `<div class="explain">${icon('truck',19)}${gs.length===1?'同一档口只收一次配送费':'分 '+gs.length+' 单配送，分别收取运费'} · 共 ¥${total(gs,'feeCents')}</div>`}
- ${gs.map(g=>groupHtml(g,!check)).join('')}
- ${check?`<section class="panel">${gs.length===1?`<h3>选果备注</h3><textarea aria-label="选果备注" maxlength="120" placeholder="例如，今天吃，帮我挑熟一点的" oninput="storeNotes['${gs[0].id}']=this.value">${esc(storeNotes[gs[0].id]??note)}</textarea>`:''}
- <b>缺货时</b><div class="chips">${['联系我确认','取消缺货商品'].map(v=>`<button aria-pressed="${v===stockChoice}" onclick="setStockChoice('${v}')">${v}</button>`).join('')}</div></section>`:''}
- ${summary(gs)}
- <p class="muted">${check?'提交后只在本页生成订单，不发送给档口，不会扣款或配送。刷新页面后清空。':'运费为参考价，配送时间需与各档口确认。'}</p>`:empty('购物车还是空的','去看看路桥档口的水果','去挑水果',"go('home')")}</div>`
-}
-function submit(){
- if(!count())return go('cart')
- const gs=groups()
- if(cantShip(gs))return go('cart')
- if(!validate())return
- const now=Date.now()
- orders=gs.map((g,i)=>({id:'LQ'+now+'-'+(i+1),merchantId:g.id,merchantName:g.name,items:g.items,goodsTotal:money(g.goodsTotal),deliveryFee:money(g.feeCents),total:money(g.total),status:'new',recipient:recipient.trim(),phone:phone.trim(),address:streets[zone]+' '+address.trim(),note:(storeNotes[g.id]??note).trim(),stockChoice,createdAt:new Date(now).toLocaleString('zh-CN')})).concat(orders)
- cart={};note='';storeNotes={};orderFilter='全部';go('orders');tip('已在本页生成 '+gs.length+' 笔订单，未付款')
-}
-function bottom(gs,n){
- if(page==='product'){
- const p=item(selectedProduct),s=shop(p.seller),ok=covered(s)
- return `<div class="checkout child"><button class="goto-cart" onclick="go('cart')">${icon('cart',21)}购物车${n?' · '+n:''}</button><button class="primary" onclick="${ok?(mode==='bulk'?`editQty('${p.id}','${mode}')`:`change('${p.id}','${mode}',1)`):'pickArea()'}">${ok?(mode==='bulk'?'选择采购数量':'加入购物车　¥'+p[mode].price.toFixed(2)):'切换配送街道'}</button></div>`
- }
- if(!n||!['home','categories','store','guide','search','cart','checkout'].includes(page))return ''
- const warn=cantShip(gs),cartPage=page==='cart',check=page==='checkout'
- const act=warn?(cartPage||check?'pickArea()':"go('cart')"):check?'submit()':cartPage?"go('checkout')":"go('cart')"
- return `${check?'<div class="receipt-disclaimer">仅在本页生成订单，不扣款、不配送</div>':''}<div class="checkout ${['home','categories','cart'].includes(page)?'':'child'}">
- <div>${warn?'<b class="warning">部分商品超出配送范围</b>':`<b>合计 ¥${total(gs)}</b><small>${gs.length}家档口 · 含运费 ¥${total(gs,'feeCents')}</small>`}</div>
- <button class="primary" onclick="${act}">${warn?(cartPage||check?'切换街道':'查看购物车'):check?'提交订单':cartPage?'去结算 ('+n+')':'购物车 ('+n+')'}${arrow}</button></div>`
-}
-
-
 function mine(){
  return `<div class="front"><div class="mast"><div class="brand">${mark}<h2>我的果市</h2></div>${locate()}</div></div><div class="inner">
  <section class="panel"><button class="link" onclick="showOrders('全部')"><h3>我的订单</h3><span>全部订单 ${arrow}</span></button>
  <div class="order-grid">${['待接单','配送中','已完成','已取消'].map(x=>`<button onclick="showOrders('${x}')"><b>${orders.filter(o=>states[o.status][0]===x).length}</b>${x}</button>`).join('')}</div></section>
  <section class="panel">${[['address','收货信息','pin'],['again','再买一次','cart'],['market','市场档口','store'],['service','配送与售后','truck'],['credits','图片来源','box']].map(([p,t,i])=>`<button class="link" onclick="visit('${p}')">${icon(i,19)}${t}<span>${p==='address'?streets[zone]:''}${arrow}</span></button>`).join('')}</section>
- <p class="muted">商品和订单保存在当前页面，刷新后清空。暂未接通真实交易。</p></div>`
+ <p class="muted">${LQ.durable?"订单与库存保存在同一浏览器，三个入口共享。":"浏览器未开启存储，仅本页可用。"}不产生实际交易。</p><button class="light" onclick="resetAsk()">重置本机果市数据</button><p class="muted"></p></div>`
 }
 function credits(){
- return `${subhead('图片来源')}<div class="inner"><div class="panel"><h3>关于果市里的图片</h3><p>路桥插画、分类图标、草莓和菠萝为生成示意图片。其他商品照片来自 Wikimedia Commons，仅作果品类别参考，不代表台州产地、档口实拍或在售批次。</p><small>照片已缩放、压缩，按容器裁切展示。各照片及其适配版本沿用下列原许可。</small></div>
+ return `${subhead('图片来源')}<div class="inner"><div class="panel"><h3>关于果市里的图片</h3><p>路桥插画、图标和菠萝为生成示意图片。其他商品照片来自 Wikimedia Commons，仅作果品类别参考，不代表台州产地、档口实拍或在售批次。</p><small>照片已缩放、压缩，按容器裁切展示。各照片及其适配版本沿用下列原许可。</small></div>
  ${photoCredits.map(c=>`<div class="panel"><b>${esc(c.title)}</b><p>${esc(c.author)}</p><a href="${esc(c.license_url)}" target="_blank" rel="noopener noreferrer">${esc(c.license)}</a>　<a href="${esc(c.page)}" target="_blank" rel="noopener noreferrer">查看原图与来源</a></div>`).join('')}</div>`
 }
 function service(){
- return `${subhead('配送与售后')}<div class="inner"><div class="panel"><h3>一共收几笔运费？</h3><p>每家档口独立拣货、分别配送。同一家档口买多件只收一次配送费，跨档口会分单计费。</p>
- ${sellers.map(s=>`<button class="link" onclick="openSeller('${s.id}')">${s.name}<span>参考运费 ¥${s.fee} ${arrow}</span></button>`).join('')}</div>
+ return `${subhead('配送与售后')}<div class="inner"><div class="panel"><h3>一共收几笔运费？</h3><p>每家档口独立拣货、分别配送。同一家档口合送。商品按已标注重量累加，满50斤按重货运费计价，未标重量的规格请与档口确认。跨档口分别计费。</p>
+ ${sellers.map(s=>`<button class="link" onclick="openSeller('${s.id}')">${s.name}<span>参考运费 ¥${s.fee} 起 ${arrow}</span></button>`).join('')}</div>
  <div class="panel"><h3>什么时候能送到？</h3><p>目前没有实时配送信息。街道范围和费用供参考，能否配送、送达时间与起送金额需档口确认。</p></div>
- <div class="panel"><h3>缺货或坏果怎么办？</h3><p>结算时可选缺货处理偏好。收到坏果时建议先保留包装和照片。实际售后规则待商家确认，当前无法联系商家、发起退款或补送。</p></div></div>`
+ <div class="panel"><h3>缺货或坏果怎么办？</h3><p>结算时可选缺货处理偏好。收到坏果时建议先保留包装和照片。已完成订单可在订单页按商品登记售后，档口端可受理和办结。仅供本机试用，无实际退款或补送。</p></div></div>`
 }
-function cancelOrder(id){const o=orders.find(x=>x.id===id);if(o&&o.status==='new'){o.status='cancelled';render();tip('仅取消了 '+o.merchantName+' 这一单')}}
 function askCancel(id){
  const o=orders.find(x=>x.id===id)
  if(!o||o.status!=='new')return
  showDialog('取消这笔订单？',`<p>仅取消${o.merchantName}的 ¥${o.total} 订单，其他档口的订单不受影响。</p><div class="choices"><button class="outline" onclick="closeDialog()">保留订单</button><button class="primary" onclick="closeDialog();cancelOrder('${o.id}')">确认取消</button></div>`)
 }
-function reorder(id){
- const o=orders.find(x=>x.id===id)
- if(!o)return
- if(!covered(shop(o.merchantId)))return pickArea()
- if(o.items.some(i=>!item(i.id)||(cart[i.id+'_'+i.mode]||0)+i.qty>999))return tip('无法加购，请检查购物车数量')
- for(const i of o.items){const k=i.id+'_'+i.mode;cart[k]=(cart[k]||0)+i.qty}
- go('cart')
-}
 function orderCard(o,detail=false,repurchase=false){
  return `<section class="panel"><div class="btw"><h3>${o.merchantName}</h3><b class="status">${states[o.status][0]}</b></div><small>${esc(o.createdAt)}</small>
  ${o.items.map(i=>line(i)).join('')}
  <div class="sum"><span>商品 ¥${o.goodsTotal} · 运费 ¥${o.deliveryFee}</span><b>合计 ¥${o.total}</b></div>
- ${detail?`<div class="info"><h3>收货信息</h3><p>${esc(o.recipient)}　${esc(o.phone.slice(0,3)+'****'+o.phone.slice(-4))}<br>${esc(o.address)}</p><p>缺货处理　${esc(o.stockChoice)}</p>${o.note?`<p>选果备注　${esc(o.note)}</p>`:''}<small>订单编号　${o.id}</small></div>`:''}
- <div class="actions">${!repurchase&&o.status==='new'?`<button onclick="askCancel('${o.id}')">取消订单</button>`:''}${!detail?`<button onclick="openOrder('${o.id}')">订单详情</button>`:''}
+ ${detail?`<div class="info"><h3>收货信息</h3><p>${esc(o.recipient)}　${o.phone?esc(o.phone.slice(0,3)+'****'+o.phone.slice(-4)):''}<br>${esc(o.address)}</p><p>缺货处理　${esc(o.stockChoice)}</p>${o.note?`<p>选果备注　${esc(o.note)}</p>`:''}<small>订单编号　${o.id}</small></div>`:''}
+ ${claimSummary(o)}<div class="actions">${!repurchase&&o.status==='new'?`<button onclick="askCancel('${o.id}')">取消订单</button>`:''}${!detail?`<button onclick="openOrder('${o.id}')">订单详情</button>`:''}
  <button class="outline" onclick="reorder('${o.id}')">${covered(shop(o.merchantId))?'再买一次':'切换街道'}</button></div></section>`
 }
 function againPage(){
- const valid=orders.filter(o=>o.status!=='cancelled')
+ const valid=orders.filter(o=>o.status!=='cancelled'&&(mode!=='bulk'||o.bulk))
  return `${subhead('再买一次',locate())}<div class="inner">${valid.length?valid.map(o=>orderCard(o,false,true)).join(''):empty('还没有可复购的商品','下过单的水果会出现在这里','先去逛逛',"go('home')")}</div>`
 }
 function orderPage(){
  const here=orders.filter(o=>orderFilter==='全部'||states[o.status][0]===orderFilter)
  return `<header class="head btw"><h2>我的订单</h2><button class="light" onclick="visit('again')">再买一次 ${arrow}</button></header><div class="front">
- <div class="chips">${['全部','待接单','配送中','已完成','已取消'].map(x=>`<button aria-pressed="${orderFilter===x}" onclick="setOrderFilter('${x}')">${x}</button>`).join('')}</div></div>
+ <div class="chips orderfilters">${['全部','待接单','已接单','拣货中','配送中','已完成','已取消'].map(x=>`<button aria-pressed="${orderFilter===x}" onclick="setOrderFilter('${x}')">${x}</button>`).join('')}</div></div>
  <div class="inner">${here.length?here.map(o=>orderCard(o)).join(''):empty(orderFilter==='全部'?'还没有订单':'暂无'+orderFilter+'订单','各档口的订单分别显示',orderFilter==='全部'?'去逛果市':'查看全部',orderFilter==='全部'?"go('home')":"setOrderFilter('全部')")}
- ${orders.length?'<p class="muted">订单仅保存在当前页面，未实际支付或发送给商家。</p>':''}</div>`
+ ${orders.length?'<p class="muted">本机试用订单，未实际支付或发送给商家。</p>':''}</div>`
 }
 function orderDetail(){
  const o=orders.find(x=>x.id===selectedOrder)
- return `${subhead('订单详情')}<div class="inner">${o?orderCard(o,true):'订单不存在'}<p class="muted">订单仅保存在本页，未实际支付或发送给商家。</p></div>`
+ return `${subhead('订单详情')}<div class="inner">${o?orderCard(o,true):'订单不存在'}<p class="muted">本机试用订单，未实际支付或发送给商家。</p></div>`
 }
 
 
-function editQty(id,m){
- const g=item(id),cur=cart[id+'_'+m]||0
- if(!covered(shop(g.seller)))return pickArea()
- const unit=g[m].unit.split('/').pop().trim()
- showDialog(g.name,`<p>${g[m].unit}　每${unit} ¥${g[m].price.toFixed(2)}</p>
- <form onsubmit="event.preventDefault();saveQty('${id}','${m}')">
- <div class="qty-edit"><input type="text" autocomplete="off" inputmode="numeric" maxlength="3" value="${cur||1}" aria-label="购买数量" id="qty" oninput="quantityCost('${id}','${m}')">${unit}<strong id="cost"></strong></div>
- <div class="chips">${(m==='bulk'?[1,5,10,20]:[1,2,3,5]).map(x=>`<button type="button" onclick="$('qty').value=${x};quantityCost('${id}','${m}')">${x}${unit}</button>`).join('')}</div>
- <button id="saveqty" type="submit" class="primary wide">确认数量</button></form>`)
- quantityCost(id,m);$('qty').select()
+
+function chooseMode(m){
+ mode=m;render()
+ if(page==='home')$('screen').scrollTop=0
 }
-function quantityCost(id,m){
- const t=$('qty').value.trim(),valid=/^[1-9]\d{0,2}$/.test(t)
- $('saveqty').disabled=!valid
- $('cost').textContent=valid?'小计 ¥'+money(Math.round(item(id)[m].price*100)*Number(t)):'请输入 1 至 999'
- return valid
-}
-function saveQty(id,m){
- if(!quantityCost(id,m))return
- const d=Number($('qty').value.trim())-(cart[id+'_'+m]||0)
+function chooseZone(i){
  closeDialog()
- if(d)change(id,m,d)
+ if(i===zone)return
+ zone=i;address='';seller='all';error=''
+ if(page==='checkout')go('cart')
+ else render()
+ const n=sellers.filter(covered).length
+ tip(streets[i]+' · '+(n?n+' 家档口在范围内':'暂无配送'))
+}
+function photo(g){
+ if(!g)return ''
+ const u=realFruitImages[g.id]
+ if(u)return `<img class="fruit" loading="${g.origin||page!=='home'?'eager':'lazy'}" src="${u}" alt="${g.name}参考图">`
+ if(g.id!=='p6')return `<span class="no-image">${icon('box',28)}待上传</span>`
+ return `<span class="fruit sheet" style="background-position:${g.pos}" role="img" aria-label="菠萝参考图"></span>`
+}
+function average(g,m,q=selected(g,m)){
+ const a=portions[g.id];if(!a)return ''
+ const n=a[m==='bulk'?1:0],unit=(m==='bulk'&&a[3])||a[2]
+ return n>1||unit==='斤'?`¥${(Math.round(rate(g,m,q)*100/n)/100).toFixed(2)}/${unit}`:''
+}
+function stepper(g,m=mode,edit=false){
+ const n=selected(g,m),label=g.name+' '+g[m].unit,can=covered(shop(g.seller))
+ if(!n&&!enabled(g,m))return '<small>已售罄</small>'
+ return `<div class="stepper ${n?'chosen':''}">
+ ${n?`<button aria-label="减少${label}数量" onclick="change('${g.id}','${m}',-1)">${icon('minus',16)}</button><button class="qty" aria-label="修改数量，当前${n}" onclick="editQty('${g.id}','${m}')">${n}</button>`:''}
+ ${can?`<button class="add" ${n>=g[m].stock?'disabled':''} aria-label="${n?'增加':m==='bulk'?'选择采购数量，':'加入购物车，'}${label}" onclick="${!n&&m==='bulk'?`editQty('${g.id}','${m}')`:`change('${g.id}','${m}',1)`}">${icon('plus',19)}</button>`:''}</div>`
+}
+const limit=p=>[1,...(p.tiers||[]).map(t=>t.min)]
+function tier(g,q){
+ const p=g.bulk
+ if(!p?.tiers?.length)return ''
+ const a=limit(p),saved=(Math.round(p.price*100)-Math.round(rate(g,'bulk',q)*100))*q
+ return `<div class="rates">${a.map((n,i)=>{
+  const active=q>=n&&(!a[i+1]||q<a[i+1])
+  return `<button type="button" class="${active?'used':''}" ${n>p.stock?'disabled':''} onclick="selectBreak('${g.id}',${n})"><small>${a[i+1]?n+'–'+(a[i+1]-1)+' 箱':n+' 箱起'}${active?icon('check',15):''}</small><b>¥${rate(g,'bulk',n)}<em> / 箱</em></b></button>`
+ }).join('')}</div>${saved>0?`<div class="saved">${icon('check',16)}已按 ${q} 箱计价，比原箱价省 ¥${money(saved)}</div>`:''}`
+}
+function selectBreak(id,n){
+ if(!$('dialog').open)editQty(id,'bulk')
+ if($('qty')){$('qty').value=n;quantityCost(id,'bulk')}
+}
+function product(g){
+ const s=shop(g.seller),q=selected(g),p=g[mode]
+ if(!p)return ''
+ return `<article class="product" id="product-${g.id}">
+ <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}</button>
+ <div class="copy"><button class="title" onclick="openProduct('${g.id}')">${g.name}</button>
+ <p class="spec">${spec(g,mode)}</p>
+ <button class="by" onclick="openSeller('${s.id}')">${icon('store',14)}${s.name} · 运费¥${s.fee}起${icon('next',12)}</button>
+ <div class="price-row ${q?'expanded':''}">${currency(rate(g))}${stepper(g)}</div></div></article>`
+}
+function hero(g){
+ const s=shop(g.seller)
+ return `<article id="product-${g.id}" class="lead">
+ <button class="orchard" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}<span class="where">${g.id==='p7'?'台州 · 临海':g.id==='p8'?'台州 · 玉环':'路桥果市'}</span><strong>${g.id==='p7'?'涌泉蜜橘':g.name}</strong>
+ <span>${g.desc.split(' · ')[0]}　|　${g.retail.unit.replaceAll(' ','')}</span></button>
+ <div class="leadprice">${currency(g.retail.price)}<small>${average(g,'retail')}</small>${stepper(g)}</div>
+ <button class="leadshop" onclick="openSeller('${s.id}')">${icon('store',17)}<b>${s.name}</b>${arrow}<span>运费 ¥${s.fee}起 · ${s.cutoff} 截单</span></button></article>`
+}
+function plusOne(g){
+ const q=selected(g),s=shop(g.seller)
+ return `<button class="miniAdd" aria-label="${q?'调整':'加入购物车，'}${g.name}" onclick="${q?`editQty('${g.id}','retail')`:`change('${g.id}','retail',1)`}">${q?'<b>'+q+'</b>':icon('plus',18)}</button>`
+}
+function mini(g){
+ return `<article id="product-${g.id}" class="miniGood"><button onclick="openProduct('${g.id}')" aria-label="查看${g.name}详情"><div>${photo(g)}</div><span><b>${g.name}</b><small>${g.retail.unit}</small><strong>¥${g.retail.price.toFixed(2)}</strong></span></button>${plusOne(g)}</article>`
+}
+function other(g,show){
+ const s=shop(g.seller),q=selected(g),old=groups().find(a=>a.id===g.seller)
+ const after=groups({...cart,[g.id+'_retail']:q+1}),next=after.find(x=>x.id===g.seller)
+ const can=after.filter(a=>!a.problem&&(!off.includes(a.id)||a.id===s.id))
+ const delta=next.feeCents-(old?.checked?old.feeCents:0)
+ const extra=delta>0?(payable().length?'另加 ¥':'运费 ¥')+money(delta).replace('.00','')+(payable().length?' 运费':''):'不加运费'
+ const quote=!q&&show&&payable().length&&can.length>1&&!next.problem&&!old?.checked
+ return `<article class="otherrow" id="product-${g.id}"><div class="otherflex"><button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}</button>
+ <div class="otherinfo"><button class="othername" onclick="openProduct('${g.id}')">${g.name}　<small>${g.retail.unit}</small></button>
+ <button class="otherby" onclick="openSeller('${s.id}')">${s.name}　<span>${extra}${quote?' · 分开送':''}</span></button><div class="otherprice"><strong>¥${g.retail.price.toFixed(2)}</strong>${quote?`<small class="projection">加购后到手共 ¥${total(can)}</small>`:''}${stepper(g)}</div></div></div>
+ </article>`
+}
+function inStock(m){return goods.filter(g=>enabled(g,m)&&covered(shop(g.seller)))}
+function retail(){
+ const list=inStock('retail')
+ if(!list.length)return empty('这个街道暂无可买商品','切换街道查看其他档口','切换街道','pickArea()')
+ const g=list[0],same=list.filter(x=>x.seller===g.seller&&x!==g),different=list.filter(x=>x.seller!==g.seller)
+ return `${hero(g)}
+ ${same.length?`<section class="samepick"><div class="rh"><h3>同店再挑</h3><button onclick="openSeller('${g.seller}')">${icon('truck',17)}同档口合送 · 满50斤按重货${arrow}</button></div>
+ <div class="minilist">${same.sort((a,b)=>a.id==='p2'?-1:b.id==='p2'?1:0).slice(0,2).map(mini).join('')}</div></section>`:''}
+ <section class="others"><div class="rh"><h3>${different.length?'其他档口':'更多鲜果'}</h3><button onclick="gotoCategory('全部')">全部水果 ${arrow}</button></div>
+ ${different.map(x=>other(x,true)).join('')}
+ <button class="region" onclick="visit('guide')">台州果历 · 涌泉蜜橘和玉环文旦怎么挑？${arrow}</button></section>`
+}
+function wholesale(){
+ const list=inStock('bulk')
+ const ss=sellers.filter(s=>list.some(x=>x.seller===s.id))
+ if(!ss.length)return empty('暂无可配送的整箱商品','查看其他街道的档口','切换街道','pickArea()')
+ if(!ss.some(s=>s.id===bulkShop))bulkShop=ss[0].id
+ const s=shop(bulkShop)
+ return `<section class="supply"><button onclick="openSeller('${s.id}')">${s.name} ${arrow}</button>
+ <label class="switcher">切换档口 ${icon('down',14)}<select aria-label="切换档口" onchange="bulkShop=this.value;render()">${ss.map(a=>`<option value="${a.id}" ${a.id===s.id?'selected':''}>${a.name}</option>`).join('')}</select></label>
+ <small>路桥水果批发市场 · ${s.cutoff} 截单 · ${s.min?'¥'+s.min+' 起送':'档口配送'}</small>
+ <small>运费 ¥${s.fee}，满 50 斤按重货 ¥${s.heavy} / 单</small></section>
+ <div class="quotelist"><div class="rh"><h3>整箱报价</h3><small>同规格按箱数计价</small></div>
+ ${list.filter(g=>g.seller===bulkShop).map(g=>{
+ const q=selected(g),p=g.bulk
+ return `<article id="product-${g.id}" class="case"><div class="caseinfo">
+ <button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}</button><div class="otherinfo">
+ <button class="casename" onclick="openProduct('${g.id}')">${g.name}<small>${p.unit.split('/')[0]} · ${average(g,'bulk')} · 余${p.stock}${p.unit.split('/').pop().trim()}</small></button>
+ <div class="otherprice">${currency(rate(g))}${stepper(g)}</div></div></div>${tier(g,q)}</article>`
+ }).join('')}</div>`
+}
+function homepage(){
+ const bulk=mode==='bulk',history=bulk&&orders.some(o=>o.bulk&&o.status!=='cancelled')
+ return `<div class="newhome"><div class="apptop"><div class="brand">${mark}<h1>路桥果市</h1></div>${locate()}<button class="mag" aria-label="搜索水果或档口" onclick="startSearch()">${icon('search',22)}</button></div>
+ <div class="shopmode">${modes()}<button class="shoplink" onclick="visit('${history?'again':'market'}')">${icon(history?'orders':'store',17)}${history?'上次采购':'逛档口'}</button></div>
+ ${!LQ.durable?'<div class="alert">浏览器未启用存储，仅当前页可用。</div>':''}
+ ${bulk?wholesale():retail()}${disclaimer()}</div>`
 }
 
 
-render()
+function groupHtml(g,editable=true){
+ return `<div class="panel" id="basket-${g.id}"><div class="btw">
+ <div class="row">${editable?`<button class="selectShop" role="checkbox" aria-label="选择${g.name}结算" aria-checked="${g.checked}" ${g.problem?'disabled':''} onclick="toggleGroup('${g.id}')"><span>${g.checked?icon('check',15):''}</span></button>`:''}
+ <button class="row store-btn" onclick="openSeller('${g.id}')"><h3>${g.name}</h3>${arrow}</button></div>
+ ${editable?`<button class="light" onclick="${covered(g)?`openSeller('${g.id}')`:`removeGroup('${g.id}')`}">${covered(g)?'同店再挑':'移除该档口'}</button>`:'<small>独立配送</small>'}</div>
+ ${g.problem?`<div class="alert">${g.problem}，保留在购物车</div>`:''}
+ ${g.items.map(i=>line(i,editable)).join('')}
+ ${g.items.some(i=>i.mode==='bulk')?`<p class="muted">${g.items.every(weight)?'约 '+g.jin+' 斤 · ':''}${g.items.every(weight)?'':'部分规格未标重量，运费待确认。'}满 50 斤重货运费 ¥${g.heavy} / 单 · ${g.cutoff} 截单</p>`:''}
+ ${!editable?`<label class="picknote">给${g.name}的备注<textarea class="side-note" aria-label="给${g.name}的备注" maxlength="120" placeholder="选果偏好，仅当前页可见" oninput="storeNotes['${g.id}']=this.value">${esc(storeNotes[g.id]||'')}</textarea></label>`:''}
+ <div class="sum"><span>${g.jin>=50?'重货':''}配送费</span><span>${covered(g)?'¥'+money(g.feeCents):'不可配送'}</span></div>
+ <div class="sum"><small>商品 ¥${money(g.goodsTotal)}</small><strong>${g.problem?'暂不结算':'小计 ¥'+money(g.total)}</strong></div></div>`
+}
+function basket(gs){
+ const check=page==='checkout',active=gs.filter(g=>g.checked),unpaid=gs.length-active.length
+ return `${check?subhead('确认订单','',"go('cart')"):`<header class="head btw"><h2>购物车</h2>${locate()}</header>`}
+ <div class="inner">${gs.length?`${check?addressForm():''}
+ <div class="explain">${icon('truck',19)}<span>${active.length?`已选 ${active.length} 家，${active.length>1?'分开配送':'同店合送'} · 运费 ¥${total(active,'feeCents')}`:'请勾选可配送的档口'}${unpaid?'。另有 '+unpaid+' 家留在购物车':''}</span></div>
+ ${(check?active:gs).map(g=>groupHtml(g,!check)).join('')}
+ ${check?`<section class="panel"><b>缺货时</b><div class="chips">${['联系我确认','取消缺货商品'].map(v=>`<button aria-pressed="${v===stockChoice}" onclick="setStockChoice('${v}')">${v}</button>`).join('')}</div></section>`:''}
+ ${active.length?summary(active):''}
+ <p class="muted">${check?'仅供本机试用。收货人、手机号、详细地址和自由备注只在当前页面显示，不写入共享订单。':'按各档口起送金额及街道分别结算。到达时间由档口确认。'}</p>`:empty('购物车还是空的','看看路桥市场里有什么','去挑水果',"go('home')")}</div>`
+}
+function checkout(){
+ data();const sel=payable()
+ if(!sel.length){render();return tip('暂无可结算的档口')}
+ snapshot=signature(sel);go('checkout')
+}
+function submit(){
+ if(page!=='checkout'||!validate())return
+ const id='LQ'+Date.now(),created=[]
+ const ok=LQ.update(db=>{
+  data(db)
+  const gs=payable()
+  if(!gs.length||snapshot!==signature(gs))return false
+  for(const [index,g] of gs.entries()){
+   for(const i of g.items){
+    const p=db.products.find(p=>p.id===sku(i.id,i.mode))
+    if(!p||!p.on||p.stock<i.qty||!Number.isInteger(i.qty)||i.qty<1)return false
+    p.stock-=i.qty;delete db.cart[i.id+'_'+i.mode]
+   }
+   const oid=id+'-'+(index+1)
+   const o={id:oid,merchantId:g.id,merchantName:db.settings[g.id].name,items:g.items.map(i=>({...i,name:clean(i.name),unit:clean(i.unit)})),bulk:g.items.some(i=>i.mode==='bulk'),goodsTotal:money(g.goodsTotal),deliveryFee:money(g.feeCents),total:money(g.total),status:'new',issue:false,recipient:'本机顾客',phone:'',street:streets[zone],address:streets[zone]+' · 地址已隐藏',note:stockChoice,stockChoice,createdAt:new Date().toLocaleString('zh-CN')}
+   created.push(o)
+  }
+  db.orders.unshift(...created)
+ })
+ if(!ok){data();go('cart');return tip('库存、报价或购物车已变化，请重新核对')}
+ for(const o of created){
+  privateInfo[o.id]={recipient:recipient.trim(),address:streets[zone]+' '+address.trim(),phone:phone.trim(),note:storeNotes[o.merchantId]||''}
+  delete storeNotes[o.merchantId]
+ }
+ data();snapshot='';go('orders');tip('已在本机生成 '+created.length+' 笔订单，无实际扣款')
+}
+function bottom(gs,n){
+ if(page==='product'){
+ const p=item(selectedProduct),s=shop(p.seller),ok=covered(s),avail=enabled(p,mode)
+ return `<div class="checkout child"><button class="goto-cart" onclick="go('cart')">${icon('cart',21)}购物车${n?' · '+n:''}</button><button class="primary" ${avail?'':'disabled'} onclick="${ok?(mode==='bulk'?`editQty('${p.id}','${mode}')`:`change('${p.id}','${mode}',1)`):'pickArea()'}">${!avail?'暂不可购':ok?(mode==='bulk'?'选择采购数量':'加入购物车　¥'+p[mode].price.toFixed(2)):'切换配送街道'}</button></div>`
+ }
+ if(!n||!['home','categories','store','guide','search','cart','checkout'].includes(page))return ''
+ const cartPage=page==='cart',check=page==='checkout',sel=gs.filter(g=>g.checked),qty=sel.flatMap(g=>g.items).reduce((a,i)=>a+i.qty,0)
+ const act=check?'submit()':cartPage?'checkout()':"go('cart')"
+ const label=check?'提交订单':cartPage?'去结算 ('+qty+')':mode==='bulk'?'核对采购单':'去结算'
+ return `${check?'<div class="receipt-disclaimer">仅本机联动 · 不付款、不配送</div>':''}<div class="checkout ${['home','categories','cart'].includes(page)?'':'child'}">
+ <div>${sel.length?`<b>到手合计 <strong>¥${total(sel)}</strong></b><small>${qty} ${sel.every(s=>s.items.every(i=>i.mode==='bulk'&&i.unit.endsWith('箱')))?'箱':'件'} · ${sel.length} 家 · 含运费 ¥${total(sel,'feeCents')}</small>`:'<b>未选可结算的档口</b><small>请查看起送、库存和配送范围</small>'}</div>
+ <button class="primary" ${!sel.length&&(cartPage||check)?'disabled':''} onclick="${act}">${sel.length?label:cartPage?'去结算':'查看购物车'}</button></div>`
+}
+function cancelOrder(id){
+ const ok=LQ.update(db=>{
+  const o=db.orders.find(x=>x.id===id&&x.status==='new')
+  if(!o)return false
+  o.status='cancelled';o.issue=false
+  for(const i of o.items){
+   const p=db.products.find(p=>p.id===sku(i.id,i.mode))
+   if(p)p.stock+=i.qty
+  }
+ })
+ data();render();tip(ok?'仅此档口订单已取消，库存已退回':'状态已变化，请核对订单')
+}
+function reorder(id){
+ const o=orders.find(x=>x.id===id)
+ if(!o)return
+ if(!covered(shop(o.merchantId)))return pickArea()
+ if(o.items.some(i=>!enabled(item(i.id),i.mode)||selected(item(i.id),i.mode)+i.qty>Math.min(999,item(i.id)[i.mode].stock)))return tip('库存不足或商品已下架，请重新选择')
+ for(const i of o.items){const k=i.id+'_'+i.mode;cart[k]=(cart[k]||0)+i.qty}
+ off=off.filter(x=>x!==o.merchantId)
+ if(persist()){go('cart');tip('已按当前报价加入，请核对金额')}
+}
+function afterSales(id){
+ const o=orders.find(o=>o.id===id);if(o.status!=='completed'||o.claim)return
+ showDialog('登记售后',`<form class="feedback" onsubmit="event.preventDefault();saveClaim('${id}')">
+ <label>选择商品<select id="itemidx" onchange="document.getElementById('lost').value='1'">${o.items.map((i,n)=>`<option value="${n}">${i.name} · ${i.unit} × ${i.qty}</option>`).join('')}</select></label>
+ <label>问题数量<input type="number" step="1" min="1" id="lost" value="1" required></label>
+ <label>问题类型<select id="reason"><option>坏果</option><option>缺斤少两</option><option>错发漏发</option></select></label>
+ <p class="muted">每个档口订单可登记一次。仅在本机更新处理记录，不产生实际赔付。</p><p id="claimerr" class="warning"></p>
+ <button class="primary wide">提交记录</button></form>`)
+}
+function saveClaim(id){
+ const idx=Number($('itemidx').value),qty=Number($('lost').value)
+ const ok=LQ.update(db=>{
+  const o=db.orders.find(o=>o.id===id),i=o?.items[idx]
+  if(!i||!Number.isInteger(qty)||qty<1||qty>i.qty||o.claim||o.status!=='completed')return false
+  o.claim={name:i.name+' '+i.unit,qty,reason:$('reason').value,status:'pending'}
+ })
+ if(!ok){$('claimerr').textContent='请核对订单状态，数量不得超过所购件数';return}
+ closeDialog();data();render();tip('已登记，查看档口处理进度')
+}
+function claimSummary(o){
+ if(o.issue)return '<div class="alert">该档口已标记缺货，等待处理</div>'
+ if(o.status!=='completed')return ''
+ return o.claim?`<div class="advice">${esc(o.claim.name)} × ${o.claim.qty} · ${esc(o.claim.reason)}<br>售后${({pending:'待处理',accepted:'已受理',closed:'已办结'})[o.claim.status]} · 无实际退款</div>`:`<button class="light" onclick="afterSales('${o.id}')">申请售后 ${arrow}</button>`
+}
+function resetAsk(){
+ showDialog('重置本机果市数据？',`<p>这会还原同一浏览器内的商品、订单、费率和购物车，仅影响本机果市试用记录。</p><div class="choices"><button class="outline" onclick="closeDialog()">取消</button><button class="primary" onclick="if(LQ.reset())location.reload()">确认重置</button></div>`)
+}
+function sync(){
+ const previous=signature(payable())
+ data()
+ if(page==='product'&&!item(selectedProduct)?.[mode])return go('home')
+ if($('dialog').open)closeDialog()
+ if(page==='checkout'&&signature(payable())!==snapshot){go('cart');return tip('档口或购物车有变化，请核对后再结算')}
+ if(document.activeElement?.matches('input,textarea')&&previous===signature(payable()))return
+ render()
+}
+LQ.on(sync);window.addEventListener('pageshow',e=>{if(e.persisted)sync()})
+data();render()
+
 </script></body></html>
