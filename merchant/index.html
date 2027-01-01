@@ -237,6 +237,70 @@ details{margin:0}
 .order .order-time span:first-child{font-variant-numeric:tabular-nums}
 .dashboard .queue-heading{padding-block:6px}
 .order .order-line{border-top:1px solid #e8ede8}
+
+:root{--green:#163f33;--warm:#993c28;--orange:#b54b32;--muted:#52625b;--paper:#f7f7f3}
+.slot15{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;margin:10px 0 0;font-variant-numeric:tabular-nums;color:var(--green);background:#edf4ee;border-radius:6px;padding:9px 11px;line-height:1.5;overflow-wrap:anywhere}
+.slot15>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.slot15>div span{font-size:12px}
+.slot15 b,.slot15 strong{font-size:14px;font-weight:600}
+.slot15 small{width:100%;font-size:13px}
+.slot15.urgent{color:#913922;background:#fff0e1}
+@media (prefers-reduced-motion:no-preference){.slot15.urgent{animation:cue15 .38s ease-out}@keyframes cue15{0%{background:#f8d6b9}100%{background:#fff0e1}}}
+
+
+.dashboard .metrics,.status-panel{background:var(--green)}
+.order .order-line{border:0}
+.order .item>div,.detail-pair>span{min-width:0;overflow-wrap:anywhere}
+.order .item>.qty{flex:none}
+.order .address{font-size:14px;background:#f5f7f4}
+.order .spec{color:#51645b}
+.status.new,.status.issue{color:var(--warm)}
+.alerts .action,.alerts .secondary,.detail-actions button,.action{border-radius:8px}
+.alerts .action{padding-inline:8px;max-width:145px}
+.alerts .secondary:first-child{flex:0 1 80px}
+.alerts{gap:7px}
+.claim-box .section-heading{gap:4px;flex-wrap:wrap}
+.claim-box .action{padding:8px 12px;font-size:14px}
+.detail-page>.gift15,.detail-page>.slot15{margin:0 16px 12px}
+.gift15{margin-top:10px;padding:10px 12px;background:#faf1ec;color:#692b37;font-size:14px;border-radius:6px;overflow-wrap:anywhere}
+.gift15 p{font:600 15px/1.65 'Songti SC','STSong','SimSun',serif;margin-top:4px}
+.gift15 label{min-height:44px;cursor:pointer;display:flex;align-items:center;gap:9px;border-top:1px solid #e6c7bd;margin:8px 0 -6px}
+.gift15 input{width:19px;min-height:19px;height:19px;flex:none;margin:0;accent-color:#692b37}
+.gift15 small{font-size:13px}
+.schedule15{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:#fff;color:var(--green);font-size:14px}
+.pick-spec15{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.spec15 summary span{min-width:0;overflow-wrap:anywhere}
+.spec15 summary:after{flex:none}
+.spec15 label{display:block;font-size:13px;color:var(--muted);margin:6px 0}
+.spec15 input{width:100%;display:block;margin-top:4px}
+.section-card .form-error.saved15{color:var(--green)}
+@media(max-width:355px){
+ .alerts .action{font-size:14px;padding-inline:6px}
+ .alerts .secondary{font-size:13px;padding-inline:5px;flex:0 1 78px}
+ .alerts .secondary:first-child{flex:0 1 63px}
+ .alerts .action{flex:1 0 auto}
+ .order .item b{font-size:15px}
+ .claim-box .action{font-size:13px;padding:7px}
+}
+
+
+.product-ident{display:flex;align-items:center;gap:12px;min-width:0}
+.fruit15{display:block;aspect-ratio:1;width:58px;height:58px;flex:none;border-radius:7px;object-fit:contain;background:#f6f5ef}
+.fruit15[hidden]{display:none}
+.order .item .fruit15{width:48px;height:48px}
+.order .item>div{flex:1}
+.order .item{gap:10px;border-top-style:solid}
+.order .item .spec{display:block;margin:2px 0 0}
+.order .item:has(.pick-spec15) .fruit15{width:57px;height:57px}
+.spec15 input::placeholder{color:#62726a}
+@media(max-width:355px){.fruit15{width:51px;height:51px}.order .item .fruit15,.order .item:has(.pick-spec15) .fruit15{width:45px;height:45px}}
+
+
+.order-page .filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 13px;gap:4px;overflow:visible}
+.order-page .filters button{border-radius:6px;padding:6px 0;font-size:13px}
+@media(max-width:355px){.order-page .filters{padding-inline:9px;gap:3px}.order-page .filters button{font-size:12px}}
+
+
 </style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
@@ -326,6 +390,100 @@ const areas=['路桥街道','路北街道','路南街道','桐屿街道','螺洋
 let merchant='s1',filter='all',feedback='',page='home',selectedOrder='',street='all',origin='orders',lastScroll=0;
 let settings,products,orders,rates,merchants;
 const safeKey=id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(id);
+
+// An appointment is a customer request until the stall accepts it.
+const open15=o=>['new','accepted','picking','delivering'].includes(o.status)
+const timed15=o=>open15(o)&&!!o.deliverySlot
+const blocked15=o=>!!o.issue&&['new','accepted','picking'].includes(o.status)
+function slot15(o,now=Date.now()){
+ const text=String(o.deliverySlot||'')
+ const m=text.match(/^(\d{4}-\d{2}-\d{2}) (\d\d:\d\d)[–-](\d\d:\d\d)$/)
+ if(!m)return {text,time:Infinity,state:text?'时段待核对':'未预约',urgent:false}
+ const start=Date.parse(m[1]+'T'+m[2]+':00+08:00'),end=Date.parse(m[1]+'T'+m[3]+':00+08:00')
+ if(!(end>start))return {text,time:Infinity,state:'时段待核对',urgent:false}
+ const active=open15(o)
+ const soon=active&&start-now<=60*60*1000
+ const state=!active?'预约时段':end<=now?'已过时段':start<=now?'送达时段内':soon?'即将到时':'预约送达'
+ return {text,time:start,state,urgent:soon,expired:end<=now}
+}
+function slotLine15(o,escape){
+ if(!o.deliverySlot)return ''
+ const s=slot15(o)
+ return `<div class="slot15${s.urgent?' urgent':''}"><div><b>${s.state}</b><span>${o.status==='cancelled'?'已取消':o.slotConfirmed?'已确认':open15(o)?'待确认':''}</span></div><strong>${escape(s.text)}</strong>${o.status==='new'&&s.expired?'<small>该时段已过，请顾客取消后重新预约。</small>':''}</div>`
+}
+const remedy15=c=>['补发','退款'].includes(c.remedy)?c.remedy:'协商处理'
+const gift15=o=>!!(o.giftCard||o.omitPrice)
+const verify15=o=>gift15(o)&&o.status==='picking'&&!o.issue&&!o.giftChecked
+const itemSpec15=(i,escape)=>[i.grade,i.pack].filter(Boolean).map(escape).join(' · ')
+
+
+// Re-evaluate time-sensitive requests only when their visual state changes.
+let slotsKey15=''
+function slotsNow15(list){
+ return list.filter(timed15).map(o=>o.id+'/'+slot15(o).state).join('|')
+}
+function watchSlots15(readOrders){
+ function check(){
+  if(document.hidden||!slotsKey15||document.querySelector('details[open],input:focus,select:focus'))return
+  const list=readOrders()
+  if(list&&slotsNow15(list)!==slotsKey15)render()
+ }
+ setInterval(check,30000)
+ document.addEventListener('visibilitychange',check)
+}
+
+
+function giftLine15(o){
+ if(!gift15(o))return ''
+ const pending=o.status==='picking'&&!o.issue
+ return `<div class="gift15"><div>${o.omitPrice?'送礼，请勿随箱放价格单。':'走亲选礼'}</div>
+ ${o.giftCard?`<p>随箱贺卡　${esc(o.giftCard)}</p>`:''}
+ ${pending?`<label><input class="gift-check15" type="checkbox" ${o.giftChecked?'checked':''} onchange="actOrder('${o.id}','gift')">${o.giftCard&&o.omitPrice?'已放贺卡，已取出价格单':o.giftCard?'已放贺卡':'已确认不放价格单'}</label>`:o.giftChecked?'<small>已核对随箱物品</small>':''}</div>`
+}
+function nextLabel15(o){
+ if(o.status==='new'&&o.deliverySlot)return '接单并确认时段'
+ return states[o.status][1]
+}
+function specEditor15(p){
+ const saved=[p.grade,p.pack].filter(Boolean)
+ return `<details class="tiers spec15" id="spec-${p.id}"><summary><span>品级与包装${saved.length?' · '+saved.map(esc).join(' · '):' · 待确认'}</span></summary>
+ <label>果品品级<input class="input" id="grade-${p.id}" placeholder="如 一级果，果径 70–75 mm" maxlength="20" value="${esc(p.grade)}"></label>
+ <label>包装方式<input class="input" id="pack-${p.id}" placeholder="如 原箱，独立网套" maxlength="30" value="${esc(p.pack)}"></label>
+ <p>按本批货填写。留空时，顾客端显示待确认。</p>
+ <button class="action" onclick="saveSpec15('${p.id}')">保存品级与包装</button></details>`
+}
+function saveSpec15(id){
+ const p=products.find(x=>x.id===id&&x.merchantId===merchant)
+ if(!p||!$('grade-'+id)||!$('pack-'+id))return
+ const grade=$('grade-'+id).value.trim(),pack=$('pack-'+id).value.trim()
+ if(grade.length>20||pack.length>30||/[<>\u0000-\u001f]/.test(grade+pack)){feedback='请核对品级和包装内容，不能使用尖括号。';showProductError(id);return}
+ const values=captureInputs().filter(x=>!['grade-'+id,'pack-'+id,'spec-'+id].includes(x.id))
+ const top=$('screen').scrollTop
+ if(!patchProduct(p,{grade,pack}))return
+ feedback='已保存品级与包装';render();restoreInputs(values);$('screen').scrollTop=top
+ const note=$('price-error-'+id)
+ if(note){note.classList.add('saved15');note.textContent=feedback}
+}
+function queue15(orders){
+ const scheduled=orders.filter(timed15),urgent=scheduled.filter(o=>slot15(o).urgent)
+ if(!scheduled.length)return ''
+ return `<button class="schedule15" onclick="setFilter('scheduled')"><b>预约送达　${scheduled.length} 笔</b><span>${urgent.length?urgent.length+' 笔需关注':'按时段查看'}　›</span></button>`
+}
+function rank15(o){
+ if(hasClaim(o))return -4
+ if(blocked15(o))return -3
+ if(timed15(o)&&slot15(o).urgent)return -2
+ if(o.status==='new')return -1
+ return ['accepted','picking','delivering','completed','cancelled'].indexOf(o.status)
+}
+
+
+function fruit15(p,stall=merchant){
+ const key=String(p.id||products.find(v=>v.name===p.name&&v.merchantId===stall)?.id||'').replace(/-bulk$/,'')
+ return /^p[1-8]$/.test(key)?`<img class="fruit15" loading="lazy" alt="" width="56" height="56" src="../consumer/art/${key}-15.webp" onerror="this.hidden=true">`:''
+}
+
+
 function pull(){
  const db=LQ.read();
  settings=db.settings;rates=db.rates;
@@ -373,21 +531,28 @@ function actOrder(id,kind){
  if(!old)return;
  const step=states[old.status];
  if(!step?.[2])return;
- if(!['advance','freight','flag','clear'].includes(kind))return;
+ if(!['advance','freight','flag','clear','gift'].includes(kind))return;
  if(['advance','freight'].includes(kind)&&old.issue){feedback='请先处理缺货，再推进订单。';render();return}
  if(kind==='advance'&&mustQuote(old)){feedback='请先确认订单的预估运费。';render();return}
  if(kind==='freight'&&!mustQuote(old))return;
+ if(kind==='advance'&&verify15(old)){feedback='请先核对随箱贺卡和价格单。';render();return}
+ if(kind==='advance'&&old.status==='new'&&old.deliverySlot&&(slot15(old).expired||slot15(old).time===Infinity)){feedback='预约时段已失效，请顾客取消后重选。';render();return}
+ if(kind==='gift'&&(old.status!=='picking'||old.issue||!gift15(old)))return;
  if(['flag','clear'].includes(kind)&&!['new','accepted','picking'].includes(old.status))return;
  if(!write(db=>{
   const live=db.orders.find(o=>o.id===id&&o.merchantId===merchant);
   if(!live||live.status!==old.status||!!live.issue!==!!old.issue||live.estimate!==old.estimate||live.deliveryFee!==old.deliveryFee||live.total!==old.total)return false;
-  if(kind==='freight'){
+  if(['gift','advance'].includes(kind)&&['deliverySlot','giftCard','omitPrice','giftChecked'].some(k=>live[k]!==old[k]))return false;
+  if(kind==='gift'){live.giftChecked=!old.giftChecked}
+  else if(kind==='freight'){
    if(live.issue||!mustQuote(live)||!cleanCost(String(live.deliveryFee))||cents(live.goodsTotal)+cents(live.deliveryFee)!==cents(live.total))return false;
    live.estimate=false;live.freightConfirmed=true;
-  }else if(kind==='advance')live.status=step[2];
-  else live.issue=kind==='flag';
+  }else if(kind==='advance'){
+   if(live.status==='new'&&live.deliverySlot)live.slotConfirmed=true;
+   live.status=step[2]
+  }else{live.issue=kind==='flag';if(live.issue)live.giftChecked=false}
  }))return;
- feedback=orderNumber(old)+' '+(kind==='freight'?'已确认运费 ¥'+old.deliveryFee:kind==='advance'?states[step[2]][0]:kind==='flag'?'已标记缺货，处理后再继续':'已清除缺货标记');
+ feedback=orderNumber(old)+' '+(kind==='gift'?(old.giftChecked?'已取消核对':'已核对随箱物品'):kind==='freight'?'已确认运费 ¥'+old.deliveryFee:kind==='advance'?states[step[2]][0]:kind==='flag'?'已标记缺货，处理后再继续':'已清除缺货标记');
  render()
 }
 function advance(id){actOrder(id,'advance')}
@@ -450,7 +615,7 @@ function toggleOpen(){
  }else render()
 }
 function showShopError(){const status=$('shop-feedback');if(status)status.textContent=feedback;else render()}
-function showProductError(id){const status=$('price-error-'+id);if(status)status.textContent=feedback;else render()}
+function showProductError(id){const status=$('price-error-'+id);if(status){status.classList.remove('saved15');status.textContent=feedback}else render()}
 function saveShop(){
  const keys=['name','hours','notice','cutoff'],data={};
  for(const key of keys){
@@ -503,9 +668,13 @@ function processClaim(id,status){
  if(!write(db=>{
   const o=db.orders.find(o=>o.merchantId===merchant&&o.id===id);
   if(!o||o.status!=='completed'||o.claim?.status!==previous)return false;
-  o.claim.status=status
+  o.claim.status=status;
+  if(status==='closed'){
+   const r=remedy15(o.claim)
+   o.claim.resolution=r==='协商处理'?'已记录协商方案，待实际处理':'按申请记录'+r+'方案，待实际'+r
+  }
  }))return;
- feedback=status==='closed'?'售后已办结，未发生退款':'已受理售后';render()
+ feedback=status==='closed'?'售后方案已记录，未执行退款或补发':'已受理售后';render()
 }
 function claimInfo(o){
  const c=o.claim;
@@ -513,8 +682,11 @@ function claimInfo(o){
  const status={pending:'待受理',accepted:'已受理',closed:'已办结'}[c.status];
  const next=c.status==='pending'?'accepted':'closed';
  return `<section class="claim-box"><div class="section-heading"><strong>售后 · ${status}</strong>
- ${c.status==='closed'?'':`<button class="action" onclick="processClaim('${o.id}','${next}')">${next==='accepted'?'受理售后':'标记办结'}</button>`}</div>
- <div>${esc(c.name)} × ${esc(c.qty)}　${esc(c.reason)}</div><p>仅更新处理记录，不涉及实际退款。</p></section>`
+ ${c.status==='closed'?'':`<button class="action" onclick="processClaim('${o.id}','${next}')">${next==='accepted'?'受理售后':'记录方案并办结'}</button>`}</div>
+ <div>${esc(c.name)} × ${esc(c.qty)}　${esc(c.reason)}</div>
+ <div>顾客诉求　<b>${esc(remedy15(c))}</b></div>
+ ${c.resolution?`<div>处理结论　${esc(c.resolution)}</div>`:''}
+ <p>按申请记录方案。办结不会实际退款或补发。</p></section>`
 }
 
 const costDrafts={};
@@ -612,36 +784,38 @@ function accounting(own){
  </main>`
 }
 
-function detailOrder(o){o={...o,issue:o.issue&&['new','accepted','picking'].includes(o.status)};const steps=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['completed','已完成']],current=steps.findIndex(x=>x[0]===o.status);return `<div class="detail-page"><button class="back-btn" onclick="backOrder()">‹ 返回${origin==='home'?'工作台':'订单'}</button><section class="status-panel"><span class="status-label">当前状态</span><h2>${states[o.status][0]}</h2><p>${o.bulk?'整箱采购':'家庭零售'} · ${orderNumber(o)} · ${esc(o.street)}</p><div class="step-list">${o.status==='cancelled'?'顾客已取消':steps.map((x,i)=>`<span class="step ${i<=current?'on':''}">${x[1]}</span>`).join('')}</div></section>${claimInfo(o)}<section class="section-card"><h2>配送信息</h2><div class="detail-pair"><span>收货人</span><b>${esc(o.recipient)}</b></div><div class="detail-pair"><span>配送地址</span><b>${esc(o.address)}</b></div><div class="detail-pair"><span>顾客备注</span><b>${esc(o.note||'无')}</b></div><div class="detail-pair"><span>配送方式</span><b>档口自行配送</b></div></section><section class="section-card"><h2>商品明细</h2>${o.items.map(x=>`<div class="detail-pair"><span>${esc(x.name)} · ${esc(x.unit)}<br>单价 ¥${Number(x.price).toFixed(2)} × ${esc(x.qty)}</span><b>小计 ¥${(Math.round(Number(x.price)*100)*x.qty/100).toFixed(2)}</b></div>`).join('')}<div class="detail-pair"><span>${o.estimate?'预估运费 · 待确认':o.freightConfirmed?'已确认配送费':'配送费'}</span><b>¥${esc(o.deliveryFee)}</b></div><div class="detail-pair strong"><span>${o.estimate?'预估合计':'订单合计'}</span><b>¥${esc(o.total)}</b></div></section><section class="section-card"><h2>订单信息</h2><div class="detail-pair"><span>订单编号</span><b>${orderNumber(o)}</b></div><div class="detail-pair"><span>下单时间</span><b>${esc(o.createdAt)}</b></div><div class="detail-pair"><span>支付状态</span><b>未接入</b></div></section>${o.issue?'<p class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</p>':''}${freightNotice(o)}<div class="detail-actions">${o.issue?`<button class="secondary" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}${states[o.status][1]&&!mustQuote(o)?`<button class="action" ${o.issue?'disabled':''} onclick="advance('${o.id}')">${states[o.status][1]}</button>`:''}</div><p class="hint">联系顾客、退款与真实配送尚未接入。</p></div>`}
+function detailOrder(o){o={...o,issue:o.issue&&['new','accepted','picking'].includes(o.status)};const steps=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['completed','已完成']],current=steps.findIndex(x=>x[0]===o.status);return `<div class="detail-page"><button class="back-btn" onclick="backOrder()">‹ 返回${origin==='home'?'工作台':'订单'}</button><section class="status-panel"><span class="status-label">当前状态</span><h2>${states[o.status][0]}</h2><p>${gift15(o)?'走亲选礼':o.bulk?'整箱采购':'家庭零售'} · ${orderNumber(o)} · ${esc(o.street)}</p><div class="step-list">${o.status==='cancelled'?'顾客已取消':steps.map((x,i)=>`<span class="step ${i<=current?'on':''}">${x[1]}</span>`).join('')}</div></section>${slotLine15(o,esc)}${giftLine15(o)}${claimInfo(o)}<section class="section-card"><h2>配送信息</h2><div class="detail-pair"><span>收货人</span><b>${esc(o.recipient)}</b></div><div class="detail-pair"><span>配送地址</span><b>${esc(o.address)}</b></div><div class="detail-pair"><span>顾客备注</span><b>${esc(o.note||'无')}</b></div><div class="detail-pair"><span>配送方式</span><b>档口自行配送</b></div></section><section class="section-card"><h2>商品明细</h2>${o.items.map(x=>`<div class="detail-pair"><span>${esc(x.name)} · ${esc(x.unit)}${itemSpec15(x,esc)?'<br>'+itemSpec15(x,esc):''}<br>单价 ¥${Number(x.price).toFixed(2)} × ${esc(x.qty)}</span><b>小计 ¥${(Math.round(Number(x.price)*100)*x.qty/100).toFixed(2)}</b></div>`).join('')}<div class="detail-pair"><span>${o.estimate?'预估运费 · 待确认':o.freightConfirmed?'已确认配送费':'配送费'}</span><b>¥${esc(o.deliveryFee)}</b></div><div class="detail-pair strong"><span>${o.estimate?'预估合计':'订单合计'}</span><b>¥${esc(o.total)}</b></div></section><section class="section-card"><h2>订单信息</h2><div class="detail-pair"><span>订单编号</span><b>${orderNumber(o)}</b></div><div class="detail-pair"><span>下单时间</span><b>${esc(o.createdAt)}</b></div><div class="detail-pair"><span>支付状态</span><b>未接入</b></div></section>${o.issue?'<p class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</p>':''}${freightNotice(o)}<div class="detail-actions">${o.issue?`<button class="secondary" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}${states[o.status][1]&&!mustQuote(o)&&!verify15(o)&&!(o.status==='new'&&slot15(o).expired)?`<button class="action" ${o.issue?'disabled':''} onclick="advance('${o.id}')">${nextLabel15(o)}</button>`:''}</div><p class="hint">联系顾客、退款与真实配送尚未接入。</p></div>`}
 function orderCard(o){
  const pendingIssue=o.issue&&['new','accepted','picking'].includes(o.status),action=states[o.status][1];
  return `<article class="order${pendingIssue?' blocked':''}">
  <div class="order-head">
-  <div class="order-line"><span class="order-type${o.bulk?' bulk':''}">${o.bulk?'整箱':'家庭'}</span><b>${esc(o.street)}</b></div>
+  <div class="order-line"><span class="order-type${o.bulk?' bulk':''}">${gift15(o)?'送礼':o.bulk?'整箱':'家庭'}</span><b>${esc(o.street)}</b></div>
   <span class="status ${pendingIssue?'issue':o.status}">${pendingIssue?'缺货待处理':states[o.status][0]}</span>
  </div>
  <div class="order-time"><span>${orderNumber(o)}</span><span>${esc(o.createdAt)} 下单</span></div>
- ${o.items.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><span class="spec">${esc(p.unit)}</span></div><span class="qty">× ${esc(p.qty)}</span></div>`).join('')}
+ ${slotLine15(o,esc)}${o.items.map(p=>`<div class="item">${fruit15(p,o.merchantId)}<div><b>${esc(p.name)}</b><span class="spec">${esc(p.unit)}</span>${itemSpec15(p,esc)?`<small class="pick-spec15">${itemSpec15(p,esc)}</small>`:''}</div><span class="qty">× ${esc(p.qty)}</span></div>`).join('')}
  <div class="address">
  <div><span>送至</span>${esc((o.address||'').replace(o.street+' · ','')||'本机样例')}　${esc(o.recipient)}</div>
- ${o.note?`<div><span>备注</span>${esc(o.note)}</div>`:''}
+ ${o.note&&!['联系我确认','送礼，请勿随箱放价格单。'].includes(o.note)?`<div><span>备注</span>${esc(o.note)}</div>`:''}
  </div>
- ${pendingIssue?'<div class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</div>':''}
+ ${giftLine15(o)}${pendingIssue?'<div class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</div>':''}
  <div class="amount"><span>商品 ¥${esc(o.goodsTotal)}　${o.estimate?'运费待确认 · 暂计':o.freightConfirmed?'运费已确认':'配送'} ¥${esc(o.deliveryFee)}</span><b>${o.estimate?'预估合计':'合计'} <strong>¥${esc(o.total)}</strong></b></div>
  ${claimInfo(o)}
  ${freightNotice(o)}
  <div class="alerts"><button class="secondary" aria-label="查看订单 ${esc(o.id)} 详情" onclick="openOrder('${o.id}')">订单详情</button>
  ${pendingIssue?`<button class="action" aria-label="清除订单 ${esc(o.id)} 缺货标记" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" aria-label="标记订单 ${esc(o.id)} 缺货" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}
- ${action&&!pendingIssue&&!mustQuote(o)?`<button class="action" aria-label="${action}订单 ${esc(o.id)}" onclick="advance('${o.id}')">${action}</button>`:''}
+ ${action&&!pendingIssue&&!mustQuote(o)&&!verify15(o)&&!(o.status==='new'&&slot15(o).expired)?`<button class="action" aria-label="${action}订单 ${esc(o.id)}" onclick="advance('${o.id}')">${nextLabel15(o)}</button>`:''}
  </div></article>`
 }
 const navIcons={chart:'<path d="M4 20h16M6 16v-5m6 5V5m6 11V8"/>',home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',orders:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>',products:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',shop:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"/>'};
 function icon(id,css="nav-icon"){return `<svg class="${css}" aria-hidden="true" viewBox="0 0 24 24">${navIcons[id]}</svg>`}
 function render(){
  const own=orders.filter(o=>o.merchantId===merchant),codes=['new','accepted','picking','delivering','completed','cancelled'];
- const byUrgency=o=>hasClaim(o)?-2:o.issue&&['new','accepted','picking'].includes(o.status)?-1:codes.indexOf(o.status);
- own.sort((a,b)=>byUrgency(a)-byUrgency(b)||Number(b.id.startsWith('LQ'))-Number(a.id.startsWith('LQ'))||String(a.createdAt).localeCompare(String(b.createdAt)));
- const visible=own.filter(o=>(filter==='all'||(filter==='issue'?o.issue&&['new','accepted','picking'].includes(o.status):filter==='claim'?hasClaim(o):o.status===filter))&&(street==='all'||o.street===street));
+ slotsKey15=['home','orders','order-detail'].includes(page)?slotsNow15(own):'';
+ const byUrgency=rank15;
+ own.sort((a,b)=>byUrgency(a)-byUrgency(b)||(a.deliverySlot&&b.deliverySlot?slot15(a).time-slot15(b).time:0)||Number(b.id.startsWith('LQ'))-Number(a.id.startsWith('LQ'))||String(a.createdAt).localeCompare(String(b.createdAt)));
+ const visible=own.filter(o=>(filter==='all'||(filter==='issue'?o.issue&&['new','accepted','picking'].includes(o.status):filter==='claim'?hasClaim(o):filter==='scheduled'?timed15(o):o.status===filter))&&(street==='all'||o.street===street));
+ if(filter==='scheduled')visible.sort((a,b)=>slot15(a).time-slot15(b).time);
  let content='';
  if(page==='stats'){content=accounting(own)}else if(page==='order-detail'){const order=orders.find(o=>o.id===selectedOrder&&o.merchantId===merchant);content=order?detailOrder(order):`<main class="main"><div class="empty">订单不存在或不属于当前档口</div><button class="secondary" onclick="setPage('orders')">返回订单</button></main>`}else if(page==='add-product'){content=`<main class="main"><button class="back-btn" onclick="setPage('products')">‹ 返回商品</button><div class="section-card"><h2>新增商品</h2><p>新商品按散装零售添加，保存后默认下架。</p><label class="field-label" for="new-name">商品名称</label><input class="input shop-input" id="new-name" maxlength="30" placeholder="例如 临海涌泉蜜橘"><label class="field-label" for="new-unit">销售规格</label><input class="input shop-input" id="new-unit" maxlength="30" placeholder="例如 2斤 / 袋"><label class="field-label" for="new-price">销售价格（元）</label><input class="input shop-input" id="new-price" inputmode="decimal" placeholder="0.00"><label class="field-label" for="new-stock">库存数量</label><input class="input shop-input" id="new-stock" inputmode="numeric" placeholder="请输入整数"><p id="form-feedback" class="form-error" role="status"></p><button class="action primary-wide" onclick="addProduct()">保存商品</button></div></main>`}else if(page==='home'||page==='orders'){const needs=own.filter(o=>hasClaim(o)||!['completed','cancelled'].includes(o.status)),claims=own.filter(hasClaim).length;
  const tiles=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['issue','缺货']];
@@ -656,17 +830,17 @@ function render(){
  <span>${esc(settings[merchant].area.replaceAll('街道','').replaceAll('、',' / '))}</span>
  <span>${settings[merchant].min?'¥'+Number(settings[merchant].min)+' 起送 · ':''}配送费 ¥${Number(settings[merchant].fee).toFixed(2)}　›</span>
  </button>
- ${claims?`<button class="claim-link" onclick="setFilter('claim')"><b>售后待办　${claims} 笔</b><span>去处理　›</span></button>`:''}
+ ${queue15(own)}${claims?`<button class="claim-link" onclick="setFilter('claim')"><b>售后待办　${claims} 笔</b><span>去处理　›</span></button>`:''}
  <div class="section-heading queue-heading"><h2>待处理订单 <em>${needs.length}</em></h2><button class="link-btn" onclick="setFilter('all')">全部订单　›</button></div>
  ${needs.length?needs.map(orderCard).join(''):'<div class="empty"><b>待办都处理完了</b><span>可到全部订单查看已完成记录</span></div>'}
  <div class="section-heading"><h2>档口管理</h2></div><div class="quick-grid"><button onclick="setPage('products')">${icon('products','inline-icon')}商品管理</button><button onclick="setPage('shop')">${icon('shop','inline-icon')}店铺设置</button></div>
  </main>`:`<main class="main order-page">
  <div class="section-heading"><h2>档口订单 <em>${visible.length}</em></h2><select aria-label="筛选配送街道" onchange="setStreet(this.value)">
  <option value="all">全部街道</option>${[...new Set(own.map(o=>o.street))].map(n=>`<option value="${esc(n)}" ${street===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
- <div class="filters">${[['all','全部'],...tiles,['claim','售后待办'],['completed','已完成'],['cancelled','已取消']].map(([id,name])=>`<button class="${filter===id?'active':''}" aria-pressed="${filter===id}" onclick="setFilter('${id}')">${name}${id==='issue'&&issueCount?' '+issueCount:''}</button>`).join('')}</div>
+ <div class="filters">${[['all','全部'],['scheduled','预约'],...tiles,['claim','售后'],['completed','已完成'],['cancelled','已取消']].map(([id,name])=>`<button class="${filter===id?'active':''}" aria-pressed="${filter===id}" onclick="setFilter('${id}')">${name}${id==='issue'&&issueCount?' '+issueCount:''}</button>`).join('')}</div>
  ${visible.length?visible.map(orderCard).join(''):`<div class="empty"><b>没有符合条件的订单</b><button class="secondary" onclick="street='all';setFilter('all')">查看全部订单</button></div>`}
  </main>`}
- else if(page==='products'){const ownProducts=eligibleProducts();content=`<main class="main"><div class="section-card"><div class="section-heading"><div><h2>商品管理</h2><p>同种水果的零售价和箱价分开设置</p></div><button class="action" onclick="setPage('add-product')">新增商品</button></div></div><div class="section-card">${ownProducts.length?ownProducts.map(p=>`<div class="product-row"><div class="product-top"><div class="product-ident"><div><div class="product-title">${esc(p.name)}</div><div class="product-meta">${esc(p.unit)}</div></div></div><span class="stock-tag ${p.on?'':'off'}">${p.on?'销售中':'已下架'}</span></div><div class="product-controls"><label for="price-${p.id}">¥</label><input class="input" id="price-${p.id}" inputmode="decimal" aria-label="${esc(p.name)} ${esc(p.unit)} 价格" value="${p.price.toFixed(2)}"><button class="secondary" onclick="savePrice('${p.id}')">保存价格</button><button class="secondary" onclick="toggleProduct('${p.id}')">${p.on?'下架':'上架'}</button></div><div class="product-controls"><label for="stock-${p.id}">库存</label><input class="input" id="stock-${p.id}" inputmode="numeric" aria-label="${esc(p.name)} ${esc(p.unit)} 库存" placeholder="未填写" value="${p.stock===undefined?'':p.stock}"><button class="secondary" onclick="saveStock('${p.id}')">保存库存</button></div>${tierEditor(p)}<p class="form-error" id="price-error-${p.id}" role="status"></p></div>`).join(''):'<div class="empty">当前档口暂无商品</div>'}</div><p class="hint">已生成的订单保留原价。</p></main>`}else{content=storeSettings(settings[merchant])}
+ else if(page==='products'){const ownProducts=eligibleProducts();content=`<main class="main"><div class="section-card"><div class="section-heading"><div><h2>商品管理</h2><p>同种水果的零售价和箱价分开设置</p></div><button class="action" onclick="setPage('add-product')">新增商品</button></div></div><div class="section-card">${ownProducts.length?ownProducts.map(p=>`<div class="product-row"><div class="product-top"><div class="product-ident">${fruit15(p)}<div><div class="product-title">${esc(p.name)}</div><div class="product-meta">${esc(p.unit)}</div></div></div><span class="stock-tag ${p.on?'':'off'}">${p.on?'销售中':'已下架'}</span></div><div class="product-controls"><label for="price-${p.id}">¥</label><input class="input" id="price-${p.id}" inputmode="decimal" aria-label="${esc(p.name)} ${esc(p.unit)} 价格" value="${p.price.toFixed(2)}"><button class="secondary" onclick="savePrice('${p.id}')">保存价格</button><button class="secondary" onclick="toggleProduct('${p.id}')">${p.on?'下架':'上架'}</button></div><div class="product-controls"><label for="stock-${p.id}">库存</label><input class="input" id="stock-${p.id}" inputmode="numeric" aria-label="${esc(p.name)} ${esc(p.unit)} 库存" placeholder="未填写" value="${p.stock===undefined?'':p.stock}"><button class="secondary" onclick="saveStock('${p.id}')">保存库存</button></div>${tierEditor(p)}${specEditor15(p)}<p class="form-error" id="price-error-${p.id}" role="status"></p></div>`).join(''):'<div class="empty">当前档口暂无商品</div>'}</div><p class="hint">已生成的订单保留原价。</p></main>`}else{content=storeSettings(settings[merchant])}
 $('screen').innerHTML=`
  ${LQ.durable===false?'<div class="alert">浏览器未开放本地存储。更改只在本页有效，无法与其他页面同步。</div>':''}
  <header class="header">
@@ -683,13 +857,13 @@ $('screen').innerHTML=`
  <p class="disclosure">台州路桥水果批发市场 · 档口端<br>本机样例 · 未接入真实收款与配送</p>
  <nav class="nav" aria-label="商家导航">${[['home','工作台'],['orders','订单'],['products','商品'],['shop','店铺']].map(([id,name])=>`<button class="${(page==='order-detail'?'orders':page==='add-product'?'products':page)===id?'active':''}" onclick="setPage('${id}')">${icon(id)}<span>${name}</span></button>`).join('')}</nav>`
  const focusFilter=$('screen').querySelector?.('.filters .active');
- if(focusFilter)focusFilter.parentElement.scrollLeft=focusFilter.offsetLeft-30;
+ if(focusFilter)focusFilter.parentElement.scrollLeft=0;
 }
 document.addEventListener('click',e=>{const d=$('picker');if(d&&d.open&&!d.contains(e.target))d.open=false});
 if(!LQ){
  $('screen').innerHTML='<div class="empty"><b>数据暂未加载，请刷新重试</b><button class="action" onclick="location.reload()">刷新</button></div>'
 }else{
- pull();render();
+ pull();render();watchSlots15(()=>orders.filter(o=>o.merchantId===merchant));
  LQ.on(()=>{
   const prior=products;let values=captureInputs();const active=document.activeElement?.id;
   const scroll=$('screen').scrollTop;
@@ -697,10 +871,10 @@ if(!LQ){
   if(!orders.some(o=>o.merchantId===merchant&&o.street===street))street='all';
   let changed=false;
   values=values.filter(v=>{
-   const m=v.id.match(/^(stock|price|tier-\d)-(.+)$/);
+   const m=v.id.match(/^(stock|price|grade|pack|tier-\d)-(.+)$/);
    if(!m)return true;
    const past=prior.find(p=>p.id===m[2]),fresh=products.find(p=>p.id===m[2]);
-   const keep=m[1]==='stock'?past?.stock===fresh?.stock:past?.price===fresh?.price&&JSON.stringify(past?.tiers)===JSON.stringify(fresh?.tiers);
+   const keep=['grade','pack'].includes(m[1])?past?.[m[1]]===fresh?.[m[1]]:m[1]==='stock'?past?.stock===fresh?.stock:past?.price===fresh?.price&&JSON.stringify(past?.tiers)===JSON.stringify(fresh?.tiers);
    if(!keep)changed=true;return keep
   });
   feedback=changed?'该商品数据有更新，请按最新值重新填写。':'';
