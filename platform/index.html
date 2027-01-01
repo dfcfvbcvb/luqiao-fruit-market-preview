@@ -121,6 +121,78 @@ form .error:empty{min-height:0}
 input[aria-invalid=true]{border-color:#9b3b28;outline-color:#9b3b28}
 .nav button.active:before{top:0;left:50%}
 @media(max-width:355px){main .tabs .chip{font-size:12px}main .tabs{gap:4px}}
+/* Counter slips and account books share a paper surface and ink scale. */
+:root{--ink:#262923;--green:#234d40;--line:#ddd9cc;--paper:#faf8f1;--wash:#f2efe4;--muted:#656457;--warm:#a44b17;--orange:#ae5015;--foil17:#c57929;--edge17:clamp(13px,4.6vw,20px)}
+body{color:var(--ink);background:#e7e4da;font-variant-numeric:tabular-nums}
+.layout,.app{color:var(--ink);background-color:var(--paper)}
+.nav{background:#fffef9;color:var(--ink);border-top:1px solid #d3cebf;box-shadow:none}
+.nav button{color:#69675c}
+.nav button.active{color:var(--green)}
+.nav button.active:before{border-radius:0;background:var(--foil17);width:23px;height:2px}
+.nav button:active,.nav button.pressed16{background:#eeeadd}
+input,select,textarea{border-radius:3px}
+button:focus-visible,summary:focus-visible,.nav button:focus-visible{outline-color:var(--foil17)}
+
+.app .head{background:#fffef9;border-bottom:1px solid var(--line)}
+.app .head .brand{color:var(--green);letter-spacing:.05em}
+.app main{padding-inline:var(--edge17);padding-top:17px;background:var(--paper)}
+main h1{font-size:22px;letter-spacing:.03em;color:var(--ink);font-weight:680}
+main h2{font-size:17px;letter-spacing:.025em;color:var(--ink)}
+main .sub{color:var(--muted);font-size:13px}
+main .eyebrow{display:none}
+main .hero{border-radius:0;background:none;padding:16px 0 13px;border-top:1px solid #978e7c;margin-top:15px;color:var(--ink)}
+main .hero .waterside14{display:none}
+main .hero-top,main .hero p{color:var(--muted)}
+main .hero-top span:first-child{font-weight:560;color:#48493d;font-size:14px}
+main .hero-amount{font:650 35px/1.2 "Helvetica Neue",Arial,sans-serif;color:var(--ink);margin:3px 0 3px}
+main button.hero-amount:after{color:var(--green);margin-left:auto;font-size:23px}
+main button.hero-amount.pressed16,main button.hero-amount:active{color:var(--green);background:#ede9de}
+main .metrics{border-block:1px solid #ccc7b9;background:none;border-radius:0}
+main button.metric{color:var(--ink);padding:12px}
+main button.metric:first-child{padding-left:1px}
+main button.metric+button.metric{border-color:var(--line)}
+main .metric span{color:var(--muted)}
+main .metric.warn b{color:var(--warm)}
+main .metric span:after{color:var(--green)}
+main .monitor15,main .block{margin-top:20px}
+main .blockhead,.monitor15 .blockhead{margin-bottom:0;border-bottom:1px solid #cac4b5;padding:0 0 7px}
+main .blockhead:has(.link){padding:0}
+main .attention15,main .schedule15,main .focused15{background:none;border-radius:0;border-color:var(--line);padding-inline:0}
+main .attention15 b{color:var(--warm)}
+main .card{border:0;border-radius:0;background:transparent}
+main .card .stall{border-bottom:1px solid var(--line);background:transparent;text-align:left;padding:14px 0}
+main .stall-icon{display:none}
+main .stall-name,main .stall-info b{font-size:15px;font-weight:600}
+main .stall-info small,main .stall-value small{color:var(--muted)}
+main .stall-value b{color:var(--ink);font-size:17px;letter-spacing:.01em}
+main .stall.pressed16,main .stall:active,main button.metric.pressed16,main button.metric:active,main .attention15.pressed16,main .schedule15.pressed16,main .focused15.pressed16{background:#eeeadd}
+main .link,main .back,main .order-bottom .order-button{font-weight:560;color:var(--green)}
+main .order{border-bottom:1px dashed #b9b3a5;border-radius:0}
+main .order p,main .app .order p small{color:#625e54}
+main .order-bottom button.order-button{border:1px solid #c7c4b6;background:transparent;border-radius:4px;color:var(--green)}
+main .order-bottom button.order-button:active,main .order-bottom button.order-button.pressed16{background:#ede9de}
+main .tabs,main .claim-chips{gap:0;margin:0;padding:0}
+main .tabs:not(.claim-chips){border-top:1px solid #cbc5b6}
+main .tabs .chip,main .claim-chips .chip:not(.active){padding:6px 0;border:none;border-radius:0;background:transparent;color:#555549;border-bottom:1px solid var(--line);position:relative}
+main .tabs .chip small{font-size:12px;color:inherit}
+main .tabs .chip.active{background:#f1ebde;color:#29483a;font-weight:650}
+main .tabs .chip.active:after{content:"";height:2px;position:absolute;left:13%;right:13%;bottom:0;background:var(--foil17)}
+main .tabs .chip:active,main .tabs .chip.active:active,main .tabs .chip.pressed16,main .tabs .chip.active.pressed16{background:#e5e0d1;color:#2a4236}
+.app .notice,.app .claim-card,.app .slot15,.app .claim-shortcut{border-radius:2px;color:#555347;background:#f1eee3}
+.app .notice{padding:10px 12px;margin-block:15px;border-left:2px solid #c1b599}
+.app .input-wrap{background:#fffefb;border-radius:3px;border-color:#ccc8ba}
+.app .input-wrap:focus-within{border-color:var(--green)}
+.app .input-wrap input{background:transparent;color:var(--ink)}
+main button.save{border-radius:4px}
+main .result{background:transparent;padding:12px 0 6px;border-radius:0;border-top:1px solid #9a907f}
+main .result .total{border-color:#b6ae9e}
+main .summary-line{color:var(--muted)}
+main .tip,main .footnote{color:var(--muted)}
+@media(max-width:355px){
+ main button.metric{padding:11px 7px}
+ main .metric span{font-size:12px}
+ main .hero-amount{font-size:32px}
+}
 </style></head><body><div class="app"><header class="head"><div class="brand"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M15 10c-2.4-5.8-6.4-5.4-9-5.4.9 4.8 4 6.6 9 6.5 1.3-5 4.7-7 9-7-.5 4.2-3.4 7-8.4 7.5l-.5 2c7.9 0 12.5 4.7 12.5 9.1 0 4.3-4 6.3-12.5 6.3S2.5 27 2.5 22.7c0-4.5 4.7-9.1 12.1-9.1z"/><path fill="white" d="M7.1 23.6c1.8-3.4 4.6-5 8-5s6.2 1.6 8 5h-2.8c-1.4-1.7-3-2.5-5.2-2.5s-3.8.8-5.2 2.5z"/></svg><span>路桥果市</span></div><small>平台工作台</small></header><main id="main"></main><nav class="nav" aria-label="平台导航" id="nav"></nav></div>
 <script data-lq="v11">// Local sample store. No network requests, credentials or contacts.
 (function(){
