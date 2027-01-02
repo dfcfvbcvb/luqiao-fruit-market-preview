@@ -5,7 +5,7 @@
 <title>路桥果市 · 台州水果批发市场</title>
 <meta name="description" content="路桥档口选鲜果，家庭配送、走亲选礼和整箱采购。">
 <script>
-const fruitHome=new URL('./consumer/?v=luqiao21',location.href)
+const fruitHome=new URL('./consumer/?v=luqiao22',location.href)
 const entry=new URLSearchParams(location.search)
 if(entry.get('view')==='gift'){
  fruitHome.searchParams.set('view','gift')
@@ -17,8 +17,10 @@ if(['product','store'].includes(entry.get('view'))){
  if(entry.get('buy')==='bulk')fruitHome.searchParams.set('buy','bulk')
 }
 if(['club','business','select','market','categories','service'].includes(entry.get('view')))fruitHome.searchParams.set('view',entry.get('view'))
+if(['bulk','retail'].includes(entry.get('buy')))fruitHome.searchParams.set('buy',entry.get('buy'))
+if(entry.get('from')==='categories')fruitHome.searchParams.set('from','categories')
 location.replace(fruitHome.href)
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=./consumer/?v=luqiao21"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=./consumer/?v=luqiao22"></noscript>
 <style>body{margin:15vh auto;background:#fcfcfa;color:#173f36;text-align:center;font:16px/1.7 system-ui}a{color:inherit}</style>
-</head><body><a href="./consumer/?v=luqiao21">进入路桥果市</a></body></html>
+</head><body><a href="./consumer/?v=luqiao22">进入路桥果市</a></body></html>

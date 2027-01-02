@@ -548,7 +548,7 @@ button.action,.order .alerts button,.section-card button.action,.detail-actions 
 .gift15.business21 input{accent-color:var(--green)}
 @media(max-width:350px){.order .order-line b{font-size:16px}.order .order-line{gap:5px}}
 
-</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v21">// Local sample store. No network requests, credentials or contacts.
+</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v22">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
@@ -1041,7 +1041,8 @@ function picker19(){
 function fruit15(p,stall=merchant){
  const sku=p.image?p:products.find(v=>v.merchantId===stall&&(p.id?v.id===p.id:v.name===p.name))
  const key=String(sku?.kind||sku?.id||p.id||'').replace(/-bulk$/,'')
- const image=sku?.image||(/^p\d+$/.test(key)?'art/'+key+'-15.webp':'')
+ const img22={"p1": "art/p1-22.jpg", "p2": "art/p2-22.jpg", "p3": "art/p3-22.jpg", "p4": "art/p4-22.jpg", "p6": "art/p6-22.jpg", "p7": "art/p7-22.jpg", "p5": "art/p5-22.jpg", "p8": "art/p8-22.jpg", "box1": "art/box1-22.jpg", "box2": "art/box2-22.jpg", "box3": "art/box3-22.jpg", "box4": "art/box4-22.jpg", "box5": "art/box5-22.jpg", "box6": "art/box6-22.jpg", "box7": "art/box7-22.jpg", "box8": "art/box8-22.jpg", "box9": "art/box9-22.jpg", "box10": "art/box10-22.jpg", "box11": "art/box11-22.jpg", "box12": "art/box12-22.jpg", "box13": "art/box13-22.jpg", "box14": "art/box14-22.jpg", "box15": "art/box15-22.jpg", "box16": "art/box16-22.jpg", "box17": "art/box17-22.jpg", "box18": "art/box18-22.jpg", "box19": "art/box19-22.jpg", "box20": "art/box20-22.jpg", "box21": "art/box21-22.jpg", "box23": "art/box23-22.jpg", "box24": "art/box24-22.jpg", "box22": "art/box22-22.jpg", "p9": "art/f19-p9.jpg", "p10": "art/f19-p10.jpg", "p11": "art/f19-p11.jpg", "p12": "art/f19-p12.jpg", "p13": "art/f19-p13.jpg", "p14": "art/f19-p14.png", "p15": "art/f19-p15.jpg", "p16": "art/f19-p16.jpg", "p17": "art/f19-p17.jpg", "p18": "art/f19-p18.jpg", "p19": "art/f19-p19.jpg", "p20": "art/f19-p20.jpg", "p21": "art/f19-p21.jpg", "p22": "art/f19-p22.jpg", "p23": "art/f19-p23.jpg", "p24": "art/f19-p24.jpg", "style1": "art/style1-22.jpg", "style2": "art/style2-22.jpg", "style4": "art/style4-22.jpg", "style7": "art/style7-22.jpg", "style12": "art/style12-22.jpg"}
+ const image=(sku?.bulk&&img22['box'+key.slice(1)])||img22[key]||sku?.image||(/^p\d+$/.test(key)?'art/'+key+'-15.webp':'')
  return /^art\/[A-Za-z0-9_.-]+\.(?:webp|jpe?g|png)$/i.test(image)?`<img class="fruit15" loading="lazy" alt="" width="56" height="56" src="../consumer/${image}" onerror="this.hidden=true">`:''
 }
 function pull(){
