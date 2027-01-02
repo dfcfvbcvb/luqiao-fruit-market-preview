@@ -8,7 +8,7 @@
  if(!!document.querySelector('meta[name="lq-retail"]')){
   let mode=params.get('buy')
   if(!mode)try{mode=sessionStorage.getItem('lq12mode')}catch{}
-  const hero=route==='gift'?'style1':route==='club'?'style12':route==='business'?'style1':(route==='select'||(!route&&mode!=='bulk'))?'style2':''
+  const hero=route==='gift'?'':route==='club'?'style12':route==='business'?'style1':(route==='select'||(!route&&mode!=='bulk'))?'style2':''
   if(hero){
    const link=document.createElement('link')
    link.rel='preload';link.as='image';link.fetchPriority='high'
@@ -16,7 +16,7 @@
    document.head.appendChild(link)
   }
  }
- if(!['luqiao24','luqiao25'].includes(params.get('v'))||!('serviceWorker' in navigator)||!isSecureContext)return
+ if(!['luqiao24','luqiao25','luqiao26'].includes(params.get('v'))||!('serviceWorker' in navigator)||!isSecureContext)return
  window.addEventListener('load',()=>{
   const start=async()=>{
    try {
@@ -2716,6 +2716,86 @@ button:focus-visible,summary:focus-visible{outline:2px solid #9d6c37;outline-off
  #screen .find19 .findBox25:focus-within{outline:2px solid Highlight}
 }
 
+
+#screen .arrival26{display:block;width:100%;margin:10px 0 0;padding:8px 12px 0;border-radius:6px;background:#f1f7f3;color:#144a38;text-align:left}
+#screen .arrival26>div,#screen .arrival26.unavailable26{display:flex;align-items:baseline;justify-content:space-between;gap:2px 8px;flex-wrap:wrap}
+#screen .arrival26 b{font:620 15px/1.55 -apple-system,system-ui,sans-serif;letter-spacing:0}
+#screen .arrival26>div>span{font-size:12px;color:#455f52}
+#screen .arrival26 button{display:flex;align-items:center;gap:6px;width:100%;min-height:41px;color:#315445;font-size:13px;text-align:left}
+#screen .arrival26 button>svg:last-child{margin-left:auto}
+#screen .arrival26.unavailable26{padding:12px;color:#873719;background:#fff4ec;min-height:46px}
+#screen .arrival26.unavailable26 span{display:flex;align-items:center;gap:3px}
+#screen .arrival26+.peer19{border-top:0}
+#screen .detail18 h3.gap{margin:13px 0 7px}
+#screen .detail18 .qtyLine26{display:flex;align-items:center;justify-content:space-between;min-height:46px;flex-wrap:wrap}
+#screen .detail18 .qtyLine26 span{color:#254a38}
+#screen .item19 .costHint19.fee26{font-size:12px;color:#58695f;line-height:1.45;text-wrap:pretty}
+#screen .item19 .costHint19.fee26.more26{color:#8c451e}
+#screen .item19 .costHint19.fee26.same26{color:#116142}
+#screen .exchange26{display:flex;align-items:center;gap:2px;font-size:13px;min-height:44px;text-align:left;color:#0c5c41;font-weight:590}
+#screen #fieldError26{margin:0 0 9px;font-size:13px;color:#a33121}
+#screen #fields .field input[aria-invalid=true]{box-shadow:inset 0 -2px #b74620}
+#dialog .exchangePanel26 article small{display:block;color:#56635b}
+#dialog .exchangePanel26 article footer{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:9px;flex-wrap:wrap;color:#0d4f3c}
+#dialog .exchangePanel26 .primary{padding:0 15px;border-radius:6px;min-height:44px}
+#dialog .keep26{width:100%;border-top:1px solid #e3e8e5;min-height:48px}
+#dialog .zones.street26 button{min-width:0;min-height:56px;padding:7px 4px}
+#dialog .zones.street26 small{font-size:12px;color:#506056;margin-top:2px;line-height:1.45}
+@media(max-height:650px){
+ #screen[data-page=product] .focus-img,#screen[data-page=product] .focus-img .full14{max-height:31svh}
+ #screen .arrival26{margin-top:7px}
+ #screen .arrival26 button{font-size:12px}
+}
+
+
+#screen #fields .field{position:relative}
+#screen #fields .field input:focus{outline:0;box-shadow:inset 0 -2px #23624a}
+#screen #fields .field input[aria-invalid=true]:focus{box-shadow:inset 0 -2px #b74620}
+#screen #fields .field:focus-within span{color:#13513b}
+#screen #fields .field input{padding-inline:3px;border-radius:0}
+#screen #fields .field input::placeholder{color:#65746c;font-size:14px;opacity:1}
+#screen .letterpaper21 :is(input,textarea):focus-visible,#dialog #address21 input:focus-visible{outline:1px solid #296447;outline-offset:2px}
+#screen .exchange26{margin:5px 0 0;justify-content:center;text-align:center;background:#eff7f2;color:#084a34;padding:0 11px;border-radius:6px}
+#screen .cart-line .rowBody23 .holdQty26{font-weight:500;color:#5a6862;font-size:14px}
+#screen .qtyLine26{margin:0 0 2px}
+#screen .qtyLine26+.peer19{border-top:1px solid #eef0ef}
+#screen .arrival26+p{margin-top:5px}
+#bar .checkout.detailBar16 .primary>.qtyUnit26{font-size:14px;letter-spacing:0}
+#screen .focus-img button.full14 img.fruit:not([style*="background-image"]){background-color:white}
+@media(forced-colors:active){#screen #fields .field input:focus{outline:2px solid Highlight}}
+
+
+#screen .market18 .case22 .offer26{display:flex;flex-direction:column;align-items:center;flex:none}
+#screen .market18 .case22 .offer26 button.heroQuote19{justify-content:center;width:100%;font-size:13px;color:#235c46;margin-bottom:-5px}
+#dialog .repeat26{font-size:15px;padding:10px 2px 0;overflow-wrap:anywhere}
+#dialog .repeat26>p{margin:4px 0 11px;color:#55675f;font-size:14px}
+#dialog .repeat26 .change26{padding:12px 0;border-top:1px solid #e7ece8}
+#dialog .repeat26 .change26>div,#dialog .repeat26 .sum26{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#dialog .repeat26 strong{color:#14513e;white-space:nowrap}
+#dialog .repeat26 small{color:#607067;font-size:13px}
+#dialog .repeat26 .change26 p{font-size:14px;margin:6px 0 0;color:#324a3e}
+#dialog .repeat26 .change26 p.short26{color:#a04419}
+#dialog .repeat26 .sum26{border-top:1px solid #e7ece8;padding-top:8px}
+#dialog .repeat26 .sum26 b{font-size:21px;color:#124f3b}
+#dialog .repeat26 .decide23{margin-top:12px}
+
+
+
+#screen .gifts22 .nameGift26{display:flex;align-items:center;justify-content:space-between;gap:2px 6px;flex-wrap:wrap}
+#screen .gifts22 .nameGift26 span{font-size:12px;line-height:1.6;color:#76523a}
+#screen .market18 .gifts22 .giftRoute21{min-height:50px;border-top:1px solid #ece9e6}
+#screen .market18 .gifts22 .giftHelp15{padding-top:7px;color:#6e625b}
+#screen .market18 .gifts22 .giftHelp15 button{flex:none}
+#screen .business21 .termsGift26{font-size:13px;color:#67564b;line-height:1.6;margin:4px 0 6px}
+#dialog .switchGift26 p{line-height:1.75;margin:0 0 15px}
+#dialog .switchGift26 button{min-height:46px}
+@media(max-width:350px){
+ #screen .gifts22 .nameGift26 h2{font-size:18px}
+ #screen .gifts22 .nameGift26 span{font-size:11px}
+ #screen .market18 .gifts22 .giftRoute21 span{font-size:12px}
+}
+
+#screen .market18 .gifts22 .giftProduct22 button.full14{width:clamp(72px,23vw,100px);height:clamp(72px,23vw,100px)}
 </style><!--
 Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
 
@@ -2945,7 +3025,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 })()
 </script>
 </main><aside id="bar" aria-live="polite"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
-<script data-lq="v25">// Local sample store. No network requests, credentials or contacts.
+<script data-lq="v26">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
@@ -3245,7 +3325,7 @@ function switchBox22(i){
  $('pack22').innerHTML=gallery22()
 }
 function edition15(picked,pair){
- return `<div class="note22"><h2>${picked.name}</h2><p>${picked.why}${picked.key==='share'&&/^6\s*盒/.test(pair[0].bulk.unit)?' 约 ¥'+(rate(pair[0],'bulk',1)/6).toFixed(2)+'/盒。':''}</p></div>`
+ return `<div class="note22"><div class="nameGift26"><h2>${picked.name}</h2><span>${pair.length} 箱 · 原箱配送</span></div><p>${picked.why}${picked.key==='share'&&/^6\s*盒/.test(pair[0].bulk.unit)?' 约 ¥'+(rate(pair[0],'bulk',1)/6).toFixed(2)+'/盒。':''}</p></div>`
 }
 function wrap15(){
  const [url,name]=styles22[wrapIndex22]
@@ -3350,11 +3430,11 @@ function combine23(gs){
  return options.sort((a,b)=>b.save-a.save||a.changes.length-b.changes.length)[0]
 }
 function joinLine23(gs){
- if(undo23?.after===basketSeen23&&undo23.mode===mode&&undo23.zone===zone&&gs.length===1){
-  return `<div class="restore23"><span>已换至${gs[0].name} · 少付 ¥${money(undo23.save)}</span><button onclick="restore23()">撤销换店</button></div>`
+ if(undo23?.after===basketSeen23&&undo23.mode===mode&&undo23.zone===zone&&(undo23.label||gs.length===1)){
+  return `<div class="restore23"><span>${undo23.label||`已换至${gs[0].name} · 少付 ¥${money(undo23.save)}`}</span><button onclick="restore23()">撤销换店</button></div>`
  }
  const a=combine23(gs)
- if(!a)return (gs.length>1)?`<div class="route22">${icon('truck',16)}${gs.length} 家档口分别配送，运费按店计算</div>`:''
+ if(!a)return routeCount26(gs)
  return `<button class="together23" onclick="viewJoin23()" aria-label="查看一家送齐方案"><span><b>可由一家送齐 <strong>少付 ¥${money(a.save)}</strong></b><small>当前 ${gs.length} 家分送 · 换店需核对果品等级</small></span><em>看方案 ${arrow}</em></button>`
 }
 function viewJoin23(){
@@ -3448,7 +3528,7 @@ function restorePrefs(){
 function reset12(){
  if(!LQ.reset())return tip('未能重置，请检查浏览器存储')
  try{localStorage.removeItem('lq12zone');sessionStorage.removeItem('lq12mode')}catch{}
- location.href=location.pathname+'?v=luqiao25'
+ location.href=location.pathname+'?v=luqiao26'
 }
 function pickMode12(m){mode=m;render();$('screen').scrollTop=0}
 function cartSwitcher(){
@@ -3712,23 +3792,25 @@ function gift14(){
  const pair=picked.items.map(item),s=shop(pair[0].seller)
  const tabs=giftPlans13.map(k=>`<button type="button" aria-pressed="${picked.key===k.key}" onclick="giftTab14('${k.key}')">${k.who}</button>`).join('')
  const issue=s.open===false?'档口休息中':!covered(s)?'暂不送至'+streets[zone]:'当前组合暂时缺货'
- const top=`<section class="gifts13 gifts22"><div id="pack22">${gallery22()}</div>${giftFrom22?'':`<button class="giftRoute21" onclick="visit('business')">商务送礼 <span>贺卡落款 · 多地址分送 ${arrow}</span></button>`}<div class="giftTabs">${tabs}</div>
+ const top=`<section class="gifts13 gifts22"><div class="giftTabs">${tabs}</div>
  ${edition15(picked,pair)}`
  if(!q)return top+`<div class="noGift14"><b>${s.name} · ${issue}</b><p>${quotes.length?'你选的组合已保留。也可以看看能送到这里的水果。':'可以切换收货街道，再看看哪些档口能送。'}</p><div>${quotes.map(k=>`<button onclick="giftTab14('${k.plan.key}')">${k.plan.name} ${arrow}</button>`).join('')}</div></div></section>`
  const {plan,base,next,prev}=q
  return top+`<div class="giftList">${pair.map(x=>`<div class="giftProduct22">${image14(x)}<button class="giftItem" onclick="openProduct('${x.id}','bulk')"><span><b>${x.name}</b><small>${x.bulk.unit} × 1</small></span><b>¥${rate(x,'bulk',1).toFixed(2)}</b>${arrow}</button></div>`).join('')}
  <button class="giftStore" onclick="openSeller('${base.id}')">${icon('store',17)}${base.name}${arrow}<span>运费 ¥${money(base.feeCents)} · ${base.cutoff} 截单</span></button>
+ ${prev?`<p class="existing">本店已有 ${prev.items.reduce((n,i)=>n+i.qty,0)} 箱。加购后同址配送，贺卡和价格单设置适用于整单。${next.problem?'':'合计 ¥'+money(next.total)+'。'}</p>`:''}
+ ${next.problem?`<p class="warning">${next.problem}</p>`:''}
  ${cardLine15(base.id)}
- <div class="giftHelp15"><span>原箱配送，报价不含礼盒与装饰。</span><button class="light" onclick="wrap15()">礼盒参考 ${arrow}</button></div>
- ${prev?`<p class="existing">同店商品合送，嘱咐适用于整笔订单。${next.problem?'':'加选后该档口共 ¥'+money(next.total)+'。'}</p>`:''}
- ${next.problem?`<p class="warning">${next.problem}</p>`:''}</div></section>`
+ <button class="giftRoute21" onclick="routeGift26()">商务送礼 <span>同款多地址分送 · 可落款 ${arrow}</span></button>
+ <div class="giftHelp15"><span>下方为包装示意，不随商品配送</span><button class="light" onclick="wrap15()">礼盒参考 ${arrow}</button></div>
+ </div><div id="pack22">${gallery22()}</div></section>`
 }
 function giftFooter14(){
  const q=giftQuote13(giftPlans13.find(x=>x.key===giftPick13)||giftPlans13[0])
  if(!q||giftShown13!==q.key)return `<div class="checkout giftFoot"><b>当前组合暂不可选</b><button class="primary" onclick="pickArea()">切换街道</button></div>`
  const chosen=groups(q.added).filter(x=>!x.problem&&(!off.includes(x.id+'_bulk')||x.id===q.base.id))
  const count=chosen.length,combined=q.prev||count>1
- const label=q.next.problem?'当前组合 · 未达结算条件':combined?`加选后 · ${count} 家含运费`:'原箱合计 · 含运费'
+ const label=q.next.problem?'当前组合 · 未达结算条件':combined?`加选后 · ${count} 家含运费`:`${q.pair.length} 箱 · 含运费 ¥${money(q.base.feeCents)}`
  const value=q.next.problem?money(q.base.total):total(chosen)
  return `<div class="checkout giftFoot"><div><small>${label}</small><strong>${needsEstimate(chosen)?'约 ':''}¥${value}</strong></div><button class="primary toBag16" onclick="addGift13()" ${q.next.problem?'disabled':''}>${icon('fillBasket',22)}加入购物车</button></div>`
 }
@@ -4112,12 +4194,147 @@ function showDialog(title,body){
  d.showModal();d.scrollTop=0
 }
 function closeDialog(){$('dialog').close()}
-function pickArea(){
- showDialog('配送到哪里？',`<p class="muted">台州市 · 路桥区　按街道查看档口参考配送范围</p><div class="zones">${streets.map((t,i)=>{
- const number=sellers.filter(s=>s.open!==false&&s.zones.includes(i)).length
- return `<button aria-pressed="${i===zone}" onclick="chooseZone(${i})">${t}<small>${number?number+' 家档口':'暂无配送'}</small></button>`
- }).join('')}</div><p class="muted">当前按示例范围筛选，实际配送以商家确认为准。切换街道会保留购物车，需重新填写门牌。</p>`)
+
+// Do not count a paused, unchecked or out-of-area stall as a delivery.
+function routeCount26(gs){
+ const n=gs.filter(g=>g.checked).length
+ if(n>1)return `<div class="route22">${icon('truck',16)}${n} 家档口分别配送，运费按店计算</div>`
+ if(n===1&&gs.length>1)return `<div class="route22">${icon('truck',16)}仅结算已勾选的 1 家，其余留在购物车</div>`
+ return ''
 }
+function protect26(id){
+ return !!(storeNotes[id+mode]||orderDraft15.cards[id]||orderDraft15.omit[id]||mode==='bulk'&&(attached15[id]||coveredGifts[id]||wish14[id]||giftDraft15[id]))
+}
+function exchanges26(from){
+ const origin=item(from)
+ if(!origin||protect26(origin.seller)||covered(shop(origin.seller)))return []
+ const current=groups(),old=current.find(g=>g.id===origin.seller)
+ const line=old?.items.find(i=>i.id===from)
+ if(!line||!weight(line)||line.qty>999)return []
+ const existing=current.flatMap(g=>g.items).some(i=>i.id!==from&&item(i.id).kind===origin.kind)
+ if(existing)return []
+ const choices=[]
+ for(const g of goods){
+  if(g.kind!==origin.kind||g.name!==origin.name||!sale19(g)||protect26(g.seller))continue
+  const opt=g[mode],id=g.id
+  if(opt.unit!==line.unit||opt.stock<line.qty||weight({id,mode})!==weight(line))continue
+  const prior=current.find(t=>t.id===g.seller)
+  if(prior&&!prior.checked)continue
+  const after={...cart,[id+'_'+mode]:line.qty}
+  delete after[from+'_'+mode]
+  const next=groups(after,shop(g.seller))[0]
+  if(!next?.checked||unknownFreight(next))continue
+  const to=next.items.find(i=>i.id===id)
+  const active=[next,...current.filter(t=>t.checked&&t.id!==next.id)]
+  choices.push({from,line,old,id,after,next,to,active,extra:next.feeCents-(prior?.feeCents||0),combined:!!prior})
+ }
+ return choices.sort((a,b)=>Number(total(a.active))-Number(total(b.active)))
+}
+function exchangeLink26(i){
+ if(page!=='cart'||covered(shop(item(i.id).seller)))return ''
+ const a=exchanges26(i.id)
+ if(!a.length)return ''
+ return `<button class="exchange26" onclick="viewExchange26('${i.id}')">${a.length} 家可送同款 · 看换店方案 ${arrow}</button>`
+}
+function viewExchange26(from){
+ if(page!=='cart')return
+ const choices=exchanges26(from)
+ if(!choices.length){render();return tip('可送档口已变化，请重新核对')}
+ const {old,line:i}=choices[0],before=basketSeen23,where=zone,m=mode
+ showDialog('换到可配送的档口',`<section class="join23 exchangePanel26">
+ <h3>${i.name}　${i.unit} × ${i.qty}</h3>
+ <p>${old.name} · 单价 ¥${i.price.toFixed(2)}<br>${difference23(i)}<br>当前不可送至${streets[zone]}。</p>
+ ${choices.map(({id,next,to,active,combined,extra})=>`<article><b>${next.name}　单价 ¥${to.price.toFixed(2)}</b>
+ <small>${difference23(to)}${to.lot20?' · '+esc(to.lot20):''}</small>
+ <small>${eta23(next)} · 接单后确认</small>
+ <small>${combined?(extra?'同店运费增加 ¥'+money(extra):'同店合送，运费不变'):'该店运费 ¥'+money(next.feeCents)}</small>
+ <footer><b>${needsEstimate(active)?'预估':''}换后合计 ¥${total(active)}</b><button class="primary" data-swap26="${id}">确认换店</button></footer></article>`).join('')}
+ <p>请核对等级和果径。确认后会把原商品换成相同数量，其他商品不变。合计只计入已勾选档口。</p>
+ <button class="keep26" onclick="closeDialog()">保留原商品</button></section>`)
+ for(const button of $('dialog').querySelectorAll('[data-swap26]'))button.onclick=()=>{
+  if(page!=='cart'||where!==zone||m!==mode)return closeDialog()
+  const chosen=button.dataset.swap26,undo={cart:{...cart},mode,zone,pref:{...preference19},label:''}
+  const ok=LQ.update(db=>{
+   if(before!==cartKey23(db))return false
+   data(db)
+   const a=exchanges26(from).find(t=>t.id===chosen)
+   if(!a)return false
+   db.cart=a.after
+   undo.after=cartKey23(db);undo.label='已换至'+a.next.name+' · 数量不变'
+  })
+  closeDialog();data()
+  if(ok){
+   resetOrder15();preference19[frozen19(item(chosen),mode)]=chosen;undo23=undo
+  }else tip('库存、报价或购物车有变化，请重新核对')
+  render();$('screen').scrollTop=0
+ }
+}
+function forStreet26(g,i){return g.open!==false&&g.zones.includes(i)}
+function streetLabel26(i,selected){
+ if(selected.length){
+  const keep=selected.filter(g=>forStreet26(g,i))
+  return keep.length===0?'所选均不可送':keep.length<selected.length?keep.length+'/'+selected.length+' 家可送':(keep.length>1?'全部可送':'可配送')+' · '+(needsEstimate(keep)?'预估':'')+'运费 ¥'+Number(total(keep,'feeCents'))
+ }
+ if(page==='product'){
+  const s=shop(item(selectedProduct).seller)
+  return forStreet26(s,i)?'本店可送':'本店不可送'
+ }
+ const n=sellers.filter(s=>forStreet26(s,i)).length
+ return n?n+' 家档口':'暂无配送'
+}
+function pickArea(){
+ const selected=['cart','checkout'].includes(page)?payable():[]
+ const note=selected.length?'按已勾选的 '+selected.length+' 家档口核算，未勾选商品不计入运费。':page==='product'?item(selectedProduct).name+' · '+shop(item(selectedProduct).seller).name:'台州市 · 路桥区　按街道查看档口参考配送范围'
+ showDialog('配送到哪里？',`<p class="muted">${note}</p><div class="zones street26">${streets.map((t,i)=>`<button aria-pressed="${i===zone}" onclick="chooseZone(${i})">${t}<small>${streetLabel26(i,selected)}</small></button>`).join('')}</div><p class="muted">切换后保留购物车，门牌需重新填写。配送范围以档口确认为准。</p>`)
+}
+function chooseZone(i,confirmed=false){
+ if(i===zone)return closeDialog()
+ if(!streets[i])return
+ const checking=page==='checkout'
+ if(checking&&cartKey23(LQ.read())!==basketSeen23){
+  closeDialog();data();go('cart');return tip('购物车已变化，请核对后再换街道')
+ }
+ const chosen=payable(),lost=chosen.filter(g=>!forStreet26(g,i))
+ if(checking&&lost.length&&!confirmed){
+  closeDialog()
+  const keep=chosen.filter(g=>forStreet26(g,i))
+  showDialog(keep.length?'部分商品无法配送':'所选商品暂时送不到',`<section class="correct23">
+   <b>换到${streets[i]}后，以下商品暂时送不到</b>
+   ${lost.map(g=>`<p>${g.name} · ${g.items.map(t=>t.name+' × '+t.qty).join('、')}</p>`).join('')}
+   <p>${keep.length?'其余 '+keep.length+' 家'+(needsEstimate(keep)?'预估':'')+'含运费 ¥'+total(keep)+'。':''}商品会留在购物车。切换后需重新核对门牌和预约。</p>
+   <div class="decide23"><button onclick="closeDialog()">保留原街道</button><button id="move26" class="primary" onclick="chooseZone(${i},true)">切换并核对</button></div></section>`)
+  return
+ }
+ closeDialog()
+ const oldZone=zone,oldAddr=address
+ const other=otherMode(),otherActive=groups(cart,null,other).filter(g=>g.checked&&forStreet26(g,i))
+ const otherKinds=new Set(otherActive.flatMap(g=>g.items.map(t=>item(t.id).kind)))
+ const keys=new Set(chosen.map(g=>g.id))
+ const heldKinds=new Set(chosen.filter(g=>forStreet26(g,i)).flatMap(g=>g.items.map(t=>item(t.id).kind)))
+ zone=i;address='';seller='all';error='';lastRail19=0
+ if(category==='已选档口')category='全部'
+ const added=payable().filter(g=>!keys.has(g.id)&&(checking||g.items.some(t=>heldKinds.has(item(t.id).kind))))
+ const retain=checking&&!lost.length&&chosen.length>0
+ if(retain)orderDraft15.key=signature(chosen)
+ const extra=otherKinds.size?groups(cart,null,other).filter(g=>g.checked&&!forStreet26(g,oldZone)&&g.items.some(t=>otherKinds.has(item(t.id).kind))):[]
+ if(added.length||extra.length){
+  off.push(...added.map(g=>g.id+'_'+mode),...extra.map(g=>g.id+'_'+other))
+  if(!persist()){zone=oldZone;address=oldAddr;data();go('cart');return tip('购物车有变化，请重新选择街道')}
+ }
+ if(checking){
+  if(!retain){go('cart');return tip('街道已更改，请重新核对配送')}
+  const sel=payable()
+  snapshot=signature(sel)
+  if(!hasSlot15(sel,orderDraft15.slot))return invalidSlot15()
+  render();$('screen').scrollTop=0
+  return tip(added.length?'新增可送档口未勾选，请补充门牌':orderDraft15.slot?'预约已保留，请补充新门牌':'请补充新街道的门牌')
+ }
+ render();if(['categories','market','search'].includes(page))$('screen').scrollTop=0
+ const n=sellers.filter(covered).length
+ tip(added.length||extra.length?'同款已在购物车，恢复配送的档口未自动勾选':streets[i]+' · '+(n?n+' 家档口在范围内':'暂无配送'))
+}
+
+
 function locate(){return `<button class="locate" onclick="pickArea()" aria-label="选择配送街道，当前${streets[zone]}">${icon('pin',17)}<span>送至</span>${streets[zone]}${icon('down',15)}</button>`}
 function subhead(title,right='',act='backScreen()'){return `<header class="sub"><button aria-label="返回" onclick="${act}">${icon('back',22)}</button><h2>${title}</h2>${right}</header>`}
 function spec(g,m){return [g[m].unit.replaceAll(' ',''),average(g,m)].filter(Boolean).join(' · ')}
@@ -4238,7 +4455,7 @@ function productList(chosen=seller,storeOnly=false){
  return showOffers19(rows)
 }
 function showOffers19(rows){
- const groups=offerMap19(rows),byKey=new Map(),ids=cartShops19(),ctx=sort19==='total'?context23():null
+ const groups=offerMap19(rows),byKey=new Map(),ids=cartShops19(),ctx=context23()
  for(const g of goods){
   if(!sale19(g))continue
   if(!byKey.has(g.kind))byKey.set(g.kind,[])
@@ -4267,11 +4484,12 @@ function tile19(g,all,active,ids,ctx){
  const s=shop(g.seller),p=g[mode],n=selected(g),other=all.filter(x=>x.id!==g.id&&selected(x)).length
  const multi=all.length>1
  const now=ctx?.by.get(g.seller)
- const cost=ctx&&active?n&&now?now.problem||(now.items.length===1?n+' '+p.unit.split('/').pop().trim()+'合计':'本店合计')+(unknownFreight(now)?'约':'')+' ¥'+money(now.total):costHint23(g,ctx):''
+ const note26=active&&!n&&mode==='retail'&&sort19!=='total'?feeHint26(g,ctx):''
+ const cost=sort19==='total'&&active?n&&now?now.problem||(now.items.length===1?n+' '+p.unit.split('/').pop().trim()+'合计':'本店合计')+(unknownFreight(now)?'约':'')+' ¥'+money(now.total):costHint23(g,ctx):''
  return `<article id="product-${g.id}" class="product item19 ${n?'picked19':''}" data-kind="${g.kind}">
  <button class="picture" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${photo(g)}<span class="copy19"><b>${g.name}</b><small>${p.unit}${mode==='bulk'&&p.tiers?.length?' · 有阶梯价':''}</small></span></button>
- <button class="source19" onclick="openSeller('${s.id}')">${icon('store',14)}<span>${s.name}</span>${ids.has(s.id)&&!n?'<em>可合送</em>':icon('next',12)}</button>
- ${cost?`<small class="costHint19">${cost}</small>`:''}
+ <button class="source19" onclick="openSeller('${s.id}')">${icon('store',14)}<span>${s.name}</span>${ids.has(s.id)&&!n&&!note26?'<em>可合送</em>':icon('next',12)}</button>
+ ${cost?`<small class="costHint19">${cost}</small>`:note26?`<small class="costHint19 fee26 ${ctx.has&&!now?'more26':now?.checked?'same26':''}">${note26}</small>`:''}
  <div class="buy19">${currency(rate(g,mode,n))}${active||n?stepper(g):'<small>已售罄</small>'}</div>
  <div class="compare19">${multi?`<button class="compareBtn19" onclick="compare19('${g.id}')">${all.length}家比价${icon('next',12)}</button>`:`<small>${s.code}</small>`}${other?`<span>另有 ${other} 家已选</span>`:''}</div>
  </article>`
@@ -4395,7 +4613,11 @@ function takeQuote19(id){
  if(page==='home'&&mode==='retail')heroPick13=id
  if(page==='categories'||page==='search')sort19='normal'
  if(page==='categories'&&seller!=='all'&&seller!==x.seller)seller='all'
+ const before26=selected(x,mode)
  change(id,mode,q)
+ if(page==='home'&&mode==='bulk'&&x.seller!==bulkShop&&selected(x,mode)===before26+q){
+  tip(shop(x.seller).name+' · 已加购 '+q+x.bulk.unit.split('/').pop().trim()+'，当前仍在看'+shop(bulkShop).name)
+ }
  if(page==='categories'||page==='search'){
   const el=document.querySelector(`.item19[data-kind="${x.kind}"]`)
   if(!el||el.id!=='product-'+x.id)tip(shop(x.seller).name+' · 已加购 '+q+x[mode].unit.split('/').pop().trim())
@@ -4543,14 +4765,15 @@ function store(){
 function detail(){
  const p=item(selectedProduct),s=shop(p.seller),ok=covered(s),added=cart[p.id+'_'+mode]||0
  return `${subhead('商品详情',locate())}
- <div class="focus-img">${realFruitImages[p.id]?image14(p):photo(p)}</div>${mode==='bulk'?`<p class="caseHint22">${packPhoto22(p)?'装箱与果品照片供参考':'果品照片仅供参考'} · 具体包装与数量以档口确认为准</p>`:''}
+ <div class="focus-img">${realFruitImages[p.id]?detailPic26(p):photo(p)}</div>${mode==='bulk'?`<p class="caseHint22">${packPhoto22(p)?'装箱与果品照片供参考':'果品照片仅供参考'} · 具体包装与数量以档口确认为准</p>`:''}
  <div class="inner"><div class="panel detail18"><div class="btw"><h2>${p.name}</h2>${currency(rate(p))}</div>
  <p>${p.desc.split(' · ')[0]}${p.origin&&!p[mode].origin20?'　·　'+p.origin:''}</p>
+ ${arrival26(p)}${added?`<div class="qtyLine26"><span>购买数量</span>${stepper(p)}</div>`:''}
  ${alternatives19(p)}<h3 class="gap">选择规格</h3><div class="spec-choices">
  ${['retail','bulk'].filter(m=>p[m]?.on||m===mode).map(m=>`<button aria-pressed="${m===mode}" onclick="chooseMode('${m}')"><span class="choice17"><b>${m==='retail'?'家庭买果':'整箱采购'}</b><span>${p[m].unit}</span></span><strong>¥${rate(p,m).toFixed(2)}<small>${average(p,m)}</small></strong></button>`).join('')}</div>
  ${spec20(p)}<p class="muted">库存 ${p[mode].stock} ${p[mode].unit.split('/').pop()} · ${s.cutoff} 截单${s.min?' · ¥'+s.min+' 起送':''}</p>
  ${mode==='bulk'?tier(p,added)+'<p class="muted">采购前请与档口核对果径、等级、净重和包装费。</p>':''}${p.tip?`<div class="advice">${p.tip}</div>`:''}
- ${added?`<div class="btw"><span>这款规格已选 ${added} 件</span>${stepper(p)}</div>`:''}</div>
+ </div>
  ${deliveryPanel20(p)}
  ${mode==='retail'&&enabled(p,mode)&&ok?`<button class="homePlan15 addToFamily15" onclick="startClub15('${p.id}')"><span><b>${circle15?.list[p.id]?'已在家庭果单':'加入家庭果单'}</b><small>按周提醒，手动确认后再下单</small></span>${arrow}</button>`:''}
  </div>`
@@ -4559,7 +4782,7 @@ function line(i,editable=false,orderId="",idx=0){
  return `<div class="cart-line"><button class="order-thumb" aria-label="查看${i.name}" onclick="openProduct('${i.id}','${i.mode}')">${photo(item(i.id),i.mode)}</button>
  <div class="rowBody23"><div class="rowName23"><button class="title" onclick="openProduct('${i.id}','${i.mode}')">${i.name}</button>${editable?`<button class="remove23" aria-label="移除${i.name}" onclick="fixRow23('${i.id}',0)">移除</button>`:''}</div><small class="${i.invalid?'issue23':''}">${editable?'':i.mode==='bulk'?'整箱 · ':'零售 · '}${i.unit}${i.invalid?" · "+i.invalid:""}</small>${editable?i.grade||i.pack||i.size20||i.lot20?`<button class="lot22" onclick="lot22('${i.id}','${i.mode}')">${[i.grade,i.size20].filter(Boolean).map(esc).join(' · ')||'规格与批次'} ${icon('next',12)}</button>`:'':i.grade||i.pack||i.size20?`<small class="packMeta15">${i.sample20?'样例 · ':''}${[i.grade,i.size20,i.pack].filter(Boolean).map(esc).join(' · ')}</small>`:''}
  ${editable?'':orderId&&lotFields20.some(k=>i[k])?`<button class="lotLink20" onclick="historicLot20('${orderId}',${idx})">下单批次 ${esc(i.lot20||'详情')} ${arrow}</button>`:i.lot20?`<small>批次 ${esc(i.lot20)}</small>`:''}
- <div class="btw">${editable?currency(i.price):`<b>¥${i.price.toFixed(2)}</b>`}${editable?i.invalid?problem23(i):stepper(item(i.id),i.mode,true):`<small>× ${i.qty}</small><b>¥${money(Math.round(i.price*100)*i.qty)}</b>`}</div></div></div>`
+ <div class="btw">${editable?currency(i.price):`<b>¥${i.price.toFixed(2)}</b>`}${editable?!covered(shop(item(i.id).seller))?`<span class="holdQty26">× ${i.qty}</span>`:i.invalid?problem23(i):stepper(item(i.id),i.mode,true):`<small>× ${i.qty}</small><b>¥${money(Math.round(i.price*100)*i.qty)}</b>`}</div>${editable?exchangeLink26(i):''}</div></div>`
 }
 function summary(gs){
  return `<div class="panel"><div class="sum"><span>商品合计</span><span>¥${total(gs,'goodsTotal')}</span></div>
@@ -4574,16 +4797,73 @@ function addressForm(){
  return `<section class="panel" id="fields"><div class="btw"><h3>收货信息</h3><button class="light" onclick="fillExample()">填入示例信息</button></div>
  <small>仅限本机体验，请用示例信息，勿填写真实个人资料。</small>
  <div class="btw zone-row"><b>台州市 · 路桥区</b>${locate()}</div>
- <label class="field"><span>门牌</span><input autocomplete="off" placeholder="小区、楼栋或门店地址" aria-label="详细收货地址" maxlength="80" value="${esc(address)}" oninput="address=this.value"></label>
- <label class="field"><span>收货人</span><input autocomplete="off" placeholder="姓名或称呼" aria-label="收货人姓名" maxlength="25" value="${esc(recipient)}" oninput="recipient=this.value"></label>
- <label class="field"><span>手机</span><input autocomplete="off" aria-label="手机号码" placeholder="11位手机号" inputmode="numeric" maxlength="11" value="${esc(phone)}" oninput="phone=this.value"></label>
- ${error?`<p class="warning" role="alert">${error}</p>`:''}</section>`
+ <label class="field"><span>门牌</span><input autocomplete="off" placeholder="小区、楼栋或门店地址" aria-label="详细收货地址" maxlength="80" value="${esc(address)}" oninput="address=this.value;hideError26(this)"></label>
+ <label class="field"><span>收货人</span><input autocomplete="off" placeholder="姓名或称呼" aria-label="收货人姓名" maxlength="25" value="${esc(recipient)}" oninput="recipient=this.value;hideError26(this)"></label>
+ <label class="field"><span>手机</span><input autocomplete="off" aria-label="手机号码" placeholder="11位手机号" inputmode="numeric" maxlength="11" value="${esc(phone)}" oninput="phone=this.value;hideError26(this)"></label>
+ ${error?`<p class="warning" role="alert" id="fieldError26">${error}</p>`:''}</section>`
+}
+// These are the same integer-cent quotes that drive the cart and seller comparison.
+function arrival26(p){
+ const s=shop(p.seller),v=p[mode],n=selected(p),ctx=context23()
+ if(!covered(s))return `<button class="arrival26 unavailable26" onclick="pickArea()"><b>${deliveryText20(s)}</b><span>切换街道 ${arrow}</span></button>`
+ if(!enabled(p,mode)||n>v.stock)return `<div class="arrival26 unavailable26"><b>${!v.on?'该规格已下架':v.stock?'仅剩 '+v.stock+' '+v.unit.split('/').pop().trim():'该规格暂时售罄'}</b></div>`
+ const a=n?null:quote19(p,mode,1,ctx),current=ctx.by.get(s.id)
+ const problem=n?current?.problem:a.problem
+ const unit=v.unit.split('/').pop().trim(),one='1 '+unit
+ const many=[...ctx.by.values()].some(x=>x.checked&&x.items.some(i=>i.id!==p.id))
+ const label=n?(many?'已选商品合计':'已选 '+n+' '+unit):ctx.has?'加 '+one+' 后合计':'买 '+one+' 到手'
+ const price=n?ctx.amount:a.full,est=n?ctx.unknown:a.estimate
+ const amount=problem?problem:n&&!current.checked?'本店暂未勾选':(est?'预估':'')+label+' ¥'+money(price)
+ const fee=problem||n&&!current.checked?'':est?'运费待确认':n?'含运费 ¥'+money(ctx.fees):a.revives?'会同时勾选本店原商品':a.combined?!a.extraFee?'同店合送，运费不变':'运费增加 ¥'+money(a.extraFee):ctx.has?'含新档口运费 ¥'+money(a.extraFee):'含运费 ¥'+money(a.fee)
+ return `<section class="arrival26"><div aria-live="polite"><b>${amount}</b>${fee?`<span>${fee}</span>`:''}</div>
+ <button onclick="pickArea()">${icon('truck',16)}<span>${streets[zone]} · ${eta23(s)}</span>${arrow}</button></section>`
+}
+function feeHint26(p,ctx){
+ const a=quote19(p,mode,1,ctx)
+ if(a.problem)return a.problem
+ if(a.estimate)return '运费待确认'
+ if(a.revives)return '将一并勾选本店商品'
+ if(!ctx.has)return '含运费 ¥'+money(a.full)
+ return a.combined?!a.extraFee?'同店合送，运费不变':'运费增加 ¥'+money(a.extraFee):'分开配送 · 另收 ¥'+money(a.extraFee)
+}
+function fieldProblem26(){
+ if(address.trim().length<4)return ['详细收货地址','请补充小区、楼栋或门店等详细地址']
+ if(streets.some((s,i)=>i!==zone&&address.includes(s)))return ['详细收货地址','地址与所选街道不一致，请核对']
+ if(!recipient.trim())return ['收货人姓名','请填写收货人']
+ if(!/^1[0-9]{10}$/.test(phone.trim()))return ['手机号码','请填写11位手机号码']
+}
+function hideError26(input){
+ if(!input.hasAttribute('aria-invalid'))return
+ error='';input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby')
+ $('fieldError26')?.remove()
 }
 function validate(){
- error=!recipient.trim()?'请填写收货人':!/^1[0-9]{10}$/.test(phone.trim())?'请填写11位手机号码':address.trim().length<4?'请补充小区、楼栋或门店等详细地址':streets.some((s,i)=>i!==zone&&address.includes(s))?'地址与所选街道不一致，请核对':''
- if(error){render();if($('fields'))$('fields').scrollIntoView({block:'center'});return false}
- return true
+ const issue=fieldProblem26()
+ error=issue?issue[1]:''
+ if(!issue)return true
+ render()
+ const field=$('fields')?.querySelector('input[aria-label="'+issue[0]+'"]')
+ if(field){
+  field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby','fieldError26')
+  field.closest('label').after($('fieldError26'))
+  field.focus({preventScroll:true})
+  field.closest('label').scrollIntoView({block:'center'})
+ }
+ return false
 }
+// The image already seen in the list fills the detail area while its larger version loads.
+const thumbs26=new Set()
+document.addEventListener('load',e=>{
+ const im=e.target
+ if(im.tagName==='IMG'&&im.classList.contains('fruit')&&im.naturalWidth)thumbs26.add(im.getAttribute('src'))
+},true)
+function detailPic26(p){
+ const url=fast24(kindPhoto22(p))
+ const under=thumbs26.has(url)&&url!==fast24(kindPhoto22(p),true)?`style="background-image:url('${url}');background-size:contain;background-repeat:no-repeat;background-position:center" onload="this.style.removeProperty('background-image')"`:''
+ return image14(p).replace('fetchpriority="high"',under+' fetchpriority="high"')
+}
+
+
 function addressPage(){return `${subhead('收货信息')}<div class="inner">${addressForm()}<button class="primary wide" onclick="saveAddress()">保存收货信息</button></div>`}
 function saveAddress(){if(validate()){restorePoint=null;go('mine');tip('本页已保存收货信息')}}
 function mine(){
@@ -4636,21 +4916,6 @@ function orderDetail(){
 function chooseMode(m){
  mode=m;render()
  if(['home','categories','store','search'].includes(page))$('screen').scrollTop=0
-}
-function chooseZone(i){
- closeDialog()
- if(i===zone)return
- const picked20=page==='checkout'?new Set(payable().map(g=>g.id)):null
- zone=i;address='';seller='all';error='';lastRail19=0;if(category==='已选档口')category='全部'
- if(picked20){
-  const added=payable().filter(g=>!picked20.has(g.id))
-  if(added.length){off.push(...added.map(g=>g.id+'_'+mode));persist()}
-  go('cart')
-  return tip(added.length?'新增可送档口未勾选，请核对购物车':'街道已更改，请重新核对配送')
- }
- else {render();if(['categories','market','search'].includes(page))$('screen').scrollTop=0}
- const n=sellers.filter(covered).length
- tip(streets[i]+' · '+(n?n+' 家档口在范围内':'暂无配送'))
 }
 
 function average(g,m,q=selected(g,m)){
@@ -4841,7 +5106,7 @@ function wholesale(){
  <p class="cartonNote22">装箱与果品照片供参考，价格按标注的箱规计算。</p>${list.filter(g=>g.seller===bulkShop).map(g=>{
  const q=selected(g),p=g.bulk
  return `<article id="product-${g.id}" class="case case22"><div class="caseinfo">
- <button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${thumb(g)}</button><div class="otherinfo">
+ <div class="offer26"><button class="otherphoto" aria-label="查看${g.name}详情" onclick="openProduct('${g.id}')">${thumb(g)}</button>${compareLink19(g)}</div><div class="otherinfo">
  <button class="casename" onclick="openProduct('${g.id}')">${g.name}<small>${p.unit}${average(g,'bulk')?' · '+average(g,'bulk'):''} · 余${p.stock}${p.unit.split('/').pop().trim()}</small></button>
  ${p.grade||p.pack?`<small class="packMeta15">${[p.grade,p.pack].filter(Boolean).map(esc).join(' · ')}</small>`:''}<div class="otherprice">${currency(rate(g))}${stepper(g)}</div></div></div>${tier(g,q)}</article>`
  }).join('')}</div>`
@@ -4970,7 +5235,7 @@ function groupHtml(g,editable=true){
  return `<div class="panel" id="basket-${g.id}"><div class="btw">
  <div class="row">${editable?`<button class="selectShop" role="checkbox" aria-label="选择${g.name}结算" aria-checked="${g.checked}" ${g.problem?'disabled':''} onclick="toggleGroup('${g.id}')"><span>${g.checked?icon('check',15):''}</span></button>`:''}
  <button class="row store-btn" onclick="openSeller('${g.id}')"><h3>${g.name}</h3>${arrow}</button></div>
- ${editable?`<button class="light" onclick="${covered(g)?`openSeller('${g.id}')`:`removeGroup('${g.id}')`}">${covered(g)?'同店再挑':'移除该档口'}</button>`:'<small>独立配送</small>'}</div>
+ ${editable?`<button class="light" onclick="${covered(g)?`openSeller('${g.id}')`:'pickArea()'}">${covered(g)?'同店再挑':'改送其他街道'}</button>`:'<small>独立配送</small>'}</div>
  ${g.problem?`<div class="alert">${g.problem}，保留在购物车</div>`:''}
  ${editable&&covered(g)?`<div class="cartTime20">${icon('truck',16)}${eta23(g)} · 接单后确认</div>`:''}
  ${g.items.map(i=>line(i,editable)).join('')}
@@ -5053,7 +5318,7 @@ function bottom(gs,n){
   const saved=fav13.includes(p.id)
   return `<div class="checkout child detailBar16"><button class="utility16" data-save16="${p.id}" aria-pressed="${saved}" aria-label="${saved?'取消收藏':'收藏'}${p.name}" onclick="saveFruit13('${p.id}')">${heart13(saved)}<span>${saved?'已收藏':'收藏'}</span></button>
    <button class="goto-cart utility16" onclick="go('cart')">${icon('cart',22)}<span>购物车</span>${allCount()?`<b class="badge">${allCount()>99?'99+':allCount()}</b>`:''}</button>
-   <button class="primary" ${!avail||ok&&full?'disabled':''} onclick="${handler}">${avail&&ok&&!full&&mode==='retail'?icon('fillBasket',21):''}${action}${avail&&ok&&!full&&mode==='retail'?`<span>¥${rate(p,mode,already+1).toFixed(2)}</span>`:''}</button></div>`
+   <button class="primary" ${!avail||ok&&full?'disabled':''} onclick="${handler}">${avail&&ok&&!full&&mode==='retail'?icon('fillBasket',21):''}${action}${avail&&ok&&!full&&mode==='retail'?`<span class="qtyUnit26">${already?'':'· 1 '+unit}</span>`:''}</button></div>`
  }
  if(!n||!['home','categories','store','guide','select','search','cart','checkout'].includes(page))return ''
  return cartSum22(gs,n)
@@ -5080,11 +5345,62 @@ function cancelOrder(id){
  })
  data();render();tip(ok?'仅此档口订单已取消，库存已退回':'状态已变化，请核对订单')
 }
+
+// A repeat order is a request for the old specification, not consent to a new quote.
+function checkRepeat26(o){
+ const s=shop(o.merchantId),next={...cart},rows=[]
+ const before=groups(cart,s,'bulk')[0]
+ const gift=o.omitPrice||o.giftCard||o.source21==='business'
+ let changed=!!before,partial=false,added=0
+ for(const i of o.items){
+  const g=item(i.id),k=i.id+'_bulk',p=g?.seller===s.id?g.bulk:null
+  const prior=next[k]||0,room=p?.on?Math.max(0,Math.min(999,p.stock)-prior):0
+  const n=Math.min(i.qty,room)
+  const qty=prior+n,unit=i.unit.split('/').pop().trim()
+  if(n)next[k]=qty
+  added+=n
+  if(n<i.qty)partial=true
+  const price=n?rate(g,'bulk',qty):null
+  const changes=[]
+  if(!n)changes.push(!p?.on?'已下架':p.stock===0?'暂时缺货':'购物车已达可购上限')
+  else {
+   if(n<i.qty)changes.push('原单 '+i.qty+' '+unit+'，本次仅能加 '+n+' '+p.unit.split('/').pop().trim())
+   if(prior)changes.push('车内已有 '+prior+'，加购后共 '+qty+' '+p.unit.split('/').pop().trim())
+   for(const [field,title] of [['unit','箱规'],['grade','等级'],['size20','果径'],['pack','包装'],['origin20','产地'],['lot20','批次'],['arrived20','到货日']]){
+    if((i[field]||'')!==(p[field]||'')){
+     const fmt=x=>x?(field==='unit'?x:esc(x)):'未登记'
+     changes.push(title+'　'+fmt(i[field])+' → '+fmt(p[field]))
+    }
+   }
+   if(Math.round(price*100)!==Math.round(i.price*100))changes.push('单价　¥'+i.price.toFixed(2)+' → ¥'+price.toFixed(2))
+  }
+  changed=changed||!!changes.length
+  rows.push(`<div class="change26"><div><b>${i.name}</b><strong>${n?'¥'+price.toFixed(2)+' × '+n:'不加入'}</strong></div><small>${i.unit} · 原购 ${i.qty} ${unit}</small>${changes.map((v,j)=>`<p class="${j===0&&n<i.qty?'short26':''}">${v}</p>`).join('')}</div>`)
+ }
+ const group=groups(next,s,'bulk')[0]
+ if(!changed&&group&&!group.problem&&Number(o.deliveryFee)===group.feeCents/100&&!!o.estimate===unknownFreight(group))return false
+ const ok=added&&!(gift&&partial)
+ const info=!added?'原单商品暂时无法加购。':!ok?'送礼组合有缺货，请重新选礼，避免少送。':before?'合计包含购物车里该档口的已有商品。':partial?'只加入下方可购数量，确认后仍可调整。':'请核对本次报价和规格。'
+ const total26=ok?`<div class="sum26"><span>本店${unknownFreight(group)?'预估':''}合计</span><b>¥${money(group.total)}</b></div><small>含运费 ¥${money(group.feeCents)}${group.problem?' · '+group.problem:''}</small>`:''
+ const guard=basketSeen23,theZone=zone
+ showDialog('核对复购清单',`<section class="repeat26"><b>${s.name} · ${streets[zone]}</b><p>${info}</p>${rows.join('')}${total26}
+ <div class="decide23"><button onclick="closeDialog()">暂不加购</button><button id="repeat26" class="primary">${ok?(partial?'仅加可购商品':'确认加购'):(gift?'重新选礼':'查看其他档口')}</button></div></section>`)
+ $('repeat26').onclick=()=>{
+  closeDialog()
+  if(!ok)return gift?switch13('gift'):(mode='bulk',gotoCategory('全部'))
+  if(zone!==theZone||guard!==cartKey23(LQ.read())){data();render();return tip('库存或报价有变化，请重新核对复购清单')}
+  mode='bulk';cart=next;off=off.filter(x=>x!==s.id+'_bulk')
+  const repeat=o.omitPrice?s.id:''
+  if(persist(repeat)){if(repeat)wish14[s.id]=true;go('cart');tip(partial?'已按可购数量加入，请核对清单':'已按本次报价加入购物车')}
+ }
+ return true
+}
 function reorder(id){
  const o=orders.find(x=>x.id===id)
  if(!o)return
  if(shop(o.merchantId).open===false)return tip('档口休息中，请稍后再试')
  if(!covered(shop(o.merchantId)))return pickArea()
+ if(o.bulk&&o.items.every(i=>i.mode==='bulk')&&checkRepeat26(o))return
  if(o.items.some(i=>item(i.id)?.seller!==o.merchantId||!enabled(item(i.id),i.mode)||selected(item(i.id),i.mode)+i.qty>Math.min(999,item(i.id)[i.mode].stock)))return tip('库存不足或商品已下架，请重新选择')
  for(const i of o.items){const k=i.id+'_'+i.mode;cart[k]=(cart[k]||0)+i.qty}
  mode=o.items[0].mode;off=off.filter(x=>x!==o.merchantId+'_'+mode)
@@ -5469,9 +5785,25 @@ function bizHeader21(){
  const k=bizPaths21.indexOf(page)
  return `${subhead('商务送礼',`<span class="process21">${['选礼','分送','贺卡'][k]}　${k+1} / 3</span>`)}`
 }
+function routeGift26(){
+ const picked=giftPlans13.find(p=>p.key===giftPick13)
+ if(!picked)return
+ const old=giftPlans13.find(p=>p.key===business21.key)
+ const change=()=>{
+  business21.key=picked.key
+  business21.shown=''
+  visit('business')
+ }
+ if(!business21.rows.length||old?.key===picked.key)return change()
+ showDialog('已有分送清单',`<div class="switchGift26"><p>${business21.rows.length} 个地址已选「${old?.name||'原组合'}」。换成「${picked.name}」后会保留地址与贺词，重新核算配送范围和费用。</p>
+ <button class="primary wide" id="switchGift26">改送${picked.name}</button>
+ <button class="wide" id="keepGift26">继续原来的分送清单</button></div>`)
+ $('switchGift26').onclick=()=>{closeDialog();change()}
+ $('keepGift26').onclick=()=>{closeDialog();visit('business')}
+}
 function giftChoice21(){
  return bizHeader21()+`<div class="lead21 giveLead21"><img src="art/fast24/style1-22-l.webp" onerror="failed14(this)" alt=""><div><h2>商务送礼</h2><p>一份心意，分送多地</p></div></div>
- <div class="business21"><h3>选择每份礼的搭配</h3>
+ <div class="business21"><h3>选择每份礼的搭配</h3><p class="termsGift26">按原箱配送，不含图中礼盒。每个地址单独计算运费。</p>
  ${giftPlans13.map(plan=>{
  const list=plan.items.map(item),s=shop(list[0].seller)
  const available=s.open!==false&&list.every(g=>enabled(g,'bulk'))
@@ -5479,12 +5811,12 @@ function giftChoice21(){
  return `<button class="giftChoice21" aria-pressed="${business21.key===plan.key}" onclick="business21.key='${plan.key}';render()" ${available?'':'disabled'}>
  <i></i><span><b>${plan.name}</b><small>${list.map(g=>g.bulk.unit.split('/')[0].trim()+' '+g.name).join(' ＋ ')}</small><small>${s.name} · ${list.length} 箱 / 份</small></span>
  <strong>${available?'¥'+money(price):'暂不可选'}</strong></button>`}).join('')}
- <p class="footnote21">每份按上列原箱发货，礼盒图片仅作包装参考。不同地址分别计价，贺卡及不放价格单由档口核对。</p></div>`
+ <p class="footnote21">随单不放价格单，贺卡由档口核对。</p></div>`
 }
 function quoteBizUI21(){return bizQuote21(business21.key,business21.rows)}
 function whereBiz21(){
  const q=quoteBizUI21(),plan=giftPlans13.find(t=>t.key===business21.key)
- return bizHeader21()+`<div class="business21 destinations21"><div class="brief21">${photo(item(plan.items[0]),'bulk')}<span><b>${plan.name}</b><small>${shop(item(plan.items[0]).seller).name} · 每份 ${plan.items.length} 箱</small></span><button onclick="backScreen()">换礼 ${arrow}</button></div>
+ return bizHeader21()+`<div class="business21 destinations21"><div class="brief21">${photo(item(plan.items[0]),'bulk')}<span><b>${plan.name}</b><small>${shop(item(plan.items[0]).seller).name} · 每份 ${plan.items.length} 箱，原箱配送</small></span><button onclick="backScreen()">换礼 ${arrow}</button></div>
  <div class="title21"><h2>送到哪里</h2><button onclick="editAddress21()">${icon('plus',16)} 新增地址</button></div>
  ${!q.orders.length?`<button class="newAddress21" onclick="editAddress21()">${icon('pin',22)}填写第一个地址 ${arrow}</button>`:''}
  ${q.orders.map(o=>{
