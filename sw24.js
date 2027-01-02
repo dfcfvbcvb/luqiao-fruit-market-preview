@@ -2,10 +2,10 @@
 const tag='luqiao24', cacheName='luqiao-pages-'+tag
 const base=new URL(self.registration.scope)
 function shell(url) {
- if(url.origin!==base.origin||!url.pathname.startsWith(base.pathname)||![tag,'luqiao25','luqiao26'].includes(url.searchParams.get('v')))return
+ if(url.origin!==base.origin||!url.pathname.startsWith(base.pathname)||![tag,'luqiao25','luqiao26','luqiao27'].includes(url.searchParams.get('v')))return
  const route=url.pathname.slice(base.pathname.length)
  if(!/^(consumer|merchant|platform)\/(index\.html)?$/.test(route))return
- return new URL(route.split('/')[0]+'/?v='+(route.startsWith('consumer/')?'luqiao26':tag),base).href
+ return new URL(route.split('/')[0]+'/?v=luqiao27',base).href
 }
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
@@ -17,8 +17,8 @@ function entry(url) {
 async function put(key,response) {
  if(!response.ok||response.status!==200||response.redirected)return
  const mime=response.headers.get('content-type')||''
- if(key.endsWith('v='+tag)||key.endsWith('v=luqiao26')){
-  if(!mime.includes('text/html')||!(await response.clone().text()).includes(key.endsWith('v=luqiao26')?'data-lq="v26"':'data-lq="v24"'))return
+ if(key.endsWith('v=luqiao27')){
+  if(!mime.includes('text/html')||!(await response.clone().text()).includes('data-lq="v27"'))return
  }else if(!mime.startsWith('image/'))return
  const cache=await caches.open(cacheName)
  await cache.put(key,response)
