@@ -1,4 +1,30 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgaWQ9ImxvZ28iIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzA4N0M1MCI+PHBhdGggZD0iTTQgMTEuOGMxLjctMy41IDYtNC4zIDguMS0zLjJDMTYuNiA2LjggMjIgOSAyMiAxNC43YzAgNC42LTMuNyA4LjItOS43IDguMkM2IDIyLjkgMi4xIDE5LjIgMi4xIDE1YzAtMS4zLjUtMi43IDEuOS0zLjIiLz48cGF0aCBkPSJNMTEuOCA3LjJjLTQuMS4yLTYtMS45LTYuNC01LjEgNC4yIDAgNi4yIDIuMiA2LjQgNS4xTTEzLjIgNy4yYy42LTQuNiA0LjItNi41IDguNC02LjItMS4yIDQuNS00IDYuMS04LjQgNi4yIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNi40IDE3YTYuMzUgNi4zNSAwIDAgMSAxMS4yIDAiLz48L2c+PC9zdmc+"><title>路桥果市 · 档口工作台</title><style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgaWQ9ImxvZ28iIHN0cm9rZT0ibm9uZSIgZmlsbD0iIzA4N0M1MCI+PHBhdGggZD0iTTQgMTEuOGMxLjctMy41IDYtNC4zIDguMS0zLjJDMTYuNiA2LjggMjIgOSAyMiAxNC43YzAgNC42LTMuNyA4LjItOS43IDguMkM2IDIyLjkgMi4xIDE5LjIgMi4xIDE1YzAtMS4zLjUtMi43IDEuOS0zLjIiLz48cGF0aCBkPSJNMTEuOCA3LjJjLTQuMS4yLTYtMS45LTYuNC01LjEgNC4yIDAgNi4yIDIuMiA2LjQgNS4xTTEzLjIgNy4yYy42LTQuNiA0LjItNi41IDguNC02LjItMS4yIDQuNS00IDYuMS04LjQgNi4yIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNi40IDE3YTYuMzUgNi4zNSAwIDAgMSAxMS4yIDAiLz48L2c+PC9zdmc+"><title>路桥果市 · 档口工作台</title><script>(()=>{
+ const url=new URL(location.href),params=url.searchParams,route=params.get('view')
+ if(!!document.querySelector('meta[name="lq-retail"]')){
+  let mode=params.get('buy')
+  if(!mode)try{mode=sessionStorage.getItem('lq12mode')}catch{}
+  const hero=route==='gift'?'style1':route==='club'?'style12':route==='business'?'style1':(route==='select'||(!route&&mode!=='bulk'))?'style2':''
+  if(hero){
+   const link=document.createElement('link')
+   link.rel='preload';link.as='image';link.fetchPriority='high'
+   link.href='art/fast24/'+hero+'-22-l.webp'
+   document.head.appendChild(link)
+  }
+ }
+ if(params.get('v')!=='luqiao24'||!('serviceWorker' in navigator)||!isSecureContext)return
+ window.addEventListener('load',()=>{
+  const start=async()=>{
+   try {
+    await navigator.serviceWorker.register('../sw24.js',{scope:'../'})
+    const reg=await navigator.serviceWorker.ready
+    const images=Array.from(document.images).filter(i=>i.complete&&i.naturalWidth&&i.currentSrc.startsWith(location.origin+'/')).map(i=>i.currentSrc)
+    reg.active?.postMessage({action:'warm24',href:url.href,images})
+   }catch{}
+  }
+  if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:1500});else setTimeout(start,200)
+ },{once:true})
+})()
+</script><style>
 :root{--ink:#192d27;--muted:#5f6e66;--green:#104c3b;--orange:#f55b22;--line:#e8ebe4;--paper:#faf8f2;--warm:#b44012}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;color:var(--ink);background:#e8ece7;font:14px/1.45 "PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
@@ -575,7 +601,7 @@ button.first23{display:flex;width:100%;align-items:center;gap:9px;border-bottom:
 @media(max-width:360px){.order .order-time{gap:3px 8px}.first23>span{font-size:13px}.review23{padding-inline:10px}}
 
 
-</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v23">// Local sample store. No network requests, credentials or contacts.
+</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v24">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
@@ -1135,9 +1161,10 @@ document.addEventListener('visibilitychange',updateWait23)
 function fruit15(p,stall=merchant,bulk=p.bulk){
  const sku=p.image?p:orderSku23(p,stall,bulk)
  const key=String(sku?.kind||sku?.id||p.id||'').replace(/-bulk$/,'')
+ const thumb24={"art/box1-22.jpg":"art/fast24/box1-22-s.webp","art/box10-22.jpg":"art/fast24/box10-22-s.webp","art/box11-22.jpg":"art/fast24/box11-22-s.webp","art/box12-22.jpg":"art/fast24/box12-22-s.webp","art/box13-22.jpg":"art/fast24/box13-22-s.webp","art/box14-22.jpg":"art/fast24/box14-22-s.webp","art/box15-22.jpg":"art/fast24/box15-22-s.webp","art/box16-22.jpg":"art/fast24/box16-22-s.webp","art/box17-22.jpg":"art/fast24/box17-22-s.webp","art/box18-22.jpg":"art/fast24/box18-22-s.webp","art/box19-22.jpg":"art/fast24/box19-22-s.webp","art/box2-22.jpg":"art/fast24/box2-22-s.webp","art/box20-22.jpg":"art/fast24/box20-22-s.webp","art/box21-22.jpg":"art/fast24/box21-22-s.webp","art/box22-22.jpg":"art/fast24/box22-22-s.webp","art/box23-22.jpg":"art/fast24/box23-22-s.webp","art/box24-22.jpg":"art/fast24/box24-22-s.webp","art/box3-22.jpg":"art/fast24/box3-22-s.webp","art/box4-22.jpg":"art/fast24/box4-22-s.webp","art/box5-22.jpg":"art/fast24/box5-22-s.webp","art/box6-22.jpg":"art/fast24/box6-22-s.webp","art/box7-22.jpg":"art/fast24/box7-22-s.webp","art/box8-22.jpg":"art/fast24/box8-22-s.webp","art/box9-22.jpg":"art/fast24/box9-22-s.webp","art/f19-p10.jpg":"art/fast24/f19-p10-s.webp","art/f19-p11.jpg":"art/fast24/f19-p11-s.webp","art/f19-p12.jpg":"art/fast24/f19-p12-s.webp","art/f19-p13.jpg":"art/fast24/f19-p13-s.webp","art/f19-p14.png":"art/fast24/f19-p14-s.webp","art/f19-p15.jpg":"art/fast24/f19-p15-s.webp","art/f19-p16.jpg":"art/fast24/f19-p16-s.webp","art/f19-p17.jpg":"art/fast24/f19-p17-s.webp","art/f19-p18.jpg":"art/fast24/f19-p18-s.webp","art/f19-p19.jpg":"art/fast24/f19-p19-s.webp","art/f19-p20.jpg":"art/fast24/f19-p20-s.webp","art/f19-p21.jpg":"art/fast24/f19-p21-s.webp","art/f19-p22.jpg":"art/fast24/f19-p22-s.webp","art/f19-p23.jpg":"art/fast24/f19-p23-s.webp","art/f19-p24.jpg":"art/fast24/f19-p24-s.webp","art/market-citrus-v11.webp":"art/fast24/market-citrus-v11-s.webp","art/p1-22.jpg":"art/fast24/p1-22-s.webp","art/p2-22.jpg":"art/fast24/p2-22-s.webp","art/p3-22.jpg":"art/fast24/p3-22-s.webp","art/p4-22.jpg":"art/fast24/p4-22-s.webp","art/p5-22.jpg":"art/fast24/p5-22-s.webp","art/p6-22.jpg":"art/fast24/p6-22-s.webp","art/p7-22.jpg":"art/fast24/p7-22-s.webp","art/p8-22.jpg":"art/fast24/p8-22-s.webp","art/pomelo15.webp":"art/fast24/pomelo15-s.webp","art/style1-22.jpg":"art/fast24/style1-22-s.webp","art/style12-22.jpg":"art/fast24/style12-22-s.webp","art/style2-22.jpg":"art/fast24/style2-22-s.webp","art/style4-22.jpg":"art/fast24/style4-22-s.webp","art/style7-22.jpg":"art/fast24/style7-22-s.webp"}
  const img22={"p1": "art/p1-22.jpg", "p2": "art/p2-22.jpg", "p3": "art/p3-22.jpg", "p4": "art/p4-22.jpg", "p6": "art/p6-22.jpg", "p7": "art/p7-22.jpg", "p5": "art/p5-22.jpg", "p8": "art/p8-22.jpg", "box1": "art/box1-22.jpg", "box2": "art/box2-22.jpg", "box3": "art/box3-22.jpg", "box4": "art/box4-22.jpg", "box5": "art/box5-22.jpg", "box6": "art/box6-22.jpg", "box7": "art/box7-22.jpg", "box8": "art/box8-22.jpg", "box9": "art/box9-22.jpg", "box10": "art/box10-22.jpg", "box11": "art/box11-22.jpg", "box12": "art/box12-22.jpg", "box13": "art/box13-22.jpg", "box14": "art/box14-22.jpg", "box15": "art/box15-22.jpg", "box16": "art/box16-22.jpg", "box17": "art/box17-22.jpg", "box18": "art/box18-22.jpg", "box19": "art/box19-22.jpg", "box20": "art/box20-22.jpg", "box21": "art/box21-22.jpg", "box23": "art/box23-22.jpg", "box24": "art/box24-22.jpg", "box22": "art/box22-22.jpg", "p9": "art/f19-p9.jpg", "p10": "art/f19-p10.jpg", "p11": "art/f19-p11.jpg", "p12": "art/f19-p12.jpg", "p13": "art/f19-p13.jpg", "p14": "art/f19-p14.png", "p15": "art/f19-p15.jpg", "p16": "art/f19-p16.jpg", "p17": "art/f19-p17.jpg", "p18": "art/f19-p18.jpg", "p19": "art/f19-p19.jpg", "p20": "art/f19-p20.jpg", "p21": "art/f19-p21.jpg", "p22": "art/f19-p22.jpg", "p23": "art/f19-p23.jpg", "p24": "art/f19-p24.jpg", "style1": "art/style1-22.jpg", "style2": "art/style2-22.jpg", "style4": "art/style4-22.jpg", "style7": "art/style7-22.jpg", "style12": "art/style12-22.jpg"}
  const image=(sku?.bulk&&img22['box'+key.slice(1)])||img22[key]||sku?.image||(/^p\d+$/.test(key)?'art/'+key+'-15.webp':'')
- return /^art\/[A-Za-z0-9_.-]+\.(?:webp|jpe?g|png)$/i.test(image)?`<img class="fruit15" loading="lazy" alt="" width="56" height="56" src="../consumer/${image}" onerror="this.hidden=true">`:''
+ return /^art\/[A-Za-z0-9_.-]+\.(?:webp|jpe?g|png)$/i.test(image)?`<img class="fruit15" loading="lazy" alt="" width="56" height="56" decoding="async" src="../consumer/${thumb24[image]||image}" onerror="this.hidden=true">`:''
 }
 function pull(){
  const db=LQ.read();
