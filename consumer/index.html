@@ -16,7 +16,7 @@
    document.head.appendChild(link)
   }
  }
- if(params.get('v')!=='luqiao24'||!('serviceWorker' in navigator)||!isSecureContext)return
+ if(!['luqiao24','luqiao25'].includes(params.get('v'))||!('serviceWorker' in navigator)||!isSecureContext)return
  window.addEventListener('load',()=>{
   const start=async()=>{
    try {
@@ -2688,6 +2688,34 @@ button:focus-visible,summary:focus-visible{outline:2px solid #9d6c37;outline-off
 @media(max-width:350px){#screen .watch23 small{font-size:11.5px} #screen .market18 .watch23{gap:7px}}
 
 #screen .editorial18.near24{--guide-image24:url("art/fast24/river12-l.webp")}
+
+/* Let the complete search field own the focus indication. */
+#screen .find19 .searching{min-height:60px;padding:8px 0;gap:3px}
+#screen .find19 .searching>button:first-child{margin-left:-11px;flex:0 0 44px;color:#20372d}
+#screen .find19 .searching form{display:flex;align-items:center;gap:5px;margin:0 -6px 0 0}
+#screen .find19 .findBox25{display:flex;align-items:center;flex:1;min-width:0;min-height:44px;gap:7px;border:1px solid #e9eeeb;background:#f3f6f4;color:#697970;border-radius:10px;padding:0 0 0 12px}
+#screen .find19 .findBox25:focus-within{border-color:#356950;background:#f7faf8;color:#275e47}
+#screen .find19 #searchbox{display:block;appearance:none;-webkit-appearance:none;background:none;box-shadow:none;border:0;outline:none;padding:0 8px 0 0;margin:0;width:0;flex:1;min-width:0;height:42px;font-size:16px;line-height:normal;color:#162f25;caret-color:#125b41}
+#screen .find19 #searchbox::placeholder{opacity:1;color:#68776f;font-size:14px}
+#screen .find19 #searchbox::-webkit-search-cancel-button,#screen .find19 #searchbox::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#screen .find19 #clear25{width:44px;flex:0 0 44px;display:grid;place-items:center;height:44px;margin:-1px 0 -1px -12px;color:#76857d}
+#screen .find19 #clear25[hidden]{display:none}
+#screen .find19 .submit25{flex:0 0 44px;padding:0;height:44px;font-size:15px;font-weight:550;text-align:center;color:#124e38}
+#screen .find19 button:focus-visible{outline:2px solid #356950;outline-offset:-3px;border-radius:8px}
+#screen .find19 .findBox25 #clear25:focus-visible{outline-offset:-6px}
+#screen .find19 #suggest{display:flex;align-items:center;gap:8px;padding:0 0 4px;overflow-x:auto}
+#screen .find19 #suggest[hidden]{display:none}
+#screen .find19 #suggest button{padding:0 11px;font-size:13px;font-weight:450;color:#394d42;border:0;min-height:44px;flex:none}
+#screen .find19 #suggest button:before{content:"";background:#f3f6f4;border-radius:6px;position:absolute;inset:6px 0;z-index:-1}
+@media(max-width:355px){
+ #screen .find19 .findBox25{gap:6px;padding-left:10px}
+ #screen .find19 #suggest{gap:6px}
+ #screen .find19 #suggest button{padding-inline:8px}
+}
+@media(forced-colors:active){
+ #screen .find19 .findBox25:focus-within{outline:2px solid Highlight}
+}
+
 </style><!--
 Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
 
@@ -2917,7 +2945,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 })()
 </script>
 </main><aside id="bar" aria-live="polite"></aside><nav id="nav" aria-label="主导航"></nav><div id="toast" role="status"></div><dialog id="dialog"></dialog></div>
-<script data-lq="v24">// Local sample store. No network requests, credentials or contacts.
+<script data-lq="v25">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
@@ -3375,6 +3403,7 @@ function restore23(){
 }
 
 
+let names25=[]
 function data(db=LQ.read()){
  basketSeen23=cartKey23(db)
  sellers=Object.entries(db.settings).filter(([id])=>safeId(id)).map(([id,s])=>({...s,id,name:esc(s.name),hours:esc(s.hours),code:esc(s.code||id),hall:esc(s.hall||''),cutoff:esc(s.cutoff),focus:esc(s.focus||''),zones:streets.map((z,i)=>String(s.area).includes(z)?i:-1).filter(x=>x>=0)}))
@@ -3398,6 +3427,7 @@ function data(db=LQ.read()){
 
  shopMap19=new Map(sellers.map(s=>[s.id,s]))
  productMap19=map19
+ names25=[...new Set(goods.map(g=>g.name.normalize("NFKC").toLowerCase()))]
  shopGoods19=new Map(sellers.map(s=>[s.id,[]]))
  for(const g of goods)shopGoods19.get(g.seller).push(g)
  readCircle15(db);storedCards15(db)
@@ -3418,7 +3448,7 @@ function restorePrefs(){
 function reset12(){
  if(!LQ.reset())return tip('未能重置，请检查浏览器存储')
  try{localStorage.removeItem('lq12zone');sessionStorage.removeItem('lq12mode')}catch{}
- location.href=location.pathname+'?v=luqiao24'
+ location.href=location.pathname+'?v=luqiao25'
 }
 function pickMode12(m){mode=m;render();$('screen').scrollTop=0}
 function cartSwitcher(){
@@ -4021,9 +4051,9 @@ function syncHref14(){
  if(page==='gift'){u.searchParams.set('view','gift');u.searchParams.set('pick',giftPick13)}
  else if(page==='product'||page==='store'){
   u.searchParams.set('view',page);u.searchParams.set('pick',page==='product'?selectedProduct:selectedSeller)
- }else{if(bizPaths21.includes(page))u.searchParams.set('view','business');else if(['club','select','categories','market','service'].includes(page))u.searchParams.set('view',page);else u.searchParams.delete('view');u.searchParams.delete('pick')}
+ }else{if(bizPaths21.includes(page))u.searchParams.set('view','business');else if(['club','select','categories','market','service','search'].includes(page))u.searchParams.set('view',page);else u.searchParams.delete('view');u.searchParams.delete('pick')}
  if(page==='gift'&&giftFrom22)u.searchParams.set('from','categories');else u.searchParams.delete('from')
- if(['product','store','select','categories','home'].includes(page)&&mode==='bulk')u.searchParams.set('buy','bulk');else u.searchParams.delete('buy')
+ if(['product','store','select','categories','home','search'].includes(page)&&mode==='bulk')u.searchParams.set('buy','bulk');else u.searchParams.delete('buy')
  try{
   if(navPending14)history.pushState({lq14:navigationStack.length},'',u.href)
   else if(u.href!==location.href||history.state?.lq14!==navigationStack.length)history.replaceState({lq14:navigationStack.length},'',u.href)
@@ -4097,9 +4127,19 @@ const categories=['全部','台州本地','莓果樱桃','柑橘柚','苹果梨�
 let sort19='normal',preference19={},directory19='',hall19='全部',filter19='near',savedStalls19=[],lastRail19=0
 const flat19=x=>String(x??'').normalize('NFKC').toLowerCase().replace(/[\s·\-号]+/g,'')
 const tokens19=(q,hay)=>q.trim().split(/\s+/).every(k=>flat19(hay).includes(flat19(k)))
+// An exact group name is useful, but matching part of "苹果梨桃" should not return every fruit in it.
 function matches(g,q){
+ if(!q.trim())return true
  const s=shop(g.seller)
- return tokens19(q,[g.name,g.tags,s.name,s.code,s.hall,g.category,g.desc,g.origin,g.family].join(' '))
+ const fields=flat19([g.name,g.tags,s.name,s.code,s.hall,g.desc,g.origin].join(' '))
+ return q.trim().split(/\s+/).every(word=>{
+  const term=flat19(word)
+  if(fields.includes(term))return true
+  const family=flat19(g.family),category=flat19(g.category)
+  if(family===term||category===term)return true
+  if(!family.includes(term)&&!category.includes(term))return false
+  return !names25.some(name=>name.includes(term))
+ })
 }
 const sale19=(g,m=mode)=>enabled(g,m)&&covered(shop(g.seller))
 const frozen19=(g,m)=>g.kind+'_'+m
@@ -4270,15 +4310,62 @@ function startSearch(){
  query='';seller='all';category='全部';sort19='normal'
  go('search',true);$('searchbox').focus()
 }
-function search(q){lastList24=null;query=q;$('list').innerHTML=searchResult19();$('suggest').hidden=!!q.trim();$('screen').scrollTop=0}
+
+function search(q){
+ const clear=$('clear25')
+ if(clear)clear.hidden=!q
+ if(q===query)return
+ const changed=q.trim()!==query.trim()
+ query=q
+ $('suggest').hidden=!!q.trim()
+ if(!changed)return
+ lastList24=null
+ $('list').innerHTML=searchResult19()
+ $('screen').scrollTop=0
+}
 function fillSearch(t){$('searchbox').value=t;search(t);$('searchbox').blur()}
+function clearSearch25(){
+ const box=$('searchbox')
+ box.value=''
+ search('')
+ box.focus()
+ $('screen').scrollTop=0
+}
+function type25(box,event){
+ $('clear25').hidden=!box.value
+ if(!event.isComposing&&box.dataset.ime!=='on')search(box.value)
+}
+function submitSearch25(){
+ const box=$('searchbox')
+ if(box.dataset.ime==='on')return
+ const value=box.value.trim()
+ if(!value)return clearSearch25()
+ fillSearch(value)
+ $('screen').scrollTop=0
+}
+function field25(){
+ return `<div class="searching">
+ <button aria-label="返回" type="button" onclick="backScreen()">${icon('back',21)}</button>
+ <form role="search" onsubmit="event.preventDefault();submitSearch25()">
+  <div class="findBox25" onclick="if(!event.target.closest('button'))$('searchbox').focus()">
+   ${icon('search',18)}
+   <input id="searchbox" type="search" aria-label="搜索水果、档口或摊位号" placeholder="搜水果、档口或摊位号" value="${esc(query)}" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" oncompositionstart="this.dataset.ime='on'" oncompositionend="delete this.dataset.ime;search(this.value)" oninput="type25(this,event)">
+   <button id="clear25" type="button" aria-label="清空搜索" ${query?'':'hidden'} onmousedown="event.preventDefault()" onclick="clearSearch25()">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m7 7 6 6m0-6-6 6" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round"/></svg>
+   </button>
+  </div>
+  <button type="submit" class="submit25">搜索</button>
+ </form></div>`
+}
+
+
 function searchField(){return `<button class="search-field" aria-label="搜索水果或档口" onclick="startSearch()">${icon('search',19)}<span>搜水果、档口名或摊位号</span><b>搜索</b></button>`}
 function searchResult19(){
  const hits=query.trim()?sellers.filter(s=>tokens19(query,[s.code,s.hall,s.name].join(' '))).sort((a,b)=>+covered(b)-+covered(a)):[]
  const stores=hits.length?`<div class="hit19">${hits.slice(0,3).map(s=>`<button onclick="openSeller('${s.id}')">${icon('store',16)}<b>${s.code} · ${s.name}</b><span>${covered(s)?'进店挑选':s.open===false?'休息中':'当前街道不送'}</span>${arrow}</button>`).join('')}${hits.length>3?`<button onclick="directory19=query;hall19='全部';filter19='all';visit('market')">查看 ${hits.length} 家档口${arrow}</button>`:''}</div>`:''
  return stores+productList()
 }
-function searchPage(){return `<div class="front find19"><div class="searching"><button aria-label="返回" onclick="backScreen()">${icon('back',21)}</button><form onsubmit="event.preventDefault();$('searchbox').blur()"><label>${icon('search',18)}<input type="search" id="searchbox" aria-label="搜索水果或档口" placeholder="水果、档口或摊位号" value="${esc(query)}" oninput="search(this.value)" enterkeyhint="search"></label></form><button onclick="backScreen()">取消</button></div><div class="chips" id="suggest" ${query?'hidden':''}>${['涌泉蜜橘','奇异果','樱桃','A01'].map(t=>`<button onclick="fillSearch('${t}')">${t}</button>`).join('')}</div><div class="switch19">${modes()}${locate()}</div></div><section id="list" class="list19">${searchResult19()}</section>`}
+function searchPage(){return `<div class="front find19">${field25()}<div class="chips" id="suggest" ${query.trim()?'hidden':''}>${['涌泉蜜橘','奇异果','樱桃','A01'].map(t=>`<button onclick="fillSearch('${t}')">${t}</button>`).join('')}</div><div class="switch19">${modes()}${locate()}</div></div><section id="list" class="list19">${searchResult19()}</section>`}
 
 
 function empty(title,desc,action,handler){return `<div class="empty"><span class="art a4"></span><h3>${title}</h3><p>${desc}</p><button class="outline" onclick="${handler}">${action}</button></div>`}
@@ -5497,13 +5584,13 @@ function placeBiz21(){
 LQ.on(sync);window.addEventListener('pageshow',e=>{if(e.persisted)sync()})
 restorePrefs()
 const entrance19=new URLSearchParams(location.search).get('view')
-if(['categories','market'].includes(entrance19))page=entrance19
+if(['categories','market','search'].includes(entrance19))page=entrance19
 if(new URLSearchParams(location.search).get('view')==='gift'){page='gift';mode='bulk';giftPick13=new URLSearchParams(location.search).get('pick')||''}
 data()
 const params20=new URLSearchParams(location.search),pick20=params20.get('pick')
 if(['select','club','business','service'].includes(entrance19))page=entrance19
 if(page==='gift')giftFrom22=params20.get('from')==='categories'
-if(['categories','home'].includes(page)&&['retail','bulk'].includes(params20.get('buy')))mode=params20.get('buy')
+if(['categories','home','search'].includes(page)&&['retail','bulk'].includes(params20.get('buy')))mode=params20.get('buy')
 if(page==='select')mode=params20.get('buy')==='bulk'?'bulk':'retail'
 if(entrance19==='store'&&shop(pick20)){page='store';selectedSeller=pick20;mode=params20.get('buy')==='bulk'?'bulk':'retail'}
 if(entrance19==='product'&&item(pick20)){
@@ -5512,6 +5599,7 @@ if(entrance19==='product'&&item(pick20)){
  if(g[mode]){page='product';selectedProduct=pick20}
 }
 render()
+if(page==='search')$('searchbox').focus()
 
 if(window.startAction24){
  const target=Array.from($('screen').querySelectorAll('button[onclick]')).find(el=>el.getAttribute('onclick')===window.startAction24)
