@@ -548,7 +548,34 @@ button.action,.order .alerts button,.section-card button.action,.detail-actions 
 .gift15.business21 input{accent-color:var(--green)}
 @media(max-width:350px){.order .order-line b{font-size:16px}.order .order-line{gap:5px}}
 
-</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v22">// Local sample store. No network requests, credentials or contacts.
+/* The same white work surface is used for counter and order detail. */
+:root{--paper:#fff;--line:#e3eae6;--ink:#192820;--green:#11523e;--warm:#a84123;--muted:#586860;--foil17:#176048}
+body,.layout,.app,.screen,.header,.nav,.merchant-drawer19,.dashboard .metrics,.dashboard .route,.order,.section-card,.status-panel,.empty,.fruit15,.order .item .fruit15{background:#fff}
+.dashboard .route,.order .address,.claim-box,.slot15,.gift15,.freight-review{background:#f5f8f6}
+.order .order-time{flex-wrap:wrap;gap:3px 12px;justify-content:flex-start}
+.order .order-time span,.status-panel .age23{overflow-wrap:anywhere}
+.order .order-time span.age23,.status-panel .age23{display:inline-flex;color:var(--warm);font-weight:600;letter-spacing:0}
+.status-panel .age23{margin-left:6px}
+.order .item{border-color:var(--line)}
+.order+.order{border-top:6px solid #f3f6f4}
+.order .status.new:before,.order .status.issue:before{background:#bd552e}
+.nav button.active{color:var(--green)}
+.order .alerts button,.detail-actions button,.section-card button.action{border-radius:6px}
+button.first23{display:flex;width:100%;align-items:center;gap:9px;border-bottom:1px solid #e6ede8;background:#fff;color:var(--green);padding:9px var(--edge17);min-height:48px;text-align:left;font-size:14px}
+.first23>span:first-child{color:var(--ink)}
+.first23>span[data-wait23]{margin-left:auto;font-weight:550;color:var(--warm);text-align:right}
+.first23:active{background:#f2f6f4}
+.review23{padding:14px 12px;color:#4b321c;background:#fdf6ec;border-radius:6px;margin:12px 0;font-size:14px;overflow-wrap:anywhere;line-height:1.55}
+.review23>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#803719}
+.review23>div span,.review23 small{font-size:12px}
+.review23 p{font-size:13px;color:#563b24;margin:8px 0;padding-top:9px;border-top:1px solid #ecddc9}
+.review23 label{display:flex;align-items:center;gap:8px;font-weight:620;color:#164738;min-height:46px;border-block:1px solid #ecddc9;margin-block:8px;cursor:pointer}
+.review23 input{width:20px;height:20px;accent-color:#11523e;flex-shrink:0}
+.detail-page .review23{margin-inline:var(--edge17)}
+@media(max-width:360px){.order .order-time{gap:3px 8px}.first23>span{font-size:13px}.review23{padding-inline:10px}}
+
+
+</style></head><body><div class="layout"><div class="device"><div class="screen" id="screen"></div></div></div><script data-lq="v23">// Local sample store. No network requests, credentials or contacts.
 (function(){
 'use strict'
 const KEY='luqiao-sample-v11-1'
@@ -1038,8 +1065,75 @@ function picker19(){
   return `<button data-find19="stall" data-group19="${esc(s.hall)}" data-text19="${esc(text)}" data-catalog19="${esc(catalog19(products,id))}" aria-pressed="${merchant===id}" class="${merchant===id?'active':''}" onclick="switchMerchant('${id}')">${s.code?`<span class="code19">${esc(s.code)}</span>`:''}<span>${esc(s.name)}${s.focus?`<small data-focus19="${esc(s.focus)}">${esc(s.focus)}</small>`:''}</span></button>`
  }).join('')}</div></div>`
 }
-function fruit15(p,stall=merchant){
- const sku=p.image?p:products.find(v=>v.merchantId===stall&&(p.id?v.id===p.id:v.name===p.name))
+// Match the merchant's sale unit, including the older records that only carried a label.
+function orderSku23(line,stall,bulk,source=products){
+ const id=line.sku||(line.id?String(line.id).replace(/-bulk$/,'')+(line.mode==='bulk'||bulk?'-bulk':''):'')
+ return source.find(v=>v.merchantId===stall&&(id?v.id===id:v.name===line.name&&v.unit===line.unit&&!!v.bulk===!!bulk))
+}
+const labels23={lot20:'批次号',grade:'品级',size20:'果径或单重',pack:'包装',unit:'规格',origin20:'产地',arrived20:'到货日'}
+function changes23(o,source=products){
+ if(!['new','accepted','picking'].includes(o.status))return []
+ return o.items.flatMap(i=>{
+  if(!i.id&&!i.sku)return []
+  const p=orderSku23(i,o.merchantId,o.bulk,source)
+  const fields=Object.keys(labels23).filter(k=>i[k]&&i[k]!==p?.[k])
+  return fields.map(k=>[i.name,k,i[k],p?.[k]||'未登记'])
+ })
+}
+const checkKey23=(o,items)=>JSON.stringify([o.id,o.merchantId,o.items,items])
+// Only a change since checkout requires checking the reserved stock.
+function awaiting23(o,source=products){
+ if(o.status!=='picking')return false
+ const changes=changes23(o,source)
+ return !!changes.length&&o.reviewed23!==checkKey23(o,changes)
+}
+function review23(o){
+ const delta=changes23(o)
+ if(!delta.length)return ''
+ const ready=!awaiting23(o)
+ return `<section class="review23"><div><b>核对原单备货</b><span>${o.status==='picking'&&ready?'已核对':'商品资料已变更'}</span></div>
+ ${delta.map(([name,k,first,now])=>`<p><strong>${esc(name)} · ${labels23[k]}</strong><br>下单　${esc(first)}<br>当前　${esc(now)}</p>`).join('')}
+ ${!o.issue&&o.status==='picking'?`<label><input type="checkbox" class="stock-check23" onchange="actOrder('${o.id}','review')" ${ready?'checked':''}>已核对实物，可按原单发货</label>`:''}
+ <small>请按下单资料拣货。如无原货，请标记缺货。</small></section>`
+}
+function waiting23(o,now=Date.now()){
+ if(o.status!=='new'||o.issue||!Number.isFinite(o.createdAt20)||o.createdAt20<=0||o.createdAt20>now)return ''
+ const n=Math.floor((now-o.createdAt20)/60000)
+ return n<1?'刚下单':n<60?'已等 '+n+' 分钟':n<1440?'已等 '+Math.floor(n/60)+' 小时'+(n%60?' '+n%60+' 分钟':''):'已等 '+Math.floor(n/1440)+' 天'
+}
+function first23(own){
+ const o=own.filter(v=>waiting23(v)&&(!v.deliverySlot||(!slot15(v).expired&&slot15(v).time!==Infinity))).sort((a,b)=>a.createdAt20-b.createdAt20)[0]
+ return o?`<button class="first23" onclick="openOrder('${o.id}')"><span>最早待接　<b>${esc(o.street)}</b></span><span data-wait23="${o.id}">${waiting23(o)}</span>›</button>`:''
+}
+function updateWait23(){
+ const now=Date.now()
+ if(document.hidden||!['home','orders','order-detail'].includes(page))return
+ const index=new Map(orders.filter(o=>o.merchantId===merchant).map(o=>[o.id,o]))
+ document.querySelectorAll('[data-wait23]').forEach(el=>{
+  const o=index.get(el.dataset.wait23)
+  if(o)el.textContent=waiting23(o,now)
+ })
+}
+function waitBadge23(o){
+ return waiting23(o)?`<span class="age23" data-wait23="${o.id}">${waiting23(o)}</span>`:''
+}
+function orderSort23(a,b){
+ const delta=rank15(a)-rank15(b)
+ if(delta)return delta
+ if(a.status==='new'&&b.status==='new'&&!a.issue&&!b.issue){
+  if(rank15(a)===-2){
+   const soon=slot15(a).time-slot15(b).time
+   if(soon)return soon
+  }
+  return (a.createdAt20||Infinity)-(b.createdAt20||Infinity)||String(a.createdAt).localeCompare(String(b.createdAt))
+ }
+ return (slot15(a).time-slot15(b).time)||Number(b.id.startsWith('LQ'))-Number(a.id.startsWith('LQ'))||String(a.createdAt).localeCompare(String(b.createdAt))
+}
+setInterval(updateWait23,20000)
+document.addEventListener('visibilitychange',updateWait23)
+
+function fruit15(p,stall=merchant,bulk=p.bulk){
+ const sku=p.image?p:orderSku23(p,stall,bulk)
  const key=String(sku?.kind||sku?.id||p.id||'').replace(/-bulk$/,'')
  const img22={"p1": "art/p1-22.jpg", "p2": "art/p2-22.jpg", "p3": "art/p3-22.jpg", "p4": "art/p4-22.jpg", "p6": "art/p6-22.jpg", "p7": "art/p7-22.jpg", "p5": "art/p5-22.jpg", "p8": "art/p8-22.jpg", "box1": "art/box1-22.jpg", "box2": "art/box2-22.jpg", "box3": "art/box3-22.jpg", "box4": "art/box4-22.jpg", "box5": "art/box5-22.jpg", "box6": "art/box6-22.jpg", "box7": "art/box7-22.jpg", "box8": "art/box8-22.jpg", "box9": "art/box9-22.jpg", "box10": "art/box10-22.jpg", "box11": "art/box11-22.jpg", "box12": "art/box12-22.jpg", "box13": "art/box13-22.jpg", "box14": "art/box14-22.jpg", "box15": "art/box15-22.jpg", "box16": "art/box16-22.jpg", "box17": "art/box17-22.jpg", "box18": "art/box18-22.jpg", "box19": "art/box19-22.jpg", "box20": "art/box20-22.jpg", "box21": "art/box21-22.jpg", "box23": "art/box23-22.jpg", "box24": "art/box24-22.jpg", "box22": "art/box22-22.jpg", "p9": "art/f19-p9.jpg", "p10": "art/f19-p10.jpg", "p11": "art/f19-p11.jpg", "p12": "art/f19-p12.jpg", "p13": "art/f19-p13.jpg", "p14": "art/f19-p14.png", "p15": "art/f19-p15.jpg", "p16": "art/f19-p16.jpg", "p17": "art/f19-p17.jpg", "p18": "art/f19-p18.jpg", "p19": "art/f19-p19.jpg", "p20": "art/f19-p20.jpg", "p21": "art/f19-p21.jpg", "p22": "art/f19-p22.jpg", "p23": "art/f19-p23.jpg", "p24": "art/f19-p24.jpg", "style1": "art/style1-22.jpg", "style2": "art/style2-22.jpg", "style4": "art/style4-22.jpg", "style7": "art/style7-22.jpg", "style12": "art/style12-22.jpg"}
  const image=(sku?.bulk&&img22['box'+key.slice(1)])||img22[key]||sku?.image||(/^p\d+$/.test(key)?'art/'+key+'-15.webp':'')
@@ -1093,7 +1187,9 @@ function actOrder(id,kind){
  if(!old)return;
  const step=states[old.status];
  if(!step?.[2])return;
- if(!['advance','freight','flag','clear','gift'].includes(kind))return;
+ if(!['advance','freight','flag','clear','gift','review'].includes(kind))return
+ if(kind==='review'&&(old.issue||old.status!=='picking'||!changes23(old).length))return
+ if(kind==='advance'&&awaiting23(old)){feedback='请先核对实物与原订单资料。';render();return}
  if(['advance','freight'].includes(kind)&&old.issue){feedback='请先处理缺货，再推进订单。';render();return}
  if(kind==='advance'&&mustQuote(old)){feedback='请先确认订单的预估运费。';render();return}
  if(kind==='freight'&&!mustQuote(old))return;
@@ -1105,18 +1201,29 @@ function actOrder(id,kind){
   const live=db.orders.find(o=>o.id===id&&o.merchantId===merchant);
   if(!live||live.status!==old.status||!!live.issue!==!!old.issue||live.estimate!==old.estimate||live.deliveryFee!==old.deliveryFee||live.total!==old.total)return false;
   if(['gift','advance'].includes(kind)&&['deliverySlot','giftCard','omitPrice','giftChecked','source21','batch21','index21','count21'].some(k=>live[k]!==old[k]))return false;
+  if(['review','advance'].includes(kind)){
+   if(JSON.stringify(live.items)!==JSON.stringify(old.items)||live.reviewed23!==old.reviewed23)return false
+   const current=changes23(live,db.products)
+   if(checkKey23(live,current)!==checkKey23(old,changes23(old)))return false
+   if(kind==='advance'&&awaiting23(live,db.products))return false
+   if(kind==='review'){
+    if(!awaiting23(live,db.products))delete live.reviewed23
+    else live.reviewed23=checkKey23(live,current)
+    return
+   }
+  }
   if(kind==='gift'){live.giftChecked=!old.giftChecked}
   else if(kind==='freight'){
    if(live.issue||!mustQuote(live)||!cleanCost(String(live.deliveryFee))||cents(live.goodsTotal)+cents(live.deliveryFee)!==cents(live.total))return false;
    live.estimate=false;live.freightConfirmed=true;
   }else if(kind==='advance'){
    if(live.status==='new'&&live.deliverySlot)live.slotConfirmed=true;
-   live.status=step[2]
+   delete live.reviewed23;live.status=step[2]
    if(live.status==='accepted')live.acceptedAt20=Date.now()
    if(live.status==='completed')live.completedAt20=Date.now()
-  }else{live.issue=kind==='flag';if(live.issue)live.giftChecked=false}
+  }else{live.issue=kind==='flag';if(live.issue){live.giftChecked=false;delete live.reviewed23}}
  }))return;
- feedback=orderNumber(old)+' '+(kind==='gift'?(old.giftChecked?'已取消核对':'已核对随箱物品'):kind==='freight'?'已确认运费 ¥'+old.deliveryFee:kind==='advance'?states[step[2]][0]:kind==='flag'?'已标记缺货，处理后再继续':'已清除缺货标记');
+ feedback=orderNumber(old)+' '+(kind==='review'?(awaiting23(old)?'已核对原单备货':'请重新核对'):kind==='gift'?(old.giftChecked?'已取消核对':'已核对随箱物品'):kind==='freight'?'已确认运费 ¥'+old.deliveryFee:kind==='advance'?states[step[2]][0]:kind==='flag'?'已标记缺货，处理后再继续':'已清除缺货标记');
  render()
 }
 function advance(id){actOrder(id,'advance')}
@@ -1437,7 +1544,7 @@ function accounting(own){
  </main>`
 }
 
-function detailOrder(o){o={...o,issue:o.issue&&['new','accepted','picking'].includes(o.status)};const steps=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['completed','已完成']],current=steps.findIndex(x=>x[0]===o.status);return `<div class="detail-page"><button class="back-btn" onclick="backOrder()">‹ 返回${origin==='home'?'工作台':'订单'}</button><section class="status-panel"><span class="status-label">当前状态</span><h2>${states[o.status][0]}</h2><p>${business21(o)?'商务送礼':gift15(o)?'走亲选礼':o.bulk?'整箱采购':'家庭零售'} · ${orderNumber(o)} · ${esc(o.street)}</p><div class="step-list">${o.status==='cancelled'?'顾客已取消':steps.map((x,i)=>`<span class="step ${i<=current?'on':''}">${x[1]}</span>`).join('')}</div></section>${batchButton21(o)}${slotLine15(o,esc)}${giftLine15(o)}${claimInfo(o)}<section class="section-card"><h2>配送信息</h2><div class="detail-pair"><span>收货人</span><b>${esc(o.recipient)}</b></div><div class="detail-pair"><span>配送地址</span><b>${esc(o.address)}</b></div><div class="detail-pair"><span>顾客备注</span><b>${esc(o.note||'无')}</b></div><div class="detail-pair"><span>配送方式</span><b>档口自行配送</b></div></section><section class="section-card"><h2>商品明细</h2>${o.items.map(x=>`<div class="detail-pair"><span>${esc(x.name)} · ${esc(x.unit)}${itemSpec15(x,esc)?'<br>'+itemSpec15(x,esc):''}<br>单价 ¥${Number(x.price).toFixed(2)} × ${esc(x.qty)}</span><b>小计 ¥${(Math.round(Number(x.price)*100)*x.qty/100).toFixed(2)}</b></div>`).join('')}<div class="detail-pair"><span>${o.estimate?'预估运费 · 待确认':o.freightConfirmed?'已确认配送费':'配送费'}</span><b>¥${esc(o.deliveryFee)}</b></div><div class="detail-pair strong"><span>${o.estimate?'预估合计':'订单合计'}</span><b>¥${esc(o.total)}</b></div></section><section class="section-card"><h2>订单信息</h2><div class="detail-pair"><span>订单编号</span><b>${orderNumber(o)}</b></div><div class="detail-pair"><span>下单时间</span><b>${esc(o.createdAt)}</b></div><div class="detail-pair"><span>支付状态</span><b>未接入</b></div></section>${o.issue?'<p class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</p>':''}${freightNotice(o)}<div class="detail-actions">${o.issue?`<button class="secondary" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}${states[o.status][1]&&!mustQuote(o)&&!verify15(o)&&!(o.status==='new'&&slot15(o).expired)?`<button class="action" ${o.issue?'disabled':''} onclick="advance('${o.id}')">${nextLabel15(o)}</button>`:''}</div><p class="hint">联系顾客、退款与真实配送尚未接入。</p></div>`}
+function detailOrder(o){o={...o,issue:o.issue&&['new','accepted','picking'].includes(o.status)};const steps=[['new','待接单'],['accepted','已接单'],['picking','拣货中'],['delivering','配送中'],['completed','已完成']],current=steps.findIndex(x=>x[0]===o.status);return `<div class="detail-page"><button class="back-btn" onclick="backOrder()">‹ 返回${origin==='home'?'工作台':'订单'}</button><section class="status-panel"><span class="status-label">当前状态</span><h2>${states[o.status][0]}</h2><p>${business21(o)?'商务送礼':gift15(o)?'走亲选礼':o.bulk?'整箱采购':'家庭零售'} · ${orderNumber(o)} · ${esc(o.street)}${waitBadge23(o)}</p><div class="step-list">${o.status==='cancelled'?'顾客已取消':steps.map((x,i)=>`<span class="step ${i<=current?'on':''}">${x[1]}</span>`).join('')}</div></section>${batchButton21(o)}${slotLine15(o,esc)}${review23(o)}${giftLine15(o)}${claimInfo(o)}<section class="section-card"><h2>配送信息</h2><div class="detail-pair"><span>收货人</span><b>${esc(o.recipient)}</b></div><div class="detail-pair"><span>配送地址</span><b>${esc(o.address)}</b></div><div class="detail-pair"><span>顾客备注</span><b>${esc(o.note||'无')}</b></div><div class="detail-pair"><span>配送方式</span><b>档口自行配送</b></div></section><section class="section-card"><h2>商品明细</h2>${o.items.map(x=>`<div class="detail-pair"><span>${esc(x.name)} · ${esc(x.unit)}${itemSpec15(x,esc)?'<br>'+itemSpec15(x,esc):''}<br>单价 ¥${Number(x.price).toFixed(2)} × ${esc(x.qty)}</span><b>小计 ¥${(Math.round(Number(x.price)*100)*x.qty/100).toFixed(2)}</b></div>`).join('')}<div class="detail-pair"><span>${o.estimate?'预估运费 · 待确认':o.freightConfirmed?'已确认配送费':'配送费'}</span><b>¥${esc(o.deliveryFee)}</b></div><div class="detail-pair strong"><span>${o.estimate?'预估合计':'订单合计'}</span><b>¥${esc(o.total)}</b></div></section><section class="section-card"><h2>订单信息</h2><div class="detail-pair"><span>订单编号</span><b>${orderNumber(o)}</b></div><div class="detail-pair"><span>下单时间</span><b>${esc(o.createdAt)}</b></div><div class="detail-pair"><span>支付状态</span><b>未接入</b></div></section>${o.issue?'<p class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</p>':''}${freightNotice(o)}<div class="detail-actions">${o.issue?`<button class="secondary" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}${states[o.status][1]&&!mustQuote(o)&&!verify15(o)&&!awaiting23(o)&&!(o.status==='new'&&o.deliverySlot&&(slot15(o).expired||slot15(o).time===Infinity))?`<button class="action" ${o.issue?'disabled':''} onclick="advance('${o.id}')">${nextLabel15(o)}</button>`:''}</div><p class="hint">联系顾客、退款与真实配送尚未接入。</p></div>`}
 function orderCard(o){
  const pendingIssue=o.issue&&['new','accepted','picking'].includes(o.status),action=states[o.status][1];
  return `<article class="order${pendingIssue?' blocked':''}">
@@ -1445,19 +1552,19 @@ function orderCard(o){
   <div class="order-line"><span class="order-type${o.bulk?' bulk':''}">${business21(o)?'商务送礼':gift15(o)?'送礼':o.bulk?'整箱':'家庭'}</span><b>${esc(o.street)}</b></div>
   <span class="status ${pendingIssue?'issue':o.status}">${pendingIssue?'缺货待处理':states[o.status][0]}</span>
  </div>
- <div class="order-time"><span>${orderNumber(o)}</span><span>${esc(o.createdAt)} 下单</span></div>
- ${batchButton21(o)}${slotLine15(o,esc)}${o.items.map(p=>`<div class="item">${fruit15(p,o.merchantId)}<div><b>${esc(p.name)}</b><span class="spec">${esc(p.unit)}</span>${itemSpec15(p,esc)?`<small class="pick-spec15">${itemSpec15(p,esc)}</small>`:''}</div><span class="qty">× ${esc(p.qty)}</span></div>`).join('')}
+ <div class="order-time"><span>${orderNumber(o)}</span><span>${esc(o.createdAt)} 下单</span>${waitBadge23(o)}</div>
+ ${batchButton21(o)}${slotLine15(o,esc)}${o.items.map(p=>`<div class="item">${fruit15(p,o.merchantId,o.bulk)}<div><b>${esc(p.name)}</b><span class="spec">${esc(p.unit)}</span>${itemSpec15(p,esc)?`<small class="pick-spec15">${itemSpec15(p,esc)}</small>`:''}</div><span class="qty">× ${esc(p.qty)}</span></div>`).join('')}
  <div class="address">
  <div><span>送至</span>${esc((o.address||'').replace(o.street+' · ','')||'本机样例')}　${esc(o.recipient)}</div>
  ${o.note&&!['联系我确认','送礼，请勿随箱放价格单。'].includes(o.note)?`<div><span>备注</span>${esc(o.note)}</div>`:''}
  </div>
- ${giftLine15(o)}${pendingIssue?'<div class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</div>':''}
+ ${review23(o)}${giftLine15(o)}${pendingIssue?'<div class="alert">缺货期间顾客可在发货前取消本单。补齐商品后再清除标记。</div>':''}
  <div class="amount"><span>商品 ¥${esc(o.goodsTotal)}　${o.estimate?'运费待确认 · 暂计':o.freightConfirmed?'运费已确认':'配送'} ¥${esc(o.deliveryFee)}</span><b>${o.estimate?'预估合计':'合计'} <strong>¥${esc(o.total)}</strong></b></div>
  ${claimInfo(o)}
  ${freightNotice(o)}
  <div class="alerts"><button class="secondary" aria-label="查看订单 ${esc(o.id)} 详情" onclick="openOrder('${o.id}')">订单详情</button>
  ${pendingIssue?`<button class="action" aria-label="清除订单 ${esc(o.id)} 缺货标记" onclick="clearIssue('${o.id}')">清除缺货标记</button>`:['new','accepted','picking'].includes(o.status)?`<button class="secondary" aria-label="标记订单 ${esc(o.id)} 缺货" onclick="flagIssue('${o.id}')">标记缺货</button>`:''}
- ${action&&!pendingIssue&&!mustQuote(o)&&!verify15(o)&&!(o.status==='new'&&slot15(o).expired)?`<button class="action" aria-label="${action}订单 ${esc(o.id)}" onclick="advance('${o.id}')">${nextLabel15(o)}</button>`:''}
+ ${action&&!pendingIssue&&!mustQuote(o)&&!verify15(o)&&!awaiting23(o)&&!(o.status==='new'&&o.deliverySlot&&(slot15(o).expired||slot15(o).time===Infinity))?`<button class="action" aria-label="${action}订单 ${esc(o.id)}" onclick="advance('${o.id}')">${nextLabel15(o)}</button>`:''}
  </div></article>`
 }
 const navIcons={chart:'<path d="M4 20h16M6 16v-5m6 5V5m6 11V8"/>',home:'<path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',orders:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>',products:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',shop:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0 0 2 3 2 3 0M9 20v-6h6v6"/>'};
@@ -1465,8 +1572,7 @@ function icon(id,css="nav-icon"){return `<svg class="${css}" aria-hidden="true" 
 function render(){
  const own=orders.filter(o=>o.merchantId===merchant),codes=['new','accepted','picking','delivering','completed','cancelled'];
  slotsKey15=['home','orders','order-detail'].includes(page)?slotsNow15(own):'';
- const byUrgency=rank15;
- own.sort((a,b)=>byUrgency(a)-byUrgency(b)||(a.deliverySlot&&b.deliverySlot?slot15(a).time-slot15(b).time:0)||Number(b.id.startsWith('LQ'))-Number(a.id.startsWith('LQ'))||String(a.createdAt).localeCompare(String(b.createdAt)));
+ own.sort(orderSort23)
  const scoped=scope21(own)
  const visible=scoped.filter(o=>(filter==='all'||(filter==='issue'?o.issue&&['new','accepted','picking'].includes(o.status):filter==='claim'?hasClaim(o):filter==='scheduled'?timed15(o):o.status===filter))&&(street==='all'||o.street===street));
  if(filter==='scheduled')visible.sort((a,b)=>slot15(a).time-slot15(b).time);
@@ -1484,7 +1590,7 @@ function render(){
  <span>${esc(settings[merchant].area.replaceAll('街道','').replaceAll('、',' / '))}</span>
  <span>${settings[merchant].min?'¥'+Number(settings[merchant].min)+' 起送 · ':''}配送费 ¥${Number(settings[merchant].fee).toFixed(2)}　›</span>
  </button>
- ${queue15(own)}${claims?`<button class="claim-link" onclick="setFilter('claim')"><b>售后待办　${claims} 笔</b><span>去处理　›</span></button>`:''}
+ ${first23(own)}${queue15(own)}${claims?`<button class="claim-link" onclick="setFilter('claim')"><b>售后待办　${claims} 笔</b><span>去处理　›</span></button>`:''}
  <div class="section-heading queue-heading"><h2>待处理订单 <em>${needs.length}</em></h2><button class="link-btn" onclick="setFilter('all')">全部订单　›</button></div>
  ${needs.length?needs.map(orderCard).join(''):'<div class="empty"><b>待办都处理完了</b><span>可到全部订单查看已完成记录</span></div>'}
  <div class="section-heading"><h2>档口管理</h2></div><div class="quick-grid"><button onclick="setPage('products')">${icon('products','inline-icon')}商品管理</button><button onclick="setPage('shop')">${icon('shop','inline-icon')}店铺设置</button></div>
@@ -1539,8 +1645,8 @@ function protect16(){
   status.style.bottom='auto'
   status.style.top='calc(8px + env(safe-area-inset-top,0px))'
  }
- for(const el of document.querySelectorAll('button:enabled,.gift-check15:enabled')){
-  const r=(el.closest('.gift15 label')||el).getBoundingClientRect()
+ for(const el of document.querySelectorAll('button:enabled,.stock-check23:enabled,.gift-check15:enabled')){
+  const r=(el.closest('.gift15 label,.review23 label')||el).getBoundingClientRect()
   if(!r.width||!r.height)continue
   if(r.bottom<y-15||r.top>y+15||r.left>x+15||r.right<x-15)continue
   el.disabled=true
@@ -1549,8 +1655,8 @@ function protect16(){
  }
 }
 document.addEventListener('click',e=>{
- const hit=e.target.closest('button:enabled,.gift-check15:enabled,.gift15 label')
- if(!hit||!e.isTrusted||!e.detail||!hit.matches('.gift15 label,.gift-check15,button[onclick^="advance("],button[onclick^="processClaim("],button[onclick^="flagIssue("],button[onclick^="clearIssue("],button[onclick^="actOrder("],button[onclick^="save"],button[onclick^="toggle"],button[onclick^="addProduct("]'))return
+ const hit=e.target.closest('button:enabled,.stock-check23:enabled,.review23 label,.gift-check15:enabled,.gift15 label')
+ if(!hit||!e.isTrusted||!e.detail||!hit.matches('.review23 label,.stock-check23,.gift15 label,.gift-check15,button[onclick^="advance("],button[onclick^="processClaim("],button[onclick^="flagIssue("],button[onclick^="clearIssue("],button[onclick^="actOrder("],button[onclick^="save"],button[onclick^="toggle"],button[onclick^="addProduct("]'))return
  tap16={x:e.clientX,y:e.clientY,until:performance.now()+335}
  setTimeout(protect16,0)
 },true)
